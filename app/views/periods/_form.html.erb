@@ -1,0 +1,49 @@
+<%= form_for(@period) do |f| %>
+  <% if @period.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@period.errors.count, "error") %> prohibited this period from being saved:</h2>
+
+      <ul>
+      <% @period.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :instrument_id %><br>
+    <%= f.text_field :instrument_id %>
+  </div>
+  <div class="field">
+    <%= f.label :quote_date %><br>
+    <%= f.date_select :quote_date %>
+  </div>
+  <div class="field">
+    <%= f.label :quote_time %><br>
+    <%= f.time_select :quote_time %>
+  </div>
+  <div class="field">
+    <%= f.label :open_price %><br>
+    <%= f.text_field :open_price %>
+  </div>
+  <div class="field">
+    <%= f.label :close_price %><br>
+    <%= f.text_field :close_price %>
+  </div>
+  <div class="field">
+    <%= f.label :low_price %><br>
+    <%= f.text_field :low_price %>
+  </div>
+  <div class="field">
+    <%= f.label :high_price %><br>
+    <%= f.text_field :high_price %>
+  </div>
+  <div class="field">
+    <%= f.label :volume %><br>
+    <%= f.text_field :volume %>
+  </div>
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

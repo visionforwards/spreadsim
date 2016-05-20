@@ -1,0 +1,44 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Instrument:</strong>
+  <%= @period.instrument %>
+</p>
+
+<p>
+  <strong>Quote date:</strong>
+  <%= @period.quote_date %>
+</p>
+
+<p>
+  <strong>Quote time:</strong>
+  <%= @period.quote_time %>
+</p>
+
+<p>
+  <strong>Open price:</strong>
+  <%= @period.open_price %>
+</p>
+
+<p>
+  <strong>Close price:</strong>
+  <%= @period.close_price %>
+</p>
+
+<p>
+  <strong>Low price:</strong>
+  <%= @period.low_price %>
+</p>
+
+<p>
+  <strong>High price:</strong>
+  <%= @period.high_price %>
+</p>
+
+<p>
+  <strong>Volume:</strong>
+  <%= @period.volume %>
+</p>
+
+<%= link_to 'Edit', edit_period_path(@period) %> |
+<%= link_to 'Back', periods_path %>

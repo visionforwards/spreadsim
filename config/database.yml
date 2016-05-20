@@ -8,6 +8,8 @@ default: &default
 development:
   <<: *default
   database: spreadsim_development
+  username: spreadjunction
+  password: spreadjunction
 
   # The specified database role being used to connect to postgres.
   # To create additional roles in postgres see `$ createuser --help`.

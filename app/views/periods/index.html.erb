@@ -1,0 +1,41 @@
+<p id="notice"><%= notice %></p>
+
+<h1>Listing Periods</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Instrument</th>
+      <th>Quote date</th>
+      <th>Quote time</th>
+      <th>Open price</th>
+      <th>Close price</th>
+      <th>Low price</th>
+      <th>High price</th>
+      <th>Volume</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @periods.each do |period| %>
+      <tr>
+        <td><%= period.instrument %></td>
+        <td><%= period.quote_date %></td>
+        <td><%= period.quote_time %></td>
+        <td><%= period.open_price %></td>
+        <td><%= period.close_price %></td>
+        <td><%= period.low_price %></td>
+        <td><%= period.high_price %></td>
+        <td><%= period.volume %></td>
+        <td><%= link_to 'Show', period %></td>
+        <td><%= link_to 'Edit', edit_period_path(period) %></td>
+        <td><%= link_to 'Destroy', period, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Period', new_period_path %>
