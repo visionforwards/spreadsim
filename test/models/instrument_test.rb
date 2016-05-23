@@ -9,6 +9,7 @@
 #  exchange    :string
 #  created_at  :datetime         not null
 #  updated_at  :datetime         not null
+#  spread      :float
 #
 
 require 'test_helper'

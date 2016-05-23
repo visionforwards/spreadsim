@@ -9,8 +9,11 @@
 #  exchange    :string
 #  created_at  :datetime         not null
 #  updated_at  :datetime         not null
+#  spread      :float
 #
 
 class Instrument < ActiveRecord::Base
   has_many :periods, dependent: :destroy
+
+  validates_presence_of [:spread]
 end

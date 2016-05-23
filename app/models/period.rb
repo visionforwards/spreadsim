@@ -24,9 +24,19 @@ class Period < ActiveRecord::Base
   @closing_time = "16:30".to_time
 
   scope :for_date, ->(date) { where("quote_date = ?", date) }
-  scope :for_time, ->(time) {
-    where("quote_time = ?", time)
-  }
+  scope :for_time, ->(time) { where("quote_time = ?", time) }
   scope :first_trade_of_the_day, -> { where("quote_time >= ?", @opening_time).first }
   scope :last_trade_of_the_day, -> { where("quote_time <= ?", @closing_time).first }
+
+  def buy
+    open_price + 0.5 * spread
+  end
+
+  def sell
+    open_price - 0.5 * spread
+  end
+
+  def spread
+    self.instrument.spread
+  end
 end
