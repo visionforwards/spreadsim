@@ -1,6 +1,15 @@
 class PeriodsController < ApplicationController
   before_action :set_period, only: [:show, :edit, :update, :destroy]
 
+  def date
+    unless params[:quote_time]
+      @period = Period.for_date(Chronic.parse(params[:quote_date])).first_trade_of_the_day
+      redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: @period.quote_time)
+    else
+      @period = Period.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
+      redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: params[:quote_time])
+    end
+  end
   # GET /periods
   # GET /periods.json
   def index

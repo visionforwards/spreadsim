@@ -6,6 +6,8 @@ gem 'rails', '4.2.4'
 
 gem 'pg'
 
+gem 'jquery-ui-rails'
+
 # Use SCSS for stylesheets
 gem 'sass-rails', '~> 5.0'
 # Use Uglifier as compressor for JavaScript assets
@@ -50,6 +52,8 @@ gem 'faraday'
 gem 'quiet_assets'
 
 gem 'rails_12factor'
+
+gem 'chronic'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
