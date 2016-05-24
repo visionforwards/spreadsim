@@ -8,8 +8,8 @@
 <p>
   <strong>Quote date/time:</strong>
   <%= @period.quote_date %> <%= @period.quote_time %>
-  <%= link_to 'Backwards', period_path(@previous_hour_period.id) if @previous_hour_period %>
-  <%= link_to 'Forwards', period_path(@next_hour_period.id) if @next_hour_period %>
+  <%= link_to 'Backwards', period_path(@previous_hour_period.id), class: 'btn btn-default' if @previous_hour_period %>
+  <%= link_to 'Forwards', period_path(@next_hour_period.id), class: 'btn btn-default' if @next_hour_period %>
 </p>
 
 <p>

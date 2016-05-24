@@ -61,6 +61,18 @@ class InstrumentsController < ApplicationController
     end
   end
 
+  def upload
+    uploaded_io = params[:csv_file]
+    ap '!!!!!'
+    ap uploaded_io
+    File.open(Rails.root.join('public', 'uploads', uploaded_io.original_filename), 'wb') do |file|
+      csv = file.write(uploaded_io.read)
+      CSV.foreach(csv) do |row|
+        ap test
+      end
+    end
+  end
+
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_instrument
@@ -69,6 +81,6 @@ class InstrumentsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def instrument_params
-      params.require(:instrument).permit(:name, :short_name, :description, :exchange, :spread)
+      params.require(:instrument).permit(:name, :short_name, :description, :exchange, :spread, :csv_file)
     end
 end
