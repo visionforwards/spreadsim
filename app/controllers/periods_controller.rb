@@ -4,12 +4,17 @@ class PeriodsController < ApplicationController
   def date
     unless params[:quote_time]
       @period = Period.for_date(Chronic.parse(params[:quote_date])).first_trade_of_the_day
+      @next_hour_period = @period.next_period(1.hour)
+      @previous_hour_period = @period.previous_period(1.hour)
       redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: @period.quote_time)
     else
       @period = Period.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
+      @next_hour_period = @period.next_period(1.hour)
+      @previous_hour_period = @period.previous_period(1.hour)
       redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: params[:quote_time])
     end
   end
+
   # GET /periods
   # GET /periods.json
   def index
@@ -19,6 +24,8 @@ class PeriodsController < ApplicationController
   # GET /periods/1
   # GET /periods/1.json
   def show
+    @next_hour_period = @period.next_period(1.hour)
+    @previous_hour_period = @period.previous_period(1.hour)
   end
 
   # GET /periods/new
