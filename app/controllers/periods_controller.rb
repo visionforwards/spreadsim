@@ -18,7 +18,7 @@ class PeriodsController < ApplicationController
   # GET /periods
   # GET /periods.json
   def index
-    @periods = Period.all
+    @periods = Period.all.includes(:instrument)
   end
 
   # GET /periods/1

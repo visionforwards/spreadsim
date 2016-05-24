@@ -31,6 +31,7 @@
 <div class="well">
   <%= form_tag({action: :upload}, multipart: true) do %>
       <%= file_field_tag 'csv_file' %>
+      <%= hidden_field_tag 'id', @instrument.id %>
       <input type="submit" class="btn-primary" value="Upload">
   <% end %>
 </div>

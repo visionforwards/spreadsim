@@ -1,5 +1,5 @@
 class InstrumentsController < ApplicationController
-  before_action :set_instrument, only: [:show, :edit, :update, :destroy]
+  before_action :set_instrument, only: [:show, :edit, :update, :destroy, :upload]
 
   # GET /instruments
   # GET /instruments.json
@@ -63,14 +63,17 @@ class InstrumentsController < ApplicationController
 
   def upload
     uploaded_io = params[:csv_file]
-    ap '!!!!!'
-    ap uploaded_io
     File.open(Rails.root.join('public', 'uploads', uploaded_io.original_filename), 'wb') do |file|
-      csv = file.write(uploaded_io.read)
-      CSV.foreach(csv) do |row|
-        ap test
+      file.write(uploaded_io.read)
+      CSV.foreach(Rails.root.join('public', 'uploads', uploaded_io.original_filename)) do |row|
+        Period.new(instrument_id: @instrument.id, quote_date: Chronic.parse(row[0]),
+                   quote_time: Chronic.parse(row[1]), open_price: row[2],
+                   high_price: row[3], low_price: row[4], close_price: row[5],
+                   volume: row[6])
+            .save
       end
     end
+    redirect_to periods_path, notice: 'Sucessfully uploaded'
   end
 
   private
