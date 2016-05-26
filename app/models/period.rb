@@ -19,12 +19,14 @@ class Period < ActiveRecord::Base
   belongs_to :instrument
 
   validates_presence_of [:instrument_id]
+  validates_uniqueness_of :instrument_id, :scope => [:quote_date, :quote_time]
 
   @opening_time = "9:30".to_time
   @closing_time = "16:30".to_time
 
-  scope :for_date, ->(date) { where("quote_date >= ? and quote_date <= ?", date, date + 1.year) }
+  scope :for_date, ->(date) { where("quote_date = ?", date) }
   scope :for_time, ->(time) { where("quote_time >= ?", time) }
+  scope :for_time_backwards, ->(time) { where("quote_time <= ?", time) }
   scope :first_trade_of_the_day, -> { where("quote_time >= ?", @opening_time).first }
   scope :last_trade_of_the_day, -> { where("quote_time <= ?", @closing_time).last }
 
@@ -41,13 +43,32 @@ class Period < ActiveRecord::Base
   end
 
   def next_period(time)
-    self.instrument.periods.for_date(self.quote_date).for_time(self.quote_time + time).limit(1).first
+    nearest = self.instrument.periods.for_date(self.quote_date).for_time(self.quote_time + time).first
+    unless nearest
+      date_shift = 0
+      while nearest.nil? || !nearest.respond_to?(:id)
+        date_shift += 1
+        if date_shift == 365
+          return nil
+        end
+        nearest = self.instrument.periods.for_date(self.quote_date + date_shift.days).first_trade_of_the_day
+      end
+    end
+    nearest
   end
 
   def previous_period(time)
-    past_date = self.instrument.periods.where("quote_date <= ?", self.quote_date)
-    if past_date
-      past_date.order(quote_date: :desc).where("quote_time < ?", self.quote_time - time).limit(1).first
+    nearest = self.instrument.periods.for_date(self.quote_date).for_time_backwards(self.quote_time - time).last
+    unless nearest
+      date_shift = 0
+      while nearest.nil? || !nearest.respond_to?(:id)
+        date_shift += 1
+        if date_shift == 365
+          return nil
+        end
+        nearest = self.instrument.periods.where("quote_date = ?", self.quote_date - date_shift.days).last_trade_of_the_day
+      end
     end
+    nearest
   end
 end
