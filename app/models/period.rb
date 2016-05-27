@@ -21,14 +21,11 @@ class Period < ActiveRecord::Base
   validates_presence_of [:instrument_id]
   validates_uniqueness_of :instrument_id, :scope => [:quote_date, :quote_time]
 
-  @opening_time = "9:30".to_time
-  @closing_time = "16:30".to_time
-
   scope :for_date, ->(date) { where("quote_date = ?", date) }
   scope :for_time, ->(time) { where("quote_time >= ?", time) }
   scope :for_time_backwards, ->(time) { where("quote_time <= ?", time) }
-  scope :first_trade_of_the_day, -> { where("quote_time >= ?", @opening_time).first }
-  scope :last_trade_of_the_day, -> { where("quote_time <= ?", @closing_time).last }
+  scope :first_trade_of_the_day, -> { where("quote_time >= ?", "2000-01-01 9:30".to_time).first }
+  scope :last_trade_of_the_day, -> { where("quote_time <= ?", "2000-01-01 16:30".to_time).last }
 
   def buy
     open_price + 0.5 * spread
