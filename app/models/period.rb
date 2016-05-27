@@ -24,8 +24,8 @@ class Period < ActiveRecord::Base
   scope :for_date, ->(date) { where("quote_date = ?", date) }
   scope :for_time, ->(time) { where("quote_time >= ?", time) }
   scope :for_time_backwards, ->(time) { where("quote_time <= ?", time) }
-  scope :first_trade_of_the_day, -> { where("quote_time >= ?", "9:30").first }
-  scope :last_trade_of_the_day, -> { where("quote_time <= ?", "16:30").last }
+  scope :first_trade_of_the_day, -> { where("quote_time >= ?", "0:00").first }
+  scope :last_trade_of_the_day, -> { where("quote_time <= ?", "23:59").last }
 
   def buy
     open_price + 0.5 * spread
