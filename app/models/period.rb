@@ -36,7 +36,7 @@ class Period < ActiveRecord::Base
   end
 
   def close_price_of_the_day
-    last_trade = self.instrument.periods.where("quote_date = ?", self.quote_date).last_trade_of_the_day
+    last_trade = self.instrument.periods.for_date(self.quote_date).last_trade_of_the_day
     puts "!!!!!!!!!!!!!!!!!!"
     puts "!!!!!!!!!!!!!!!!!!"
     puts "!!!!!!!!!!!!!!!!!!"
