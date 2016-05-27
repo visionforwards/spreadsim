@@ -25,7 +25,7 @@ class Period < ActiveRecord::Base
   scope :for_time, ->(time) { where("quote_time >= ?", time) }
   scope :for_time_backwards, ->(time) { where("quote_time <= ?", time) }
   scope :first_trade_of_the_day, -> { where("quote_time >= ?", "2000-01-01 9:30".to_time).first }
-  scope :last_trade_of_the_day, -> { where("quote_time = ?", "2000-01-01 16:30".to_time).last }
+  scope :last_trade_of_the_day, -> { where("quote_time <= ?", "2000-01-01 16:30".to_time).last }
 
   def buy
     open_price + 0.5 * spread
@@ -36,7 +36,12 @@ class Period < ActiveRecord::Base
   end
 
   def close_price_of_the_day
-    self.instrument.periods.where("quote_date = ?", self.quote_date).last_trade_of_the_day.first.close_price
+    last_trade = self.instrument.periods.where("quote_date = ?", self.quote_date).last_trade_of_the_day
+    if  !last_trade.respond_to?(:empty)
+      last_trade.first.close_price
+    else
+      last_trade.close_price
+    end
   end
 
   def spread
