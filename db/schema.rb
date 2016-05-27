@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160523135440) do
+ActiveRecord::Schema.define(version: 20160527135311) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -21,9 +21,10 @@ ActiveRecord::Schema.define(version: 20160523135440) do
     t.string   "short_name"
     t.string   "description"
     t.string   "exchange"
-    t.datetime "created_at",  null: false
-    t.datetime "updated_at",  null: false
+    t.datetime "created_at",   null: false
+    t.datetime "updated_at",   null: false
     t.float    "spread"
+    t.date     "default_date"
   end
 
   add_index "instruments", ["exchange"], name: "index_instruments_on_exchange", using: :btree

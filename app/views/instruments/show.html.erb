@@ -27,7 +27,7 @@
   <div class="form-group">
     <label for="datepicker">By date:</label>
     <input type="hidden" name="instrument_id", id="instrument_id" value="<%= @instrument.id %>">
-    <input type="text" id="datepicker" name="quote_date" class="form-control" value="03/01/2012">
+    <input type="text" id="datepicker" name="quote_date" class="form-control" value="<%= @instrument.default_date.strftime("%m/%d/%Y") %>">
     <input type="submit" class="btn btn-primary" value="Load">
   </div>
 </form>
