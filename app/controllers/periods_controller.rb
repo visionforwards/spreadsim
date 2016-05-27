@@ -4,7 +4,7 @@ class PeriodsController < ApplicationController
   def date
     unless params[:quote_time]
       @period = Instrument.find(params[:instrument_id]).periods.for_date(Chronic.parse(params[:quote_date])).first_trade_of_the_day
-      if @period.empty?
+      if !@period.respond_to?(:id)
         redirect_to instrument_path(Instrument.find(params[:instrument_id])), alert: 'No periods found for selected date'
         return
       end
@@ -12,7 +12,7 @@ class PeriodsController < ApplicationController
       redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: @period.quote_time)
     else
       @period = Instrument.find(params[:instrument_id]).periods.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
-      if @period.empty?
+      if !@period.respond_to?(:id)
         redirect_to instrument_path(Instrument.find(params[:instrument_id])), alert: 'No periods found for selected date'
         return
       end
