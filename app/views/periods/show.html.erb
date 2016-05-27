@@ -7,9 +7,13 @@
 
 <p>
   <strong>Quote date/time:</strong>
-  <%= @period.quote_date %> <%= @period.quote_time %>
-  <%= link_to 'Backwards', period_path(@previous_hour_period.id), class: 'btn btn-default' if @previous_hour_period %>
-  <%= link_to 'Forwards', period_path(@next_hour_period.id), class: 'btn btn-default' if @next_hour_period %>
+  <%= @period.quote_date %> <%= @period.quote_time.to_formatted_s(:time) %>
+  <%= link_to '-1 day', period_path(@previous_day_period.id), class: 'btn btn-link' if @previous_day_period %>
+  <%= link_to '-1 hour', period_path(@previous_hour_period.id), class: 'btn btn-link' if @previous_hour_period %>
+  <%= link_to '-1 minute', period_path(@previous_minute_period.id), class: 'btn btn-link' if @previous_minute_period %>
+  <%= link_to '+1 minute', period_path(@next_minute_period.id), class: 'btn btn-link' if @next_minute_period %>
+  <%= link_to '+1 hour', period_path(@next_hour_period.id), class: 'btn btn-link' if @next_hour_period %>
+  <%= link_to '+1 day', period_path(@next_day_period.id), class: 'btn btn-link' if @next_day_period %>
 </p>
 
 <p>

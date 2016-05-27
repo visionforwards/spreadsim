@@ -4,13 +4,21 @@ class PeriodsController < ApplicationController
   def date
     unless params[:quote_time]
       @period = Period.for_date(Chronic.parse(params[:quote_date])).first_trade_of_the_day
+      @next_day_period = @period.next_period(1.day)
       @next_hour_period = @period.next_period(1.hour)
+      @next_minute_period = @period.next_period(1.minute)
+      @previous_minute_period = @period.previous_period(1.minute)
       @previous_hour_period = @period.previous_period(1.hour)
+      @previous_day_period = @period.previous_period(1.day)
       redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: @period.quote_time)
     else
       @period = Period.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
+      @next_day_period = @period.next_period(1.day)
       @next_hour_period = @period.next_period(1.hour)
+      @next_minute_period = @period.next_period(1.minute)
+      @previous_minute_period = @period.previous_period(1.minute)
       @previous_hour_period = @period.previous_period(1.hour)
+      @previous_day_period = @period.previous_period(1.day)
       redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: params[:quote_time])
     end
   end
@@ -24,8 +32,12 @@ class PeriodsController < ApplicationController
   # GET /periods/1
   # GET /periods/1.json
   def show
+    @next_day_period = @period.next_period(1.day)
     @next_hour_period = @period.next_period(1.hour)
+    @next_minute_period = @period.next_period(1.minute)
+    @previous_minute_period = @period.previous_period(1.minute)
     @previous_hour_period = @period.previous_period(1.hour)
+    @previous_day_period = @period.previous_period(1.day)
   end
 
   # GET /periods/new

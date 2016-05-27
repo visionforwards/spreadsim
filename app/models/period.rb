@@ -43,12 +43,25 @@ class Period < ActiveRecord::Base
   end
 
   def next_period(time)
+    if time == 1.day
+      nearest = self.instrument.periods.where("quote_date = ?", self.quote_date + time).for_time(self.quote_time).first
+      date_shift = 0
+      while nearest.nil? || !nearest.respond_to?(:id)
+        date_shift += 1
+        if date_shift == 10
+          return nil
+        end
+        nearest = self.instrument.periods.where("quote_date = ?", self.quote_date + date_shift.days)
+                      .for_time(self.quote_time).first
+      end
+      return nearest
+    end
     nearest = self.instrument.periods.for_date(self.quote_date).for_time(self.quote_time + time).first
     unless nearest
       date_shift = 0
       while nearest.nil? || !nearest.respond_to?(:id)
         date_shift += 1
-        if date_shift == 365
+        if date_shift == 10
           return nil
         end
         nearest = self.instrument.periods.for_date(self.quote_date + date_shift.days).first_trade_of_the_day
@@ -58,15 +71,30 @@ class Period < ActiveRecord::Base
   end
 
   def previous_period(time)
+    if time == 1.day
+      nearest = self.instrument.periods.where("quote_date = ?", self.quote_date - time)
+                    .for_time_backwards(self.quote_time).last
+      date_shift = 0
+      while nearest.nil? || !nearest.respond_to?(:id)
+        date_shift += 1
+        if date_shift == 10
+          return nil
+        end
+        nearest = self.instrument.periods.where("quote_date = ?", self.quote_date - date_shift.days)
+                      .for_time_backwards(self.quote_time).last
+      end
+      return nearest
+    end
     nearest = self.instrument.periods.for_date(self.quote_date).for_time_backwards(self.quote_time - time).last
     unless nearest
       date_shift = 0
       while nearest.nil? || !nearest.respond_to?(:id)
         date_shift += 1
-        if date_shift == 365
+        if date_shift == 10
           return nil
         end
-        nearest = self.instrument.periods.where("quote_date = ?", self.quote_date - date_shift.days).last_trade_of_the_day
+        nearest = self.instrument.periods.where("quote_date = ?", self.quote_date - date_shift.days)
+                      .last_trade_of_the_day
       end
     end
     nearest
