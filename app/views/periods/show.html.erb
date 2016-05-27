@@ -9,7 +9,7 @@
 
 <p>
   <strong>Instrument:</strong>
-  <%= @period.instrument.name %>
+  <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
 </p>
 
 <p>
