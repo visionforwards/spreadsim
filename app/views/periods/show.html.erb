@@ -41,6 +41,10 @@
   <strong>Sell:</strong>
   <%= @period.sell %>
 </p>
+<p>
+  <strong>Close price of the day:</strong>
+  <%= @period.close_price_of_the_day %>
+</p>
 
 <% unless !@next_day_first_trade_of_the_date.respond_to?(:id) %>
     <p>

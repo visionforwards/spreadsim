@@ -38,6 +38,10 @@ class Period < ActiveRecord::Base
     open_price - 0.5 * spread
   end
 
+  def close_price_of_the_day
+    self.instrument.periods.where("quote_date = ?", self.quote_date).last_trade_of_the_day.close_price
+  end
+
   def spread
     self.instrument.spread
   end
