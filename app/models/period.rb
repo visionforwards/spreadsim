@@ -40,8 +40,11 @@ class Period < ActiveRecord::Base
     puts "!!!!!!!!!!!!!!!!!!"
     puts "!!!!!!!!!!!!!!!!!!"
     puts "!!!!!!!!!!!!!!!!!!"
-    puts last_trade
+    last_trade.each do |trade|
+      puts trade.quote_time
+    end
     if last_trade.is_a?(Period::ActiveRecord_Relation)
+      raise 'Hello'
       last_trade.first.close_price
     else
       last_trade.close_price
