@@ -3,7 +3,11 @@ class PeriodsController < ApplicationController
 
   def date
     unless params[:quote_time]
-      @period = Period.for_date(Chronic.parse(params[:quote_date])).first_trade_of_the_day
+      @period = Instrument.find(params[:instrument_id]).periods.for_date(Chronic.parse(params[:quote_date])).first_trade_of_the_day
+      if @period.empty?
+        redirect_to instrument_path(Instrument.find(params[:instrument_id])), alert: 'No periods found for selected date'
+        return
+      end
       @next_day_period = @period.next_period(1.day)
       @next_hour_period = @period.next_period(1.hour)
       @next_minute_period = @period.next_period(1.minute)
@@ -12,7 +16,11 @@ class PeriodsController < ApplicationController
       @previous_day_period = @period.previous_period(1.day)
       redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: @period.quote_time)
     else
-      @period = Period.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
+      @period = Instrument.find(params[:instrument_id]).periods.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
+      if @period.empty?
+        redirect_to instrument_path(Instrument.find(params[:instrument_id])), alert: 'No periods found for selected date'
+        return
+      end
       @next_day_period = @period.next_period(1.day)
       @next_hour_period = @period.next_period(1.hour)
       @next_minute_period = @period.next_period(1.minute)

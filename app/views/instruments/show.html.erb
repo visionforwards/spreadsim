@@ -1,5 +1,3 @@
-<p id="notice"><%= notice %></p>
-
 <p>
   <strong>Name:</strong>
   <%= @instrument.name %>
@@ -24,6 +22,16 @@
   <strong>Exchange:</strong>
   <%= @instrument.exchange %>
 </p>
+
+<form action="/date">
+  <div class="form-group">
+    <label for="datepicker">By date:</label>
+    <input type="hidden" name="instrument_id", id="instrument_id" value="<%= @instrument.id %>">
+    <input type="text" id="datepicker" name="quote_date" class="form-control" value="03/01/2012">
+    <input type="submit" class="btn btn-primary" value="Load">
+  </div>
+</form>
+<hr>
 
 <%= link_to 'Edit', edit_instrument_path(@instrument) %> |
 <%= link_to 'Back', instruments_path %>
