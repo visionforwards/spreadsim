@@ -70,6 +70,10 @@ class Period < ActiveRecord::Base
     nearest
   end
 
+  def next_day_first_trade_of_the_day
+    self.instrument.periods.where("quote_date > ?", self.quote_date).first_trade_of_the_day
+  end
+
   def previous_period(time)
     if time == 1.day
       nearest = self.instrument.periods.where("quote_date = ?", self.quote_date - time)

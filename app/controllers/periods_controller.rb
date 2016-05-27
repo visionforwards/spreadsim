@@ -8,12 +8,7 @@ class PeriodsController < ApplicationController
         redirect_to instrument_path(Instrument.find(params[:instrument_id])), alert: 'No periods found for selected date'
         return
       end
-      @next_day_period = @period.next_period(1.day)
-      @next_hour_period = @period.next_period(1.hour)
-      @next_minute_period = @period.next_period(1.minute)
-      @previous_minute_period = @period.previous_period(1.minute)
-      @previous_hour_period = @period.previous_period(1.hour)
-      @previous_day_period = @period.previous_period(1.day)
+      set_periods
       redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: @period.quote_time)
     else
       @period = Instrument.find(params[:instrument_id]).periods.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
@@ -21,12 +16,7 @@ class PeriodsController < ApplicationController
         redirect_to instrument_path(Instrument.find(params[:instrument_id])), alert: 'No periods found for selected date'
         return
       end
-      @next_day_period = @period.next_period(1.day)
-      @next_hour_period = @period.next_period(1.hour)
-      @next_minute_period = @period.next_period(1.minute)
-      @previous_minute_period = @period.previous_period(1.minute)
-      @previous_hour_period = @period.previous_period(1.hour)
-      @previous_day_period = @period.previous_period(1.day)
+      set_periods
       redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: params[:quote_time])
     end
   end
@@ -41,12 +31,7 @@ class PeriodsController < ApplicationController
   # GET /periods/1
   # GET /periods/1.json
   def show
-    @next_day_period = @period.next_period(1.day)
-    @next_hour_period = @period.next_period(1.hour)
-    @next_minute_period = @period.next_period(1.minute)
-    @previous_minute_period = @period.previous_period(1.minute)
-    @previous_hour_period = @period.previous_period(1.hour)
-    @previous_day_period = @period.previous_period(1.day)
+    set_periods
   end
 
   # GET /periods/new
@@ -102,6 +87,16 @@ class PeriodsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_period
       @period = Period.find(params[:id])
+    end
+
+    def set_periods
+      @next_day_period = @period.next_period(1.day)
+      @next_hour_period = @period.next_period(1.hour)
+      @next_minute_period = @period.next_period(1.minute)
+      @previous_minute_period = @period.previous_period(1.minute)
+      @previous_hour_period = @period.previous_period(1.hour)
+      @previous_day_period = @period.previous_period(1.day)
+      @next_day_first_trade_of_the_date = @period.next_day_first_trade_of_the_day
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.

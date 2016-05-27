@@ -42,5 +42,13 @@
   <%= @period.sell %>
 </p>
 
+<% unless !@next_day_first_trade_of_the_date.respond_to?(:id) %>
+    <p>
+      <strong>Next day open price:</strong>
+      <%= @next_day_first_trade_of_the_date.open_price %>
+    </p>
+<% end %>
+
+
 <%= link_to 'Edit', edit_period_path(@period) %> |
 <%= link_to 'Back', periods_path %>
