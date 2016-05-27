@@ -34,7 +34,8 @@ class PeriodsController < ApplicationController
   # GET /periods
   # GET /periods.json
   def index
-    @periods = Period.all.includes(:instrument)
+    #@periods = Period.all.includes(:instrument)
+    redirect_to root_path
   end
 
   # GET /periods/1
