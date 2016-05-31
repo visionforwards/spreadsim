@@ -16,4 +16,12 @@ class Position < ActiveRecord::Base
   belongs_to :period
 
   enum position_type: [ :buy, :sell ]
+
+  def purchase_price
+    if self.position_type.buy?
+      self.period.buy
+    else
+      self.period.sell
+    end
+  end
 end

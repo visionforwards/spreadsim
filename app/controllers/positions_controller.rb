@@ -25,14 +25,14 @@ class PositionsController < ApplicationController
   # POST /positions.json
   def create
     @position = Position.new(position_params)
-    ap position_params
+    @period = @position.period
 
     respond_to do |format|
       if @position.save
-        format.html { redirect_to @position, notice: 'Position was successfully created.' }
+        format.html { redirect_to period_path(@period), notice: 'Position was successfully created.' }
         format.json { render :show, status: :created, location: @position }
       else
-        format.html { render :new }
+        format.html { redirect_to period_path(@period), alert: 'Error occurred, check fields.' }
         format.json { render json: @position.errors, status: :unprocessable_entity }
       end
     end
@@ -55,9 +55,10 @@ class PositionsController < ApplicationController
   # DELETE /positions/1
   # DELETE /positions/1.json
   def destroy
+    @period = @position.period
     @position.destroy
     respond_to do |format|
-      format.html { redirect_to positions_url, notice: 'Position was successfully destroyed.' }
+      format.html { redirect_to period_path(@period), notice: 'Position was successfully destroyed.' }
       format.json { head :no_content }
     end
   end
