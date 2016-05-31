@@ -1,58 +1,67 @@
 <div class="row">
-  <div class="col-lg-2 text-center"><%= link_to '-1 day', period_path(@previous_day_period.id), class: 'btn btn-link' if @previous_day_period %></div>
-  <div class="col-lg-2 text-center"><%= link_to '-1 hour', period_path(@previous_hour_period.id), class: 'btn btn-link' if @previous_hour_period %></div>
-  <div class="col-lg-2 text-center"><%= link_to '-1 minute', period_path(@previous_minute_period.id), class: 'btn btn-link' if @previous_minute_period %></div>
-  <div class="col-lg-2 text-center"><%= link_to '+1 minute', period_path(@next_minute_period.id), class: 'btn btn-link' if @next_minute_period %></div>
-  <div class="col-lg-2 text-center"><%= link_to '+1 hour', period_path(@next_hour_period.id), class: 'btn btn-link' if @next_hour_period %></div>
-  <div class="col-lg-2 text-center"><%= link_to '+1 day', period_path(@next_day_period.id), class: 'btn btn-link' if @next_day_period %></div>
-</div>
+  <div class="col-lg-9">
+    <div class="row">
+      <div class="col-lg-2 text-center"><%= link_to '-1 day', period_path(@previous_day_period.id), class: 'btn btn-link' if @previous_day_period %></div>
+      <div class="col-lg-2 text-center"><%= link_to '-1 hour', period_path(@previous_hour_period.id), class: 'btn btn-link' if @previous_hour_period %></div>
+      <div class="col-lg-2 text-center"><%= link_to '-1 minute', period_path(@previous_minute_period.id), class: 'btn btn-link' if @previous_minute_period %></div>
+      <div class="col-lg-2 text-center"><%= link_to '+1 minute', period_path(@next_minute_period.id), class: 'btn btn-link' if @next_minute_period %></div>
+      <div class="col-lg-2 text-center"><%= link_to '+1 hour', period_path(@next_hour_period.id), class: 'btn btn-link' if @next_hour_period %></div>
+      <div class="col-lg-2 text-center"><%= link_to '+1 day', period_path(@next_day_period.id), class: 'btn btn-link' if @next_day_period %></div>
+    </div>
 
-<p>
-  <strong>Instrument:</strong>
-  <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
-</p>
-
-<p>
-  <strong>Quote date/time:</strong>
-  <%= @period.quote_date %> <%= @period.quote_time.to_formatted_s(:time) %>
-</p>
-
-<p>
-  <strong>Open price:</strong>
-  <%= @period.open_price %>
-</p>
-
-<p>
-  <strong>Close price:</strong>
-  <%= @period.close_price %>
-</p>
-
-<p>
-  <strong>Volume:</strong>
-  <%= @period.volume %>
-</p>
-
-<p>
-  <strong>Buy:</strong>
-  <%= @period.buy %>
-</p>
-
-<p>
-  <strong>Sell:</strong>
-  <%= @period.sell %>
-</p>
-<p>
-  <strong>Close price of the day:</strong>
-  <%= @period.close_price_of_the_day %>
-</p>
-
-<% unless !@next_day_first_trade_of_the_date.respond_to?(:id) %>
     <p>
-      <strong>Next day open price:</strong>
-      <%= @next_day_first_trade_of_the_date.open_price %>
+      <strong>Instrument:</strong>
+      <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
     </p>
-<% end %>
+
+    <p>
+      <strong>Quote date/time:</strong>
+      <%= @period.quote_date %> <%= @period.quote_time.to_formatted_s(:time) %>
+    </p>
+
+    <p>
+      <strong>Open price:</strong>
+      <%= @period.open_price %>
+    </p>
+
+    <p>
+      <strong>Close price:</strong>
+      <%= @period.close_price %>
+    </p>
+
+    <p>
+      <strong>Volume:</strong>
+      <%= @period.volume %>
+    </p>
+
+    <p>
+      <strong>Buy:</strong>
+      <%= @period.buy %>
+    </p>
+
+    <p>
+      <strong>Sell:</strong>
+      <%= @period.sell %>
+    </p>
+    <p>
+      <strong>Close price of the day:</strong>
+      <%= @period.close_price_of_the_day %>
+    </p>
+
+    <% unless !@next_day_first_trade_of_the_date.respond_to?(:id) %>
+        <p>
+          <strong>Next day open price:</strong>
+          <%= @next_day_first_trade_of_the_date.open_price %>
+        </p>
+    <% end %>
 
 
-<%= link_to 'Edit', edit_period_path(@period) %> |
-<%= link_to 'Back', periods_path %>
+    <%= link_to 'Edit', edit_period_path(@period) %> |
+    <%= link_to 'Back', periods_path %>
+  </div>
+  <div class="col-lg-3">
+    <div class="well">
+      <h4>Positions</h4>
+    </div>
+  </div>
+</div>

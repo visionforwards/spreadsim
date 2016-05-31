@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160531155538) do
+ActiveRecord::Schema.define(version: 20160531172206) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -46,6 +46,18 @@ ActiveRecord::Schema.define(version: 20160531155538) do
   add_index "periods", ["instrument_id"], name: "index_periods_on_instrument_id", using: :btree
   add_index "periods", ["quote_date"], name: "index_periods_on_quote_date", using: :btree
 
+  create_table "positions", force: :cascade do |t|
+    t.integer  "user_id"
+    t.integer  "type"
+    t.integer  "amount"
+    t.integer  "period_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  add_index "positions", ["period_id"], name: "index_positions_on_period_id", using: :btree
+  add_index "positions", ["user_id"], name: "index_positions_on_user_id", using: :btree
+
   create_table "users", force: :cascade do |t|
     t.string   "email",                  default: "",      null: false
     t.string   "encrypted_password",     default: "",      null: false
@@ -66,4 +78,6 @@ ActiveRecord::Schema.define(version: 20160531155538) do
   add_index "users", ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true, using: :btree
 
   add_foreign_key "periods", "instruments"
+  add_foreign_key "positions", "periods"
+  add_foreign_key "positions", "users"
 end
