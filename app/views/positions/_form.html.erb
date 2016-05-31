@@ -16,16 +16,20 @@
   <% end %>
 
   <div class="control-group">
-    <%= f.label :user_id, :class => 'control-label' %>
     <div class="controls">
-      <%= f.text_field :user_id, :class => 'form-control' %>
+      <%= f.hidden_field :user_id, :class => 'form-control' %>
+      <%= f.hidden_field :period_id, :class => 'form-control' %>
     </div>
     <%= error_span(@position[:user_id]) %>
+    <%= error_span(@position[:period_id]) %>
   </div>
   <div class="control-group">
-    <%= f.label :type, :class => 'control-label' %>
+    <%= f.label :direction, :class => 'control-label' %>
     <div class="controls">
-      <%= f.text_field :type, :class => 'form-control' %>
+      <%= f.radio_button(:position_type, "buy") %>
+      <%= f.label :buy, :class => 'control-label' %>
+      <%= f.radio_button(:position_type, "sell") %>
+      <%= f.label :sell, :class => 'control-label' %>
     </div>
     <%= error_span(@position[:type]) %>
   </div>
@@ -36,17 +40,7 @@
     </div>
     <%= error_span(@position[:amount]) %>
   </div>
-  <div class="control-group">
-    <%= f.label :period_id, :class => 'control-label' %>
-    <div class="controls">
-      <%= f.text_field :period_id, :class => 'form-control' %>
-    </div>
-    <%= error_span(@position[:period_id]) %>
-  </div>
-
 
   <%= f.submit nil, :class => 'btn btn-primary' %>
-  <%= link_to t('.cancel', :default => t("helpers.links.cancel")),
-            positions_path, :class => 'btn btn-default' %>
 
 <% end %>

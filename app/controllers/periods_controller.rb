@@ -32,6 +32,7 @@ class PeriodsController < ApplicationController
   # GET /periods/1.json
   def show
     set_periods
+    @position = @period.positions.new(period_id: @period.id, user_id: current_user.id)
   end
 
   # GET /periods/new

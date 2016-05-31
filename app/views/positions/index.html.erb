@@ -7,7 +7,7 @@
     <tr>
       <th><%= model_class.human_attribute_name(:id) %></th>
       <th><%= model_class.human_attribute_name(:user_id) %></th>
-      <th><%= model_class.human_attribute_name(:type) %></th>
+      <th><%= model_class.human_attribute_name(:position_type) %></th>
       <th><%= model_class.human_attribute_name(:amount) %></th>
       <th><%= model_class.human_attribute_name(:period_id) %></th>
       <th><%= model_class.human_attribute_name(:created_at) %></th>
@@ -19,7 +19,7 @@
       <tr>
         <td><%= link_to position.id, position_path(position) %></td>
         <td><%= position.user_id %></td>
-        <td><%= position.type %></td>
+        <td><%= position.position_type %></td>
         <td><%= position.amount %></td>
         <td><%= position.period_id %></td>
         <td><%=l position.created_at %></td>

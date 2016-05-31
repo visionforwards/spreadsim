@@ -55,14 +55,21 @@
         </p>
     <% end %>
 
+    <div>
+      <hr>
+      <h4>New Position</h4>
+      <%= render partial: 'positions/form' %>
+    </div>
 
+
+    <hr>
     <%= link_to 'Edit', edit_period_path(@period) %> |
     <%= link_to 'Back', periods_path %>
   </div>
   <div class="col-lg-3">
     <div class="well">
       <h4>Positions</h4>
-      <% if @period.positions %>
+      <% if @period.positions.any? %>
       <% else %>
         <p>No positions found</p>
       <% end %>
