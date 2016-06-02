@@ -15,6 +15,9 @@ class Position < ActiveRecord::Base
   belongs_to :user
   belongs_to :period
 
+  validates :amount, numericality: { greater_than: 1, less_than: 100 }
+  validates_presence_of :position_type
+
   enum position_type: [ :buy, :sell ]
 
   def purchase_price
