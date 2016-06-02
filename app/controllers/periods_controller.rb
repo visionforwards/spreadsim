@@ -33,7 +33,7 @@ class PeriodsController < ApplicationController
   def show
     set_periods
     @position = @period.positions.new(period_id: @period.id, user_id: current_user.id, position_type: "buy")
-    @positions = current_user.positions
+    @positions = current_user.positions.includes(period: :instrument)
   end
 
   # GET /periods/new
@@ -88,7 +88,7 @@ class PeriodsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_period
-      @period = Period.find(params[:id])
+      @period = Period.includes(:instrument).find(params[:id])
     end
 
     def set_periods

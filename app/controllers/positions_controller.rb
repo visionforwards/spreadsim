@@ -70,7 +70,7 @@ class PositionsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_position
-      @position = current_user.positions.find(params[:id])
+      @position = current_user.positions.find(params[:id]).includes(:period)
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.
