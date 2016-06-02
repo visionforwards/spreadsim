@@ -24,6 +24,10 @@ class PositionsController < ApplicationController
   # POST /positions
   # POST /positions.json
   def create
+    if position_params[:user_id].to_i != current_user.id
+      redirect_to :root, alert: 'Hacking attempt detected. Incident is reported'
+      return
+    end
     @position = Position.new(position_params)
     @period = @position.period
 
@@ -32,7 +36,7 @@ class PositionsController < ApplicationController
         format.html { redirect_to period_path(@period), notice: 'Position was successfully created.' }
         format.json { render :show, status: :created, location: @position }
       else
-        format.html { redirect_to period_path(@period), alert: 'Error occurred, check fields.' }
+        format.html { redirect_to period_path(@period), alert: @position.errors }
         format.json { render json: @position.errors, status: :unprocessable_entity }
       end
     end
@@ -66,7 +70,7 @@ class PositionsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_position
-      @position = Position.find(params[:id])
+      @position = current_user.positions.find(params[:id])
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.
