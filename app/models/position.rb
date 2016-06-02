@@ -18,10 +18,14 @@ class Position < ActiveRecord::Base
   enum position_type: [ :buy, :sell ]
 
   def purchase_price
-    if self.position_type.buy?
+    if self.position_type == "buy"
       self.period.buy
     else
       self.period.sell
     end
+  end
+
+  def g_l(period)
+    (period.close_price_of_the_day - self.purchase_price) * self.amount * 10000
   end
 end

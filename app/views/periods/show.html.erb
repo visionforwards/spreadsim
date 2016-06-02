@@ -1,5 +1,5 @@
 <div class="row">
-  <div class="col-lg-9">
+  <div class="col-lg-8">
     <div class="row">
       <div class="col-lg-2 text-center"><%= link_to '-1 day', period_path(@previous_day_period.id), class: 'btn btn-link' if @previous_day_period %></div>
       <div class="col-lg-2 text-center"><%= link_to '-1 hour', period_path(@previous_hour_period.id), class: 'btn btn-link' if @previous_hour_period %></div>
@@ -43,6 +43,7 @@
       <strong>Sell:</strong>
       <%= @period.sell %>
     </p>
+
     <p>
       <strong>Close price of the day:</strong>
       <%= @period.close_price_of_the_day %>
@@ -66,12 +67,44 @@
     <%= link_to 'Edit', edit_period_path(@period) %> |
     <%= link_to 'Back', periods_path %>
   </div>
-  <div class="col-lg-3">
+  <div class="col-lg-4">
     <div class="well">
       <h4>Positions</h4>
-      <% if @period.positions.any? %>
+      <% if @positions %>
+          <table class="table table-responsive table-condensed">
+            <thead>
+            <tr>
+              <th></th>
+              <th>Sym</th>
+              <th>Entry</th>
+              <th>Last</th>
+              <th>G/L</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% @positions.each do |position| %>
+                <tr>
+                  <td>
+                    <span class="label label-success"><%= position.position_type %></span>
+                  </td>
+                  <td>
+                    <%= position.amount %>*<%= position.period.instrument.short_name %>
+                  </td>
+                  <td>
+                    <%= position.purchase_price.round(4) %>
+                  </td>
+                  <td>
+                    <%= @period.close_price_of_the_day.round(4) %>
+                  </td>
+                  <td>
+                    <%= position.g_l(@period).round(4) %>
+                  </td>
+                </tr>
+            <% end %>
+            </tbody>
+          </table>
       <% else %>
-        <p>No positions found</p>
+          <p>No positions found</p>
       <% end %>
     </div>
   </div>
