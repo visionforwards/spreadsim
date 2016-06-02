@@ -51,8 +51,10 @@
             <li><%= link_to "Instruments", instruments_path  %></li>
           </ul>
           <ul class="pull-right user-info">
-            <li><%= current_user.email %></li>
-            <li>Balance: <%= current_user.balance %></li>
+            <% if user_signed_in? %>
+              <li><%= current_user.email %></li>
+              <li>Balance: <%= current_user.balance %></li>
+            <% end %>
           </ul>
         </div>
       </div>
