@@ -44,18 +44,6 @@
       <%= @period.sell %>
     </p>
 
-    <p>
-      <strong>Close price of the day:</strong>
-      <%= @period.close_price_of_the_day %>
-    </p>
-
-    <% unless !@next_day_first_trade_of_the_date.respond_to?(:id) %>
-        <p>
-          <strong>Next day open price:</strong>
-          <%= @next_day_first_trade_of_the_date.open_price %>
-        </p>
-    <% end %>
-
     <div>
       <hr>
       <h4>New Position</h4>
@@ -94,7 +82,7 @@
                     <%= position.purchase_price.round(4) %>
                   </td>
                   <td>
-                    <%= @period.close_price_of_the_day.round(4) %>
+                    <%= @period.close_price.round(4) %>
                   </td>
                   <td>
                     <%= position.g_l(@period).round(4) %>
