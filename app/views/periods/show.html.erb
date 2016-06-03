@@ -56,7 +56,7 @@
     <%= link_to 'Back', periods_path %>
   </div>
   <div class="col-lg-5">
-    <div class="well">
+    <div class="well" id="positions">
       <h4>Positions</h4>
       <% if @positions %>
           <table class="table table-responsive table-condensed">
@@ -67,7 +67,7 @@
               <th>Entry</th>
               <th>Last</th>
               <th>G/L</th>
-              <th>Close</th>
+              <th class="position-close">Close</th>
             </tr>
             </thead>
             <tbody>
@@ -90,7 +90,7 @@
                   <td>
                     <%= position.g_l(@period).round(4) %>
                   </td>
-                  <td>
+                  <td class="position-close">
                     <%= link_to sanitize('<i class="fa fa-times-circle" aria-hidden="true"></i>'),
                                 close_position_path(id: position.id) %>
                   </td>
