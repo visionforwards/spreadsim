@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   devise_for :users
   resources :periods
   get 'date', to: 'periods#date'
+  get 'close-position', to: 'positions#close', as: 'close_position'
 
   resources :instruments
 

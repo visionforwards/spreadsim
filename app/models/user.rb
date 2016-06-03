@@ -25,4 +25,11 @@ class User < ActiveRecord::Base
          :recoverable, :rememberable, :trackable, :validatable
 
   has_many :positions
+
+  def change_balance(amount)
+    ap self.balance
+    ap amount
+    self.balance += amount
+    self.save
+  end
 end

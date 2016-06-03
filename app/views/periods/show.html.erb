@@ -1,5 +1,5 @@
 <div class="row">
-  <div class="col-lg-8">
+  <div class="col-lg-7">
     <div class="row">
       <div class="col-lg-2 text-center"><%= link_to '-1 day', period_path(@previous_day_period.id), class: 'btn btn-link' if @previous_day_period %></div>
       <div class="col-lg-2 text-center"><%= link_to '-1 hour', period_path(@previous_hour_period.id), class: 'btn btn-link' if @previous_hour_period %></div>
@@ -55,7 +55,7 @@
     <%= link_to 'Edit', edit_period_path(@period) %> |
     <%= link_to 'Back', periods_path %>
   </div>
-  <div class="col-lg-4">
+  <div class="col-lg-5">
     <div class="well">
       <h4>Positions</h4>
       <% if @positions %>
@@ -67,6 +67,7 @@
               <th>Entry</th>
               <th>Last</th>
               <th>G/L</th>
+              <th>Close</th>
             </tr>
             </thead>
             <tbody>
@@ -88,6 +89,10 @@
                   </td>
                   <td>
                     <%= position.g_l(@period).round(4) %>
+                  </td>
+                  <td>
+                    <%= link_to sanitize('<i class="fa fa-times-circle" aria-hidden="true"></i>'),
+                                close_position_path(id: position.id) %>
                   </td>
                 </tr>
             <% end %>

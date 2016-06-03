@@ -1,6 +1,11 @@
 class PositionsController < ApplicationController
-  before_action :set_position, only: [:show, :edit, :update, :destroy]
+  before_action :set_position, only: [:show, :edit, :update, :destroy, :close]
 
+  def close
+    current_user.change_balance(@position.g_l(@position.period))
+    redirect_to period_path(@position.period)
+    @position.destroy
+  end
   # GET /positions
   # GET /positions.json
   def index
