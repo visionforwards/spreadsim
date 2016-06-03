@@ -73,7 +73,9 @@
             <% @positions.each do |position| %>
                 <tr>
                   <td>
-                    <span class="label label-success"><%= position.position_type %></span>
+                    <span class="label <%= buy_sell_label_class(position) %>">
+                      <%= buy_sell_position_label(position) %>
+                    </span>
                   </td>
                   <td>
                     <%= position.amount %>*<%= position.period.instrument.short_name %>
