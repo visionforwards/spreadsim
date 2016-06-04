@@ -36,12 +36,12 @@
 
     <p>
       <strong>Buy:</strong>
-      <%= @period.buy.round(4) %>
+      <%= @period.buy.round(5) %>
     </p>
 
     <p>
       <strong>Sell:</strong>
-      <%= @period.sell.round(4) %>
+      <%= @period.sell.round(5) %>
     </p>
 
     <div>
@@ -82,13 +82,13 @@
                     <%= position.amount %>*<%= position.period.instrument.short_name %>
                   </td>
                   <td>
-                    <%= position.purchase_price.round(4) %>
+                    <%= position.purchase_price.round(5) %>
                   </td>
                   <td>
-                    <%= @period.close_price.round(4) %>
+                    <%= @period.close_price.round(5) %>
                   </td>
                   <td>
-                    <%= position.g_l(@period).round(4) %>
+                    <%= position.g_l(@period).round(5) %>
                   </td>
                   <td class="position-close">
                     <%= link_to sanitize('<i class="fa fa-times-circle" aria-hidden="true"></i>'),
