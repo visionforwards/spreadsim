@@ -29,11 +29,11 @@ class Period < ActiveRecord::Base
   scope :last_trade_of_the_day, -> { where("quote_time <= ?", "23:59").last }
 
   def buy
-    open_price + 0.5 * spread
+    close_price + 0.5 * spread
   end
 
   def sell
-    open_price - 0.5 * spread
+    close_price - 0.5 * spread
   end
 
   def close_price_of_the_day
