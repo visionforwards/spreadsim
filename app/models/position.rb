@@ -31,9 +31,9 @@ class Position < ActiveRecord::Base
   def g_l(period)
     case self.position_type
       when 'buy'
-        (period.close_price - self.purchase_price) * self.amount * 10000
+        (period.close_price.round(4) - self.purchase_price.round(4)) * self.amount * 10000
       when 'sell'
-        (self.purchase_price - period.close_price) * self.amount * 10000
+        (self.purchase_price.round(4) - period.close_price.round(4)) * self.amount * 10000
       else
         ''
     end
