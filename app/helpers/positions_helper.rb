@@ -12,9 +12,9 @@ module PositionsHelper
 
   def buy_sell_position_label(position)
     case position.position_type
-      when 'buy'
-        'S'
       when 'sell'
+        'S'
+      when 'buy'
         'L'
       else
         ''
