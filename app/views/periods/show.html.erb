@@ -21,12 +21,12 @@
 
     <p>
       <strong>Open price:</strong>
-      <%= @period.open_price %>
+      <%= @period.open_price.round(4) %>
     </p>
 
     <p>
       <strong>Close price:</strong>
-      <%= @period.close_price %>
+      <%= @period.close_price.round(4) %>
     </p>
 
     <p>
@@ -36,12 +36,12 @@
 
     <p>
       <strong>Buy:</strong>
-      <%= @period.buy %>
+      <%= @period.buy.round(4) %>
     </p>
 
     <p>
       <strong>Sell:</strong>
-      <%= @period.sell %>
+      <%= @period.sell.round(4) %>
     </p>
 
     <div>
