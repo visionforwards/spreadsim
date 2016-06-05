@@ -9,6 +9,7 @@
 #  period_id     :integer
 #  created_at    :datetime         not null
 #  updated_at    :datetime         not null
+#  closed        :boolean
 #
 
 class Position < ActiveRecord::Base
@@ -19,6 +20,9 @@ class Position < ActiveRecord::Base
   validates_presence_of :position_type
 
   enum position_type: [ :buy, :sell ]
+
+  scope :closed_status, -> { where("closed = true") }
+  scope :open_status, -> { where("closed = false") }
 
   def purchase_price
     if self.position_type == 'buy'

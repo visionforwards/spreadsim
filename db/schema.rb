@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160531185032) do
+ActiveRecord::Schema.define(version: 20160605134543) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -51,8 +51,9 @@ ActiveRecord::Schema.define(version: 20160531185032) do
     t.integer  "position_type"
     t.integer  "amount"
     t.integer  "period_id"
-    t.datetime "created_at",    null: false
-    t.datetime "updated_at",    null: false
+    t.datetime "created_at",                    null: false
+    t.datetime "updated_at",                    null: false
+    t.boolean  "closed",        default: false
   end
 
   add_index "positions", ["period_id"], name: "index_positions_on_period_id", using: :btree

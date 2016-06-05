@@ -2,10 +2,13 @@ class PositionsController < ApplicationController
   before_action :set_position, only: [:show, :edit, :update, :destroy, :close]
 
   def close
-    current_user.change_balance(@position.g_l(@position.period))
-    redirect_to period_path(@position.period)
-    @position.destroy
+    @period = Period.find(params[:period_id])
+    current_user.change_balance(@position.g_l(@period))
+    redirect_to period_path(@period)
+    @position.closed = true
+    @position.save
   end
+
   # GET /positions
   # GET /positions.json
   def index
@@ -80,6 +83,6 @@ class PositionsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def position_params
-      params.require(:position).permit(:user_id, :position_type, :amount, :period_id)
+      params.require(:position).permit(:user_id, :position_type, :amount, :period_id, :closed)
     end
 end
