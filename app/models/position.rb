@@ -9,7 +9,7 @@
 #  period_id     :integer
 #  created_at    :datetime         not null
 #  updated_at    :datetime         not null
-#  closed        :boolean
+#  closed        :boolean          default("false")
 #
 
 class Position < ActiveRecord::Base
