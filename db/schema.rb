@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160605134543) do
+ActiveRecord::Schema.define(version: 20160605194538) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -29,6 +29,18 @@ ActiveRecord::Schema.define(version: 20160605134543) do
 
   add_index "instruments", ["exchange"], name: "index_instruments_on_exchange", using: :btree
   add_index "instruments", ["name"], name: "index_instruments_on_name", using: :btree
+
+  create_table "orders", force: :cascade do |t|
+    t.integer  "user_id"
+    t.integer  "position_id"
+    t.float    "level",       default: 0.0
+    t.integer  "amount",      default: 0
+    t.datetime "created_at",                null: false
+    t.datetime "updated_at",                null: false
+  end
+
+  add_index "orders", ["position_id"], name: "index_orders_on_position_id", using: :btree
+  add_index "orders", ["user_id"], name: "index_orders_on_user_id", using: :btree
 
   create_table "periods", force: :cascade do |t|
     t.integer  "instrument_id"
@@ -78,6 +90,8 @@ ActiveRecord::Schema.define(version: 20160605134543) do
   add_index "users", ["email"], name: "index_users_on_email", unique: true, using: :btree
   add_index "users", ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true, using: :btree
 
+  add_foreign_key "orders", "positions"
+  add_foreign_key "orders", "users"
   add_foreign_key "periods", "instruments"
   add_foreign_key "positions", "periods"
   add_foreign_key "positions", "users"

@@ -24,7 +24,8 @@ class User < ActiveRecord::Base
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :trackable, :validatable
 
-  has_many :positions
+  has_many :positions, dependent: :destroy
+  has_many :orders, dependent: :destroy
 
   def change_balance(amount)
     ap self.balance

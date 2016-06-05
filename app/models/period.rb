@@ -17,7 +17,8 @@
 
 class Period < ActiveRecord::Base
   belongs_to :instrument
-  has_many :positions
+  has_many :positions, dependent: :destroy
+  has_many :orders, dependent: :destroy
 
   validates_presence_of [:instrument_id]
   validates_uniqueness_of :instrument_id, :scope => [:quote_date, :quote_time]

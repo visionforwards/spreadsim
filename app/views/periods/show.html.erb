@@ -36,20 +36,35 @@
 
     <p>
       <strong>Buy:</strong>
-      <%= @period.buy.round(5) %>
+      <span id="buy_price"><%= @period.buy.round(5) %></span>
     </p>
 
     <p>
       <strong>Sell:</strong>
-      <%= @period.sell.round(5) %>
+      <span id="sell_price"><%= @period.sell.round(5) %></span>
     </p>
 
     <div>
       <hr>
-      <h4>New Position</h4>
-      <%= render partial: 'positions/form' %>
-    </div>
+      <!-- Nav tabs -->
+      <ul class="nav nav-tabs pull-left" role="tablist">
+        <li role="presentation" class="active"><a href="#position" aria-controls="position" role="tab" data-toggle="tab">Position</a></li>
+        <li role="presentation"><a href="#order" aria-controls="order" role="tab" data-toggle="tab">Order</a></li>
+      </ul>
+      <div class="clearfix"></div>
 
+      <!-- Tab panes -->
+      <div class="tab-content">
+        <div role="tabpanel" class="tab-pane active" id="position">
+          <div>
+            <h4>New Position</h4>
+            <%= render partial: 'positions/form' %>
+          </div>
+        </div>
+        <div role="tabpanel" class="tab-pane" id="order">...</div>
+      </div>
+
+    </div>
 
     <hr>
     <%= link_to 'Edit', edit_period_path(@period) %> |
@@ -101,7 +116,8 @@
       <% else %>
           <p>No positions found</p>
       <% end %>
-      <h4>History</h4>
+      <hr>
+      <h4>Positions History</h4>
       <% if @positions_closed.any? %>
           <table class="table table-responsive table-condensed">
             <thead>
