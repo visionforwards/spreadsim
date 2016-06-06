@@ -1,66 +1,54 @@
-<%= form_for @order, :html => { :class => "form-horizontal order" } do |f| %>
+<%= form_for @order, :html => {:class => "form-horizontal order"} do |f| %>
 
     <% if @order.errors.any? %>
-    <div id="error_expl" class="panel panel-danger">
-      <div class="panel-heading">
-        <h3 class="panel-title"><%= pluralize(@order.errors.count, "error") %> prohibited this order from being saved:</h3>
+        <div id="error_expl" class="panel panel-danger">
+          <div class="panel-heading">
+            <h3 class="panel-title"><%= pluralize(@order.errors.count, "error") %> prohibited this order from being
+              saved:</h3>
+          </div>
+          <div class="panel-body">
+            <ul>
+              <% @order.errors.full_messages.each do |msg| %>
+                  <li><%= msg %></li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+    <% end %>
+
+    <div class="control-group">
+      <div class="controls">
+        <%= f.hidden_field :user_id, :class => 'form-control' %>
+        <%= f.hidden_field :period_id, :class => 'form-control' %>
       </div>
-      <div class="panel-body">
-        <ul>
-        <% @order.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
-        <% end %>
-        </ul>
+      <%= error_span(@order[:user_id]) %>
+      <%= error_span(@order[:period_id]) %>
+    </div>
+    <div class="control-group">
+      <%= f.label :order_direction, :class => 'control-label' %>
+      <div class="controls">
+        <%= f.radio_button(:order_direction, "buy") %>
+        <%= f.label :buy, :class => 'control-label' %>
+        <%= f.radio_button(:order_direction, "sell") %>
+        <%= f.label :sell, :class => 'control-label' %>
       </div>
+      <%= error_span(@order[:order_direction]) %>
     </div>
-  <% end %>
+    <div class="control-group">
+      <%= f.label :level, :class => 'control-label' %>
+      <div class="controls">
+        <%= f.number_field :level, {:class => 'form-control'} %>
+      </div>
+      <%= error_span(@order[:level]) %>
+    </div>
+    <div class="control-group">
+      <%= f.label :amount, :class => 'control-label' %>
+      <div class="controls">
+        <%= f.number_field :amount, {value: 1, min: 1, max: 100, class: 'form-control'} %>
+      </div>
+      <%= error_span(@order[:amount]) %>
+    </div>
 
-  <div class="control-group">
-    <%= f.label :user_id, :class => 'control-label' %>
-    <div class="controls">
-      <%= f.text_field :user_id, :class => 'form-control' %>
-    </div>
-    <%= error_span(@order[:user_id]) %>
-  </div>
-  <div class="control-group">
-    <%= f.label :period_id, :class => 'control-label' %>
-    <div class="controls">
-      <%= f.text_field :period_id, :class => 'form-control' %>
-    </div>
-    <%= error_span(@order[:period_id]) %>
-  </div>
-  <div class="control-group">
-    <%= f.label :level, :class => 'control-label' %>
-    <div class="controls">
-      <%= f.text_field :level, :class => 'form-control' %>
-    </div>
-    <%= error_span(@order[:level]) %>
-  </div>
-  <div class="control-group">
-    <%= f.label :amount, :class => 'control-label' %>
-    <div class="controls">
-      <%= f.text_field :amount, :class => 'form-control' %>
-    </div>
-    <%= error_span(@order[:amount]) %>
-  </div>
-  <div class="control-group">
-    <%= f.label :closed, :class => 'control-label' %>
-    <div class="controls">
-      <%= f.text_field :closed, :class => 'form-control' %>
-    </div>
-    <%= error_span(@order[:closed]) %>
-  </div>
-  <div class="control-group">
-    <%= f.label :order_direction, :class => 'control-label' %>
-    <div class="controls">
-      <%= f.text_field :order_direction, :class => 'form-control' %>
-    </div>
-    <%= error_span(@order[:order_direction]) %>
-  </div>
-
-
-  <%= f.submit nil, :class => 'btn btn-primary' %>
-  <%= link_to t('.cancel', :default => t("helpers.links.cancel")),
-            orders_path, :class => 'btn btn-default' %>
+    <%= f.submit nil, :class => 'btn btn-primary' %>
 
 <% end %>

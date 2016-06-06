@@ -36,6 +36,8 @@ class PeriodsController < ApplicationController
     @order = @period.orders.new(period_id: @period.id, user_id: current_user.id)
     @positions_open = current_user.positions.open_status.includes(period: :instrument)
     @positions_closed = current_user.positions.closed_status.includes(period: :instrument)
+    @orders_open = current_user.orders.open_status.includes(period: :instrument)
+    @orders_closed = current_user.orders.closed_status.includes(period: :instrument)
   end
 
   # GET /periods/new

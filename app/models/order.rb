@@ -24,6 +24,9 @@ class Order < ActiveRecord::Base
 
   enum order_direction: [ :buy, :sell ]
 
+  scope :closed_status, -> { where("closed = true") }
+  scope :open_status, -> { where("closed = false") }
+
   def order_type
     case order_direction
       when 'buy'

@@ -122,6 +122,9 @@
           <p>No positions found</p>
       <% end %>
       <hr>
+      <h4>Orders</h4>
+      <%= render partial: 'orders/list', locals: { orders: @orders_open } %>
+      <hr>
       <h4>Positions History</h4>
       <% if @positions_closed.any? %>
           <table class="table table-responsive table-condensed">
