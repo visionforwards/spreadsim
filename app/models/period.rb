@@ -111,4 +111,18 @@ class Period < ActiveRecord::Base
     end
     nearest
   end
+
+  def check_orders(orders, user)
+    if orders.any?
+      orders.each do |order|
+        if DateTime.parse("#{order.period.quote_date} #{order.period.quote_time}") < DateTime.parse("#{self.quote_date} #{self.quote_time}")
+          if order.order_direction == 'buy' && self.buy < order.level
+            #Create position
+          end
+        else
+          order.destroy
+        end
+      end
+    end
+  end
 end
