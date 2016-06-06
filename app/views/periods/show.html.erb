@@ -164,6 +164,9 @@
       <% else %>
           <p>No positions found</p>
       <% end %>
+      <hr>
+      <h4>Orders History</h4>
+      <%= render partial: 'orders/list', locals: { orders: @orders_closed } %>
     </div>
   </div>
 </div>
