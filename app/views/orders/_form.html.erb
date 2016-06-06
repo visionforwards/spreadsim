@@ -27,9 +27,9 @@
     <div class="control-group">
       <%= f.label :order_direction, :class => 'control-label' %>
       <div class="controls">
-        <%= f.radio_button(:order_direction, "buy") %>
+        <%= f.radio_button(:order_direction, "buy", {class: 'order_radio_buy'}) %>
         <%= f.label :buy, :class => 'control-label' %>
-        <%= f.radio_button(:order_direction, "sell") %>
+        <%= f.radio_button(:order_direction, "sell", {class: 'order_radio_sell'}) %>
         <%= f.label :sell, :class => 'control-label' %>
       </div>
       <%= error_span(@order[:order_direction]) %>
@@ -37,7 +37,7 @@
     <div class="control-group">
       <%= f.label :level, :class => 'control-label' %>
       <div class="controls">
-        <%= f.number_field :level, {:class => 'form-control'} %>
+        <%= f.number_field :level, {:class => 'form-control order_level'} %>
       </div>
       <%= error_span(@order[:level]) %>
     </div>

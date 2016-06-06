@@ -111,7 +111,7 @@
                     <%= position.g_l(@period).round(5) %>
                   </td>
                   <td class="position-close">
-                    <%= link_to sanitize('<i class="fa fa-times-circle" aria-hidden="true"></i>'),
+                    <%= link_to sanitize('<i class="fa fa-times-circle text-danger" aria-hidden="true"></i>'),
                                 close_position_path(id: position.id, period_id: @period.id) %>
                   </td>
                 </tr>
