@@ -48,7 +48,7 @@
       <hr>
       <!-- Nav tabs -->
       <ul class="nav nav-tabs pull-left" role="tablist">
-        <li role="presentation" class="active"><a href="#position" aria-controls="position" role="tab" data-toggle="tab">Position</a></li>
+        <li role="presentation" class="active"><a href="#position" aria-controls="position" role="tab" data-toggle="tab">Market</a></li>
         <li role="presentation"><a href="#order" aria-controls="order" role="tab" data-toggle="tab">Order</a></li>
       </ul>
       <div class="clearfix"></div>
@@ -61,7 +61,12 @@
             <%= render partial: 'positions/form' %>
           </div>
         </div>
-        <div role="tabpanel" class="tab-pane" id="order">...</div>
+        <div role="tabpanel" class="tab-pane" id="order">
+          <div>
+            <h4>New Order</h4>
+            <%= render partial: 'orders/form' %>
+          </div>
+        </div>
       </div>
 
     </div>
