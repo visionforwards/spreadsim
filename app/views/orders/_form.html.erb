@@ -37,7 +37,7 @@
     <div class="control-group">
       <%= f.label :level, :class => 'control-label' %>
       <div class="controls">
-        <%= f.number_field :level, {:class => 'form-control order_level'} %>
+        <%= f.number_field :level, {:class => 'form-control order_level', :step => 0.00001} %>
       </div>
       <%= error_span(@order[:level]) %>
     </div>

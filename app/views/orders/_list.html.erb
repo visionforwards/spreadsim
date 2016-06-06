@@ -3,18 +3,20 @@
     <table class="table table-responsive table-condensed">
       <thead>
       <tr>
+        <th></th>
+        <th><%= model_class.human_attribute_name(:sym) %></th>
         <th><%= model_class.human_attribute_name(:level) %></th>
-        <th><%= model_class.human_attribute_name(:amount) %></th>
-        <th><%= model_class.human_attribute_name(:order_direction) %></th>
+        <th><%= model_class.human_attribute_name(:type) %></th>
         <th></th>
       </tr>
       </thead>
       <tbody>
       <% orders.each do |order| %>
           <tr>
+            <td><span class="label <%= buy_sell_order_label_class(order) %>"><%= buy_sell_order_label(order) %></span></td>
+            <td><%= order.amount %>*<%= order.period.instrument.short_name %></td>
             <td><%= order.level %></td>
-            <td><%= order.amount %></td>
-            <td><%= order.order_direction %></td>
+            <td><%= order.order_type.capitalize %></td>
             <td>
               <%= link_to sanitize('<i class="fa fa-times-circle text-danger" aria-hidden="true"></i>'),
                           order_path(order),
