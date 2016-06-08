@@ -30,17 +30,17 @@ class Order < ActiveRecord::Base
   def order_type
     if self.order_direction == 'buy'
       if self.level > self.period.close_price
-        return 'limit'
+        return 'stop'
       end
       if self.level < self.period.close_price
-        return 'stop'
+        return 'limit'
       end
     else
       if self.level > self.period.close_price
-        return 'stop'
+        return 'limit'
       end
       if self.level < self.period.close_price
-        return 'limit'
+        return 'stop'
       end
     end
   end
