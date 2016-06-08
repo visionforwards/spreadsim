@@ -30,8 +30,8 @@ class Period < ActiveRecord::Base
   scope :last_trade_of_the_day, -> { where("quote_time <= ?", "23:59").last }
   scope :between,
         ->(start_period, end_period) {
-          where("(quote_date = '#{start_period.quote_date}' AND quote_time > '#{start_period.quote_time}')
-           OR (quote_date > '#{start_period.quote_date}' AND quote_date < '#{end_period.quote_date}')
+          where("case when #{start_period.quote_date} = #{end_period.quote_date} then (quote_date = '#{start_period.quote_date}' AND quote_time > '#{start_period.quote_time}') end
+           OR case when #{start_period.quote_date}<#{end_period.quote_date} then (quote_date > '#{start_period.quote_date}' AND quote_date < '#{end_period.quote_date}') end
            OR case when #{start_period.quote_date}<#{end_period.quote_date} then (quote_date = '#{end_period.quote_date}' AND quote_time <= '#{end_period.quote_time}') end") }
 
   def buy
