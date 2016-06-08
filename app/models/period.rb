@@ -138,26 +138,26 @@ class Period < ActiveRecord::Base
   private
   def create_positions_between_periods(user, order, start_period, end_period)
     self.instrument.periods.between(start_period, end_period).each do |period|
-      if order.order_direction == 'buy' && order.order_type == 'stop' && period.buy < order.level
+      if order.order_direction == 'buy' && order.order_type == 'stop' && period.buy >= order.level
         Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount).save
         order.closed = true
         order.save
         return
       end
-      if order.order_direction == 'buy' && order.order_type == 'limit' && period.buy > order.level
+      if order.order_direction == 'buy' && order.order_type == 'limit' && period.buy <= order.level
         Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount).save
         order.closed = true
         order.save
         return
       end
 
-      if order.order_direction == 'sell' && order.order_type == 'stop' && period.sell < order.level
+      if order.order_direction == 'sell' && order.order_type == 'stop' && period.sell <= order.level
         Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount).save
         order.closed = true
         order.save
         return
       end
-      if order.order_direction == 'sell' && order.order_type == 'limit' && period.sell > order.level
+      if order.order_direction == 'sell' && order.order_type == 'limit' && period.sell >= order.level
         Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount).save
         order.closed = true
         order.save
