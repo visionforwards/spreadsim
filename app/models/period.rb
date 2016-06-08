@@ -32,7 +32,7 @@ class Period < ActiveRecord::Base
         ->(start_period, end_period) {
           where("(quote_date = '#{start_period.quote_date}' AND quote_time > '#{start_period.quote_time}')
            OR (quote_date > '#{start_period.quote_date}' AND quote_date < '#{end_period.quote_date}')
-           OR (quote_date = '#{end_period.quote_date}' AND quote_time <= '#{end_period.quote_time}')") }
+           OR case when #{start_period.quote_date}<#{end_period.quote_date} then (quote_date = '#{end_period.quote_date}' AND quote_time <= '#{end_period.quote_time}') end") }
 
   def buy
     (close_price + 0.5 * spread).round(5)
@@ -144,14 +144,14 @@ class Period < ActiveRecord::Base
         order.save
         return
       end
-      if order.order_direction == 'buy' && order.order_type == 'limit' && period.buy > order.level
+      if order.order_direction == 'buy' && order.order_type == 'limit' && period.buy < order.level
         Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount).save
         order.closed = true
         order.save
         return
       end
 
-      if order.order_direction == 'sell' && order.order_type == 'stop' && period.sell > order.level
+      if order.order_direction == 'sell' && order.order_type == 'stop' && period.sell < order.level
         Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount).save
         order.closed = true
         order.save
