@@ -1,12 +1,33 @@
 <div class="row">
   <div class="col-lg-7">
     <div class="row">
-      <div class="col-lg-2 text-center"><%= link_to '-1 day', period_path(@previous_day_period.id), class: 'btn btn-link' if @previous_day_period %></div>
-      <div class="col-lg-2 text-center"><%= link_to '-1 hour', period_path(@previous_hour_period.id), class: 'btn btn-link' if @previous_hour_period %></div>
-      <div class="col-lg-2 text-center"><%= link_to '-1 minute', period_path(@previous_minute_period.id), class: 'btn btn-link' if @previous_minute_period %></div>
-      <div class="col-lg-2 text-center"><%= link_to '+1 minute', period_path(@next_minute_period.id), class: 'btn btn-link' if @next_minute_period %></div>
-      <div class="col-lg-2 text-center"><%= link_to '+1 hour', period_path(@next_hour_period.id), class: 'btn btn-link' if @next_hour_period %></div>
-      <div class="col-lg-2 text-center"><%= link_to '+1 day', period_path(@next_day_period.id), class: 'btn btn-link' if @next_day_period %></div>
+      <div class="col-lg-2 text-center">
+        <%= link_to '-1 day',
+                    period_path(@previous_day_period.id),
+                    class: 'btn btn-link',
+                    :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_day_period %>
+      </div>
+      <div class="col-lg-2 text-center">
+        <%= link_to '-1 hour',
+                    period_path(@previous_hour_period.id),
+                    class: 'btn btn-link',
+                    :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_hour_period %>
+      </div>
+      <div class="col-lg-2 text-center">
+        <%= link_to '-1 minute',
+                    period_path(@previous_minute_period.id),
+                    class: 'btn btn-link',
+                    :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_minute_period %>
+      </div>
+      <div class="col-lg-2 text-center">
+        <%= link_to '+1 minute', period_path(@next_minute_period.id), class: 'btn btn-link' if @next_minute_period %>
+      </div>
+      <div class="col-lg-2 text-center">
+        <%= link_to '+1 hour', period_path(@next_hour_period.id), class: 'btn btn-link' if @next_hour_period %>
+      </div>
+      <div class="col-lg-2 text-center">
+        <%= link_to '+1 day', period_path(@next_day_period.id), class: 'btn btn-link' if @next_day_period %>
+      </div>
     </div>
 
     <p>
@@ -48,7 +69,8 @@
       <hr>
       <!-- Nav tabs -->
       <ul class="nav nav-tabs pull-left" role="tablist">
-        <li role="presentation" class="active"><a href="#position" aria-controls="position" role="tab" data-toggle="tab">Market</a></li>
+        <li role="presentation" class="active">
+          <a href="#position" aria-controls="position" role="tab" data-toggle="tab">Market</a></li>
         <li role="presentation"><a href="#order" aria-controls="order" role="tab" data-toggle="tab">Order</a></li>
       </ul>
       <div class="clearfix"></div>
@@ -123,7 +145,7 @@
       <% end %>
       <hr>
       <h4>Orders</h4>
-      <%= render partial: 'orders/list', locals: { orders: @orders_open } %>
+      <%= render partial: 'orders/list', locals: {orders: @orders_open} %>
       <hr>
       <h4>Positions History</h4>
       <% if @positions_closed.any? %>
@@ -166,7 +188,7 @@
       <% end %>
       <hr>
       <h4>Orders History</h4>
-      <%= render partial: 'orders/list', locals: { orders: @orders_closed } %>
+      <%= render partial: 'orders/list', locals: {orders: @orders_closed} %>
     </div>
   </div>
 </div>
