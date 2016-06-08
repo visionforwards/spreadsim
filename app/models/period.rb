@@ -28,6 +28,11 @@ class Period < ActiveRecord::Base
   scope :for_time_backwards, ->(time) { where("quote_time <= ?", time) }
   scope :first_trade_of_the_day, -> { where("quote_time >= ?", "0:00").first }
   scope :last_trade_of_the_day, -> { where("quote_time <= ?", "23:59").last }
+  scope :between,
+        ->(start_period, end_period) {
+          where("(quote_date = '#{start_period.quote_date}' AND quote_time > '#{start_period.quote_time}')
+           OR (quote_date > '#{start_period.quote_date}' AND quote_date < '#{end_period.quote_date}')
+           OR (quote_date = '#{end_period.quote_date}' AND quote_time <= '#{end_period.quote_time}')") }
 
   def buy
     close_price + 0.5 * spread
@@ -115,13 +120,48 @@ class Period < ActiveRecord::Base
   def check_orders(orders, user)
     if orders.any?
       orders.each do |order|
-        if DateTime.parse("#{order.period.quote_date} #{order.period.quote_time}") < DateTime.parse("#{self.quote_date} #{self.quote_time}")
-          if order.order_direction == 'buy' && self.buy < order.level
-            #Create position
-          end
-        else
+
+        if DateTime.parse("#{order.period.quote_date} #{order.period.quote_time}") <
+            DateTime.parse("#{self.quote_date} #{self.quote_time}")
+
+          create_positions_between_periods(user, order, order.period, self)
+
+        elsif DateTime.parse("#{order.period.quote_date} #{order.period.quote_time}") >
+            DateTime.parse("#{self.quote_date} #{self.quote_time}")
+
           order.destroy
         end
+      end
+    end
+  end
+
+  private
+  def create_positions_between_periods(user, order, start_period, end_period)
+    self.instrument.periods.between(start_period, end_period).each do |period|
+      if order.order_direction == 'buy' && order.order_type == 'stop' && period.buy < order.level
+        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount).save
+        order.closed = true
+        order.save
+        return
+      end
+      if order.order_direction == 'buy' && order.order_type == 'limit' && period.buy > order.level
+        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount).save
+        order.closed = true
+        order.save
+        return
+      end
+
+      if order.order_direction == 'sell' && order.order_type == 'stop' && period.sell < order.level
+        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount).save
+        order.closed = true
+        order.save
+        return
+      end
+      if order.order_direction == 'sell' && order.order_type == 'limit' && period.sell > order.level
+        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount).save
+        order.closed = true
+        order.save
+        return
       end
     end
   end
