@@ -28,9 +28,9 @@ class Position < ActiveRecord::Base
 
   def purchase_price
     if self.position_type == 'buy'
-      self.period.buy
+      self.period.buy.round(5)
     else
-      self.period.sell
+      self.period.sell.round(5)
     end
   end
 

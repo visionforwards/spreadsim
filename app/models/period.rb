@@ -35,11 +35,11 @@ class Period < ActiveRecord::Base
            OR (quote_date = '#{end_period.quote_date}' AND quote_time <= '#{end_period.quote_time}')") }
 
   def buy
-    close_price + 0.5 * spread
+    (close_price + 0.5 * spread).round(5)
   end
 
   def sell
-    close_price - 0.5 * spread
+    (close_price - 0.5 * spread).round(5)
   end
 
   def close_price_of_the_day

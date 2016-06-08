@@ -58,7 +58,7 @@ class OrdersController < ApplicationController
   # DELETE /orders/1
   # DELETE /orders/1.json
   def destroy
-    period = @order.period
+    period = Period.find(params[:period_id])
     @order.destroy
     respond_to do |format|
       format.html { redirect_to period_url(period), notice: 'Order was successfully destroyed.' }
