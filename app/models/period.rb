@@ -144,14 +144,14 @@ class Period < ActiveRecord::Base
         order.save
         return
       end
-      if order.order_direction == 'buy' && order.order_type == 'limit' && period.buy < order.level
+      if order.order_direction == 'buy' && order.order_type == 'limit' && period.buy > order.level
         Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount).save
         order.closed = true
         order.save
         return
       end
 
-      if order.order_direction == 'sell' && order.order_type == 'stop' && period.sell < order.level
+      if order.order_direction == 'sell' && order.order_type == 'stop' && period.sell > order.level
         Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount).save
         order.closed = true
         order.save
