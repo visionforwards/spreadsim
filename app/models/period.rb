@@ -100,7 +100,7 @@ class Period < ActiveRecord::Base
       nearest = self.instrument.periods.where("quote_date = ?", self.quote_date - time)
                     .for_time_backwards(self.quote_time).last
       date_shift = 0
-      #If we dont have any periods in this day, lets rewind to the previous day, if its a weekend or holiday +1 day
+      #If we dont have any periods in this day, lets rewind to the previous day, if its a weekend or holiday -1 day
       #until previous business day found within the range of 10 days
       while nearest.nil? || !nearest.respond_to?(:id)
         date_shift += 1
