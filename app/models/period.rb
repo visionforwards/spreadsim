@@ -32,9 +32,12 @@ class Period < ActiveRecord::Base
   #Get all periods between two periods
   scope :between,
         ->(start_period, end_period) {
-          where("case when #{start_period.quote_date} = #{end_period.quote_date} then (quote_date = '#{start_period.quote_date}' AND quote_time > '#{start_period.quote_time}') end
-           OR case when #{start_period.quote_date}<#{end_period.quote_date} then (quote_date > '#{start_period.quote_date}' AND quote_date < '#{end_period.quote_date}') end
-           OR case when #{start_period.quote_date}<#{end_period.quote_date} then (quote_date = '#{end_period.quote_date}' AND quote_time <= '#{end_period.quote_time}') end") }
+          where("case when #{start_period.quote_date} = #{end_period.quote_date}
+            then (quote_date = '#{start_period.quote_date}' AND quote_time > '#{start_period.quote_time}') end
+           OR case when #{start_period.quote_date}<#{end_period.quote_date}
+            then (quote_date > '#{start_period.quote_date}' AND quote_date < '#{end_period.quote_date}') end
+           OR case when #{start_period.quote_date}<#{end_period.quote_date}
+            then (quote_date = '#{end_period.quote_date}' AND quote_time <= '#{end_period.quote_time}') end") }
 
   def buy
     (close_price + 0.5 * spread).round(5)
