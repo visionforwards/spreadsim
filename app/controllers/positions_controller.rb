@@ -83,6 +83,6 @@ class PositionsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def position_params
-      params.require(:position).permit(:user_id, :position_type, :amount, :period_id, :closed)
+      params.require(:position).permit(:user_id, :position_type, :amount, :period_id, :closed, :order_id)
     end
 end

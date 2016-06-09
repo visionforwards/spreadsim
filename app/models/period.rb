@@ -150,7 +150,7 @@ class Period < ActiveRecord::Base
     self.instrument.periods.between(start_period, end_period).each do |period|
       #If Order direction is 'buy' and Order type is 'stop' and Period 'buy' price is more than Order level
       if order.order_direction == 'buy' && order.order_type == 'stop' && period.buy > order.level
-        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount).save
+        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount, order_id: order.id).save
         order.closed = true
         order.save
         return
@@ -158,7 +158,7 @@ class Period < ActiveRecord::Base
 
       #If Order direction is 'buy' and Order type is 'limit' and Period 'buy' price is less than Order level
       if order.order_direction == 'buy' && order.order_type == 'limit' && period.buy < order.level
-        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount).save
+        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount, order_id: order.id).save
         order.closed = true
         order.save
         return
@@ -166,7 +166,7 @@ class Period < ActiveRecord::Base
 
       #If Order direction is 'sell' and Order type is 'stop' and Period 'sell' price is less than Order level
       if order.order_direction == 'sell' && order.order_type == 'stop' && period.sell < order.level
-        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount).save
+        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount, order_id: order.id).save
         order.closed = true
         order.save
         return
@@ -174,7 +174,7 @@ class Period < ActiveRecord::Base
 
       #If Order direction is 'sell' and Order type is 'limit' and Period 'sell' price is more than Order level
       if order.order_direction == 'sell' && order.order_type == 'limit' && period.sell > order.level
-        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount).save
+        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount, order_id: order.id).save
         order.closed = true
         order.save
         return

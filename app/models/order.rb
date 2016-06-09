@@ -17,6 +17,8 @@ class Order < ActiveRecord::Base
   belongs_to :period
   belongs_to :user
 
+  has_one :order
+
   validates :amount, numericality: {greater_than: 0, less_than: 101}
   validates_presence_of :level
   validates_presence_of :period_id

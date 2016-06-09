@@ -10,11 +10,13 @@
 #  created_at    :datetime         not null
 #  updated_at    :datetime         not null
 #  closed        :boolean          default("false")
+#  order_id      :integer
 #
 
 class Position < ActiveRecord::Base
   belongs_to :user
   belongs_to :period
+  belongs_to :order
 
   validates :amount, numericality: { greater_than: 0, less_than: 101 }
   validates_presence_of :position_type
@@ -27,10 +29,15 @@ class Position < ActiveRecord::Base
   scope :open_status, -> { where("closed = false") }
 
   def purchase_price
-    if self.position_type == 'buy'
-      self.period.buy.round(5)
+    #If Position is created via Order - show Order level, else show buy/sell price depending on Position type
+    if self.order
+      self.order.level.round(5)
     else
-      self.period.sell.round(5)
+      if self.position_type == 'buy'
+        self.period.buy.round(5)
+      else
+        self.period.sell.round(5)
+      end
     end
   end
 

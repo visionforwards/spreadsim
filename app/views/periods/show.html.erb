@@ -109,6 +109,7 @@
               <th>Entry</th>
               <th>Last</th>
               <th>G/L</th>
+              <th>Debug</th>
               <th class="position-close">Close</th>
             </tr>
             </thead>
@@ -131,6 +132,18 @@
                   </td>
                   <td>
                     <%= position.g_l(@period).round(5) %>
+                  </td>
+                  <td>
+                    Position is opened in period: <%= link_to "id: #{position.period.id}", period_path(position.period.id), class: 'text-danger' %><br>
+                    Period buy: <%= position.period.buy %><br>
+                    Period sell: <%= position.period.sell %><br>
+                    Period close price: <%= position.period.close_price %><br>
+                    <hr>
+                    <% if position.order %>
+                    <%= link_to "Order: #{position.order.id}", order_path(position.order), class: 'text-danger' %><br>
+                    Order direction: <%= position.order.order_direction %><br>
+                    Order type: <%= position.order.order_type %><br>
+                    <% end %>
                   </td>
                   <td class="position-close">
                     <%= link_to sanitize('<i class="fa fa-times-circle text-danger" aria-hidden="true"></i>'),
