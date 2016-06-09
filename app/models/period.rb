@@ -28,6 +28,8 @@ class Period < ActiveRecord::Base
   scope :for_time_backwards, ->(time) { where("quote_time <= ?", time) }
   scope :first_trade_of_the_day, -> { where("quote_time >= ?", "0:00").first }
   scope :last_trade_of_the_day, -> { where("quote_time <= ?", "23:59").last }
+
+  #Get all periods between two periods
   scope :between,
         ->(start_period, end_period) {
           where("case when #{start_period.quote_date} = #{end_period.quote_date} then (quote_date = '#{start_period.quote_date}' AND quote_time > '#{start_period.quote_time}') end
@@ -55,10 +57,13 @@ class Period < ActiveRecord::Base
     self.instrument.spread
   end
 
+  #Get next period based on the 'time' argument, may be 1.hour or 1.day etc
   def next_period(time)
     if time == 1.day
       nearest = self.instrument.periods.where("quote_date = ?", self.quote_date + time).for_time(self.quote_time).first
       date_shift = 0
+      #If we dont have any periods in this day, lets fast forward to the next day, if its a weekend or holiday +1 day
+      #until next business day found within the range of 10 days
       while nearest.nil? || !nearest.respond_to?(:id)
         date_shift += 1
         if date_shift == 10
@@ -92,6 +97,8 @@ class Period < ActiveRecord::Base
       nearest = self.instrument.periods.where("quote_date = ?", self.quote_date - time)
                     .for_time_backwards(self.quote_time).last
       date_shift = 0
+      #If we dont have any periods in this day, lets rewind to the previous day, if its a weekend or holiday +1 day
+      #until previous business day found within the range of 10 days
       while nearest.nil? || !nearest.respond_to?(:id)
         date_shift += 1
         if date_shift == 10
@@ -126,9 +133,9 @@ class Period < ActiveRecord::Base
 
           create_positions_between_periods(user, order, order.period, self)
 
+        #If user rewinds the market to period before period order was created in, destroy the order
         elsif DateTime.parse("#{order.period.quote_date} #{order.period.quote_time}") >
             DateTime.parse("#{self.quote_date} #{self.quote_time}")
-
           order.destroy
         end
       end
