@@ -2,17 +2,18 @@
 #
 # Table name: periods
 #
-#  id            :integer          not null, primary key
-#  instrument_id :integer
-#  quote_date    :date
-#  quote_time    :time
-#  open_price    :float
-#  close_price   :float
-#  low_price     :float
-#  high_price    :float
-#  volume        :float
-#  created_at    :datetime         not null
-#  updated_at    :datetime         not null
+#  id             :integer          not null, primary key
+#  instrument_id  :integer
+#  quote_date     :date
+#  quote_time     :time
+#  open_price     :float
+#  close_price    :float
+#  low_price      :float
+#  high_price     :float
+#  volume         :float
+#  created_at     :datetime         not null
+#  updated_at     :datetime         not null
+#  quote_datetime :datetime
 #
 
 class Period < ActiveRecord::Base
@@ -38,6 +39,8 @@ class Period < ActiveRecord::Base
             then (quote_date > '#{start_period.quote_date}' AND quote_date < '#{end_period.quote_date}') end
            OR case when #{start_period.quote_date}<#{end_period.quote_date}
             then (quote_date = '#{end_period.quote_date}' AND quote_time <= '#{end_period.quote_time}') end") }
+
+   before_save :set_quote_datetime
 
   def buy
     (close_price + 0.5 * spread).round(5)
@@ -145,7 +148,17 @@ class Period < ActiveRecord::Base
     end
   end
 
+  def self.all_set_quote_datetime
+    Period.all.each do |period|
+      period.touch
+      period.save
+    end
+  end
+
   private
+  def set_quote_datetime
+    self.quote_datetime = self.quote_date.to_datetime + self.quote_time.seconds_since_midnight.seconds
+  end
   def create_positions_between_periods(user, order, start_period, end_period)
     self.instrument.periods.between(start_period, end_period).each do |period|
       #If Order direction is 'buy' and Order type is 'stop' and Period 'buy' price is more than Order level

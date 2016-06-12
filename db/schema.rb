@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160609133252) do
+ActiveRecord::Schema.define(version: 20160612210503) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -53,8 +53,9 @@ ActiveRecord::Schema.define(version: 20160609133252) do
     t.float    "low_price"
     t.float    "high_price"
     t.float    "volume"
-    t.datetime "created_at",    null: false
-    t.datetime "updated_at",    null: false
+    t.datetime "created_at",     null: false
+    t.datetime "updated_at",     null: false
+    t.datetime "quote_datetime"
   end
 
   add_index "periods", ["instrument_id"], name: "index_periods_on_instrument_id", using: :btree
