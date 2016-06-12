@@ -33,12 +33,7 @@ class Period < ActiveRecord::Base
   #Get all periods between two periods
   scope :between,
         ->(start_period, end_period) {
-          where("case when #{start_period.quote_date} = #{end_period.quote_date}
-            then (quote_date = '#{start_period.quote_date}' AND quote_time > '#{start_period.quote_time}' AND quote_time <= '#{end_period.quote_time}') end
-           OR case when #{start_period.quote_date}<#{end_period.quote_date}
-            then (quote_date > '#{start_period.quote_date}' AND quote_date < '#{end_period.quote_date}') end
-           OR case when #{start_period.quote_date}<#{end_period.quote_date}
-            then (quote_date = '#{end_period.quote_date}' AND quote_time <= '#{end_period.quote_time}') end") }
+          where("quote_datetime > #{start_period.quote_datetime} AND quote_datetime < #{end_period.quote_datetime}") }
 
    before_save :set_quote_datetime
 
