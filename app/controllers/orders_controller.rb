@@ -24,11 +24,7 @@ class OrdersController < ApplicationController
   # POST /orders
   # POST /orders.json
   def create
-    if order_params[:user_id].to_i != current_user.id
-      redirect_to :root, alert: 'Hacking attempt detected. Incident is reported'
-      return
-    end
-    @order = Order.new(order_params)
+    @order = current_user.orders.new(order_params)
 
     respond_to do |format|
       if @order.save
@@ -69,11 +65,11 @@ class OrdersController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_order
-      @order = Order.find(params[:id])
+      @order = current_user.orders.find(params[:id])
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def order_params
-      params.require(:order).permit(:user_id, :period_id, :level, :amount, :closed, :order_direction)
+      params.require(:order).permit(:user_id, :period_id, :level, :amount, :closed, :order_direction, :trigger_period_id)
     end
 end

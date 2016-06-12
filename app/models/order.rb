@@ -2,22 +2,23 @@
 #
 # Table name: orders
 #
-#  id              :integer          not null, primary key
-#  user_id         :integer
-#  period_id       :integer
-#  level           :float            default("0.0")
-#  amount          :integer          default("0")
-#  created_at      :datetime         not null
-#  updated_at      :datetime         not null
-#  closed          :boolean          default("false")
-#  order_direction :integer          default("0")
+#  id                :integer          not null, primary key
+#  user_id           :integer
+#  period_id         :integer
+#  level             :float            default("0.0")
+#  amount            :integer          default("0")
+#  created_at        :datetime         not null
+#  updated_at        :datetime         not null
+#  closed            :boolean          default("false")
+#  order_direction   :integer          default("0")
+#  trigger_period_id :integer
 #
 
 class Order < ActiveRecord::Base
   belongs_to :period
   belongs_to :user
 
-  has_one :order
+  has_one :position
 
   validates :amount, numericality: {greater_than: 0, less_than: 101}
   validates_presence_of :level
@@ -28,6 +29,8 @@ class Order < ActiveRecord::Base
 
   scope :closed_status, -> { where("closed = true") }
   scope :open_status, -> { where("closed = false") }
+
+  before_save :predict_order_trigger
 
   def order_type
     if self.order_direction == 'buy'
@@ -44,6 +47,45 @@ class Order < ActiveRecord::Base
       if self.level < self.period.close_price
         return 'stop'
       end
+    end
+  end
+
+  def predict_order_trigger
+    unless self.trigger_period_id
+      if self.order_direction == 'buy' && self.order_type == 'stop'
+        period = Period
+            .where("close_price > #{self.level - 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
+            .order(quote_datetime: "ASC").first
+        self.trigger_period_id = period.id
+        self.save
+      end
+      if self.order_direction == 'buy' && self.order_type == 'limit'
+        period = Period
+            .where("close_price > #{self.level - 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
+            .order(quote_datetime: "ASC").first
+        self.trigger_period_id = period.id
+        self.save
+      end
+      if self.order_direction == 'sell' && self.order_type == 'stop'
+        period = Period
+            .where("close_price > #{self.level - 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
+            .order(quote_datetime: "ASC").first
+        self.trigger_period_id = period.id
+        self.save
+      end
+      if self.order_direction == 'sell' && self.order_type == 'limit'
+        period = Period
+            .where("close_price > #{self.level - 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
+            .order(quote_datetime: "ASC").first
+        self.trigger_period_id = period.id
+        self.save
+      end
+    end
+  end
+
+  def self.predict_all
+    Order.open_status.where(trigger_period_id: nil).each do |order|
+      order.predict_order_trigger
     end
   end
 end

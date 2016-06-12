@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160612210503) do
+ActiveRecord::Schema.define(version: 20160612224744) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -33,12 +33,13 @@ ActiveRecord::Schema.define(version: 20160612210503) do
   create_table "orders", force: :cascade do |t|
     t.integer  "user_id"
     t.integer  "period_id"
-    t.float    "level",           default: 0.0
-    t.integer  "amount",          default: 0
-    t.datetime "created_at",                      null: false
-    t.datetime "updated_at",                      null: false
-    t.boolean  "closed",          default: false
-    t.integer  "order_direction", default: 0
+    t.float    "level",             default: 0.0
+    t.integer  "amount",            default: 0
+    t.datetime "created_at",                        null: false
+    t.datetime "updated_at",                        null: false
+    t.boolean  "closed",            default: false
+    t.integer  "order_direction",   default: 0
+    t.integer  "trigger_period_id"
   end
 
   add_index "orders", ["period_id"], name: "index_orders_on_period_id", using: :btree

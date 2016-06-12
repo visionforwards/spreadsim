@@ -133,16 +133,13 @@ class Period < ActiveRecord::Base
   def check_orders(orders, user)
     if orders.any?
       orders.each do |order|
-
-        if DateTime.parse("#{order.period.quote_date} #{order.period.quote_time}") <
-            DateTime.parse("#{self.quote_date} #{self.quote_time}")
-
-          create_positions_between_periods(user, order, order.period, self)
-
-        #If user rewinds the market to period before period order was created in, destroy the order
-        elsif DateTime.parse("#{order.period.quote_date} #{order.period.quote_time}") >
-            DateTime.parse("#{self.quote_date} #{self.quote_time}")
-          order.destroy
+        if order.trigger_period_id == self.id
+          Position
+              .new(user_id: user.id, period_id: self.id, position_type: 'buy', amount: order.amount,
+                   order_id: order.id)
+              .save
+          order.closed = true
+          order.save
         end
       end
     end
@@ -158,40 +155,5 @@ class Period < ActiveRecord::Base
   private
   def set_quote_datetime
     self.quote_datetime = self.quote_date.to_datetime + self.quote_time.seconds_since_midnight.seconds
-  end
-  def create_positions_between_periods(user, order, start_period, end_period)
-    self.instrument.periods.between(start_period, end_period).each do |period|
-      #If Order direction is 'buy' and Order type is 'stop' and Period 'buy' price is more than Order level
-      if order.order_direction == 'buy' && order.order_type == 'stop' && period.buy > order.level
-        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount, order_id: order.id).save
-        order.closed = true
-        order.save
-        return
-      end
-
-      #If Order direction is 'buy' and Order type is 'limit' and Period 'buy' price is less than Order level
-      if order.order_direction == 'buy' && order.order_type == 'limit' && period.buy < order.level
-        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'buy', amount: order.amount, order_id: order.id).save
-        order.closed = true
-        order.save
-        return
-      end
-
-      #If Order direction is 'sell' and Order type is 'stop' and Period 'sell' price is less than Order level
-      if order.order_direction == 'sell' && order.order_type == 'stop' && period.sell < order.level
-        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount, order_id: order.id).save
-        order.closed = true
-        order.save
-        return
-      end
-
-      #If Order direction is 'sell' and Order type is 'limit' and Period 'sell' price is more than Order level
-      if order.order_direction == 'sell' && order.order_type == 'limit' && period.sell > order.level
-        Position.new(user_id: user.id, period_id: end_period.id, position_type: 'sell', amount: order.amount, order_id: order.id).save
-        order.closed = true
-        order.save
-        return
-      end
-    end
   end
 end
