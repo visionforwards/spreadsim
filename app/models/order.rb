@@ -68,14 +68,14 @@ class Order < ActiveRecord::Base
       end
       if self.order_direction == 'sell' && self.order_type == 'stop'
         period = Period
-            .where("close_price > #{self.level - 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
+            .where("close_price > #{self.level + 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
             .order(quote_datetime: "ASC").first
         self.trigger_period_id = period.id
         self.save
       end
       if self.order_direction == 'sell' && self.order_type == 'limit'
         period = Period
-            .where("close_price > #{self.level - 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
+            .where("close_price > #{self.level + 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
             .order(quote_datetime: "ASC").first
         self.trigger_period_id = period.id
         self.save
