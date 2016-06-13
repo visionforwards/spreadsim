@@ -87,7 +87,7 @@ class Period < ActiveRecord::Base
   end
 
   def self.all_set_quote_datetime
-    Period.all.each do |period|
+    Period.where(quote_datetime: nil).each do |period|
       period.touch
       period.save
     end
