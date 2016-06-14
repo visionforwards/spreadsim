@@ -88,7 +88,7 @@ class Period < ActiveRecord::Base
   end
 
   def self.all_set_quote_datetime
-    Period.where(quote_datetime: nil).find_in_batches do |group|
+    Period.where(quote_datetime: nil).find_in_batches(batch_size: 100) do |group|
       sleep(10)
       group.each do |period|
         period.touch
