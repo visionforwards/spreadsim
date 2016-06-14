@@ -2,15 +2,19 @@
 #
 # Table name: positions
 #
-#  id            :integer          not null, primary key
-#  user_id       :integer
-#  position_type :integer
-#  amount        :integer
-#  period_id     :integer
-#  created_at    :datetime         not null
-#  updated_at    :datetime         not null
-#  closed        :boolean          default("false")
-#  order_id      :integer
+#  id                        :integer          not null, primary key
+#  user_id                   :integer
+#  position_type             :integer
+#  amount                    :integer
+#  period_id                 :integer
+#  created_at                :datetime         not null
+#  updated_at                :datetime         not null
+#  closed                    :boolean          default("false")
+#  order_id                  :integer
+#  stop_level                :float
+#  limit_level               :float
+#  stop_trigger_position_id  :integer
+#  limit_trigger_position_id :integer
 #
 
 class Position < ActiveRecord::Base
@@ -27,6 +31,8 @@ class Position < ActiveRecord::Base
 
   scope :closed_status, -> { where("closed = true") }
   scope :open_status, -> { where("closed = false") }
+
+  before_save :predict_stop_limit_trigger
 
   def purchase_price
     #If Position is created via Order - show Order level, else show buy/sell price depending on Position type
@@ -50,5 +56,9 @@ class Position < ActiveRecord::Base
       else
         ''
     end
+  end
+
+  def predict_stop_limit_trigger
+    raise 'To implement'
   end
 end
