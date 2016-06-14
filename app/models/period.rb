@@ -35,7 +35,7 @@ class Period < ActiveRecord::Base
         ->(start_period, end_period) {
           where("quote_datetime > #{start_period.quote_datetime} AND quote_datetime < #{end_period.quote_datetime}") }
 
-   before_save :set_quote_datetime
+  before_save :set_quote_datetime
 
   def buy
     (close_price + 0.5 * spread).round(5)
