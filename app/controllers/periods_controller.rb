@@ -21,6 +21,11 @@ class PeriodsController < ApplicationController
     end
   end
 
+  def set_datetime_all
+    Period.all_set_quote_datetime
+    redirect_to period_path(Period.first)
+  end
+
   # GET /periods
   # GET /periods.json
   def index

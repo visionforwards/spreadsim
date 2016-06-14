@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   devise_for :users
   resources :periods
   get 'date', to: 'periods#date'
+  get 'set-datetime-all', to: 'periods#set_datetime_all'
   get 'close-position', to: 'positions#close', as: 'close_position'
 
   resources :instruments
