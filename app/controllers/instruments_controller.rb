@@ -74,6 +74,7 @@ class InstrumentsController < ApplicationController
       end
     end
     Order.predict_all
+    Position.predict_all
     redirect_to periods_path, notice: 'Sucessfully uploaded'
   end
 

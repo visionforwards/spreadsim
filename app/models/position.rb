@@ -61,4 +61,8 @@ class Position < ActiveRecord::Base
   def predict_stop_limit_trigger
     raise 'To implement'
   end
+
+  def self.predict_all
+    raise 'To implement'
+  end
 end
