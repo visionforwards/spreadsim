@@ -76,7 +76,7 @@ class Period < ActiveRecord::Base
       orders.each do |order|
         if order.trigger_period_id == self.id
           Position
-              .new(user_id: user.id, period_id: self.id, position_type: order.order_type, amount: order.amount,
+              .new(user_id: user.id, period_id: self.id, position_type: order.order_direction, amount: order.amount,
                    order_id: order.id)
               .save
           order.closed = true
