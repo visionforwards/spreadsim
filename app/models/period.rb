@@ -99,7 +99,8 @@ class Period < ActiveRecord::Base
 
   def set_quote_datetime
     unless self.quote_datetime
-      self.quote_datetime = self.quote_date.to_datetime + self.quote_time.seconds_since_midnight.seconds
+      datetime = self.quote_date.to_datetime + self.quote_time.seconds_since_midnight.seconds
+      self.update_attribute(:quote_datetime, datetime)
     end
   end
 end
