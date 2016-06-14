@@ -207,6 +207,19 @@ GEM
       railties (>= 4.2.0, < 5)
     rollbar (2.11.5)
       multi_json
+    rspec (3.4.0)
+      rspec-core (~> 3.4.0)
+      rspec-expectations (~> 3.4.0)
+      rspec-mocks (~> 3.4.0)
+    rspec-core (3.4.4)
+      rspec-support (~> 3.4.0)
+    rspec-expectations (3.4.0)
+      diff-lcs (>= 1.2.0, < 2.0)
+      rspec-support (~> 3.4.0)
+    rspec-mocks (3.4.1)
+      diff-lcs (>= 1.2.0, < 2.0)
+      rspec-support (~> 3.4.0)
+    rspec-support (3.4.1)
     rubocop (0.39.0)
       parser (>= 2.3.0.7, < 3.0)
       powerpack (~> 0.1)
@@ -302,6 +315,7 @@ DEPENDENCIES
   rails (= 4.2.4)
   rails_12factor
   rollbar
+  rspec
   rubocop
   sass-rails (~> 5.0)
   sdoc (~> 0.4.0)
