@@ -22,12 +22,12 @@ class Position < ActiveRecord::Base
   belongs_to :period
   belongs_to :order
 
-  validates :amount, numericality: { greater_than: 0, less_than: 101 }
+  validates :amount, numericality: {greater_than: 0, less_than: 101}
   validates_presence_of :position_type
   validates_presence_of :user_id
   validates_presence_of :period_id
 
-  enum position_type: [ :buy, :sell ]
+  enum position_type: [:buy, :sell]
 
   scope :closed_status, -> { where("closed = true") }
   scope :open_status, -> { where("closed = false") }
@@ -59,10 +59,41 @@ class Position < ActiveRecord::Base
   end
 
   def predict_stop_limit_trigger
-    raise 'To implement'
+    if self.stop_level
+      if self.position_type == 'buy'
+        period = Period
+                     .where("close_price < #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .order(quote_datetime: "ASC").first
+        self.stop_trigger_position_id = period.id
+        self.save
+      else
+        period = Period
+                     .where("close_price > #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .order(quote_datetime: "ASC").first
+        self.stop_trigger_position_id = period.id
+        self.save
+      end
+    end
+
+    if self.limit_level
+      if self.position_type == 'buy'
+        period = Period
+                     .where("close_price > #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .order(quote_datetime: "ASC").first
+        self.limit_trigger_position_id = period.id
+        self.save
+      else
+        period = Period
+                     .where("close_price < #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .order(quote_datetime: "ASC").first
+        self.limit_trigger_position_id = period.id
+        self.save
+      end
+    end
   end
 
   def self.predict_all
     raise 'To implement'
+    #Only if limit_level or stop_level is set and trigger ids are nil respectively
   end
 end
