@@ -91,7 +91,7 @@ class Period < ActiveRecord::Base
     Period.where(quote_datetime: nil).find_in_batches(batch_size: 100) do |group|
       sleep(10)
       group.each do |period|
-        period.touch
+        period.set_quote_datetime
         period.save
       end
     end
@@ -99,6 +99,8 @@ class Period < ActiveRecord::Base
 
   private
   def set_quote_datetime
-    self.quote_datetime = self.quote_date.to_datetime + self.quote_time.seconds_since_midnight.seconds
+    unless self.quote_datetime
+      self.quote_datetime = self.quote_date.to_datetime + self.quote_time.seconds_since_midnight.seconds
+    end
   end
 end
