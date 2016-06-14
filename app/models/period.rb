@@ -74,9 +74,10 @@ class Period < ActiveRecord::Base
   def check_orders(orders, user)
     if orders.any?
       orders.each do |order|
-        if order.trigger_period_id == self.id
+        if Period.find(order.trigger_period_id).quote_datetime <= self.quote_datetime
           Position
-              .new(user_id: user.id, period_id: self.id, position_type: order.order_direction, amount: order.amount,
+              .new(user_id: user.id, period_id: order.trigger_period_id, position_type: order.order_direction,
+                   amount: order.amount,
                    order_id: order.id)
               .save
           order.closed = true
