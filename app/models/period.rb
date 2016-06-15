@@ -87,6 +87,32 @@ class Period < ActiveRecord::Base
     end
   end
 
+  def check_positions(positions, user)
+    if positions.any?
+      positions.each do |position|
+        stop_period = Period.find(position.stop_trigger_position_id) if position.stop_trigger_position_id
+        limit_period = Period.find(position.limit_trigger_position_id) if position.limit_trigger_position_id
+        if stop_period && limit_period
+          if stop_period.quote_datetime <= limit_period.quote_datetime
+            if stop_period.quote_datetime <= self.quote_datetime
+              position.close_position(user, self)
+            end
+          else
+            if limit_period && limit_period.quote_datetime <= self.quote_datetime
+              position.close_position(user, self)
+            end
+          end
+        else
+          if stop_period && stop_period.quote_datetime <= self.quote_datetime
+            position.close_position(user, self)
+          elsif limit_period && limit_period.quote_datetime <= self.quote_datetime
+            position.close_position(user, self)
+          end
+        end
+      end
+    end
+  end
+
   def self.all_set_quote_datetime
     Period.where(quote_datetime: nil).find_in_batches(batch_size: 100) do |group|
       sleep(10)

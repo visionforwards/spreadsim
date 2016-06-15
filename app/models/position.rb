@@ -23,6 +23,8 @@ class Position < ActiveRecord::Base
   belongs_to :order
 
   validates :amount, numericality: {greater_than: 0, less_than: 101}
+  validates :stop_level, numericality: { greater_than: 0, allow_nil: true }
+  validates :limit_level, numericality: { greater_than: 0, allow_nil: true }
   validates_presence_of :position_type
   validates_presence_of :user_id
   validates_presence_of :period_id
@@ -33,6 +35,12 @@ class Position < ActiveRecord::Base
   scope :open_status, -> { where("closed = false") }
 
   before_save :predict_stop_limit_trigger
+
+  def close_position(user, period)
+    user.change_balance(self.g_l(period))
+    self.closed = true
+    self.save
+  end
 
   def purchase_price
     #If Position is created via Order - show Order level, else show buy/sell price depending on Position type
@@ -62,38 +70,44 @@ class Position < ActiveRecord::Base
     if self.stop_level
       if self.position_type == 'buy'
         period = Period
-                     .where("close_price < #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .where("close_price <= #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
         self.stop_trigger_position_id = period.id
-        self.save
       else
         period = Period
-                     .where("close_price > #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .where("close_price >= #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
         self.stop_trigger_position_id = period.id
-        self.save
       end
     end
 
     if self.limit_level
       if self.position_type == 'buy'
         period = Period
-                     .where("close_price > #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .where("close_price >= #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
         self.limit_trigger_position_id = period.id
-        self.save
       else
         period = Period
-                     .where("close_price < #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .where("close_price <= #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
         self.limit_trigger_position_id = period.id
-        self.save
       end
     end
   end
 
   def self.predict_all
-    raise 'To implement'
-    #Only if limit_level or stop_level is set and trigger ids are nil respectively
+    Position.open_status.where(stop_trigger_position_id: nil).find_in_batches(batch_size: 100) do |group|
+      group.each do |position|
+        position.predict_stop_limit_trigger
+        position.save
+      end
+    end
+
+    Position.open_status.where(limit_trigger_position_id: nil).find_in_batches(batch_size: 100) do |group|
+      group.each do |position|
+        position.save
+      end
+    end
   end
 end

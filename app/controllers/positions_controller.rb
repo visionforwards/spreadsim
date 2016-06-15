@@ -3,10 +3,8 @@ class PositionsController < ApplicationController
 
   def close
     @period = Period.find(params[:period_id])
-    current_user.change_balance(@position.g_l(@period))
+    @position.close_position(current_user, @period)
     redirect_to period_path(@period)
-    @position.closed = true
-    @position.save
   end
 
   # GET /positions
