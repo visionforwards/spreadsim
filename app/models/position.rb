@@ -72,12 +72,12 @@ class Position < ActiveRecord::Base
         period = Period
                      .where("close_price <= #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
-        self.stop_trigger_position_id = period.id
+        self.stop_trigger_position_id = period.id if period
       else
         period = Period
                      .where("close_price >= #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
-        self.stop_trigger_position_id = period.id
+        self.stop_trigger_position_id = period.id if period
       end
     end
 
@@ -86,12 +86,12 @@ class Position < ActiveRecord::Base
         period = Period
                      .where("close_price >= #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
-        self.limit_trigger_position_id = period.id
+        self.limit_trigger_position_id = period.id if period
       else
         period = Period
                      .where("close_price <= #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
-        self.limit_trigger_position_id = period.id
+        self.limit_trigger_position_id = period.id if period
       end
     end
   end
