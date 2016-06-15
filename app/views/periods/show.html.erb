@@ -108,6 +108,7 @@
               <th>Sym</th>
               <th>Entry</th>
               <th>Last</th>
+              <th>Stop/Limit</th>
               <th>G/L</th>
               <th>Debug</th>
               <th class="position-close">Close</th>
@@ -129,6 +130,9 @@
                   </td>
                   <td>
                     <%= @period.close_price.round(5) %>
+                  </td>
+                  <td>
+                    <%= position.stop_level || '-' %> / <%= position.limit_level || '-' %>
                   </td>
                   <td>
                     <%= position.g_l(@period).round(5) %>
