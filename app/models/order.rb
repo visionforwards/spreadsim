@@ -84,8 +84,10 @@ class Order < ActiveRecord::Base
   end
 
   def self.predict_all
-    Order.open_status.where(trigger_period_id: nil).each do |order|
-      order.predict_order_trigger
+    Order.open_status.where(trigger_period_id: nil).find_in_batches(batch_size: 100) do |group|
+      group.each do |order|
+        order.predict_order_trigger
+      end
     end
   end
 end
