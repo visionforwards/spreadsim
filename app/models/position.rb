@@ -70,12 +70,12 @@ class Position < ActiveRecord::Base
     if self.stop_level
       if self.position_type == 'buy'
         period = Period
-                     .where("close_price <= #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .where("close_price < #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
         self.stop_trigger_position_id = period.id if period
       else
         period = Period
-                     .where("close_price >= #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .where("close_price > #{self.stop_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
         self.stop_trigger_position_id = period.id if period
       end
@@ -84,12 +84,12 @@ class Position < ActiveRecord::Base
     if self.limit_level
       if self.position_type == 'buy'
         period = Period
-                     .where("close_price >= #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .where("close_price > #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
         self.limit_trigger_position_id = period.id if period
       else
         period = Period
-                     .where("close_price <= #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
+                     .where("close_price < #{self.limit_level} AND quote_datetime > '#{self.period.quote_datetime}'")
                      .order(quote_datetime: "ASC").first
         self.limit_trigger_position_id = period.id if period
       end
