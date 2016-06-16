@@ -15,6 +15,9 @@
 #  limit_level               :float
 #  stop_trigger_position_id  :integer
 #  limit_trigger_position_id :integer
+#  gl                        :float
+#  close_price               :float
+#  closed_at                 :datetime
 #
 
 class Position < ActiveRecord::Base
@@ -37,8 +40,11 @@ class Position < ActiveRecord::Base
   before_save :predict_stop_limit_trigger
 
   def close_position(user, period)
-    user.change_balance(self.g_l(period))
+    user.change_balance(self.predicted_g_l(period))
     self.closed = true
+    self.gl = predicted_g_l(period)
+    self.close_price = period.close_price
+    self.closed_at = period.quote_datetime
     self.save
   end
 
@@ -55,7 +61,7 @@ class Position < ActiveRecord::Base
     end
   end
 
-  def g_l(period)
+  def predicted_g_l(period)
     case self.position_type
       when 'buy'
         (period.close_price.round(5) - self.purchase_price.round(5)) * self.amount * 10000
@@ -64,6 +70,10 @@ class Position < ActiveRecord::Base
       else
         ''
     end
+  end
+
+  def g_l
+
   end
 
   def predict_stop_limit_trigger

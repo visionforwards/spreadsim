@@ -15,6 +15,9 @@
 #  limit_level               :float
 #  stop_trigger_position_id  :integer
 #  limit_trigger_position_id :integer
+#  gl                        :float
+#  close_price               :float
+#  closed_at                 :datetime
 #
 
 require 'test_helper'

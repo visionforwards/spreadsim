@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160614223720) do
+ActiveRecord::Schema.define(version: 20160616164042) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -75,6 +75,9 @@ ActiveRecord::Schema.define(version: 20160614223720) do
     t.float    "limit_level"
     t.integer  "stop_trigger_position_id"
     t.integer  "limit_trigger_position_id"
+    t.float    "gl"
+    t.float    "close_price"
+    t.datetime "closed_at"
   end
 
   add_index "positions", ["order_id"], name: "index_positions_on_order_id", using: :btree
