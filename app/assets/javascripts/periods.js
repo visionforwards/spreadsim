@@ -8,16 +8,99 @@ $( document ).ready(function() {
     $(this).tab('show')
   });
 
+  closePrice = parseFloat($("#close_price").text());
+
+  function invokeTriggersStopLimit() {
+    $('.position-stop-at-price').val('');
+    $('.position-stop-points-away').val('');
+    $( ".position-stop-points-away" ).one( "click", function(event) {
+      $(this).val(1);
+
+      if ($('#position_position_type_buy').is(':checked')) {
+        $('.position-stop-at-price').val(closePrice - 0.0001);
+      }
+      if ($('#position_position_type_sell').is(':checked')) {
+        $('.position-stop-at-price').val(closePrice + 0.0001);
+      }
+    });
+    $( ".position-stop-at-price" ).one( "click", function(event) {
+      $( ".position-stop-points-away" ).val(1);
+      if ($('#position_position_type_buy').is(':checked')) {
+        $(this).val(closePrice - 0.0001);
+      }
+      if ($('#position_position_type_sell').is(':checked')) {
+        $(this).val(closePrice + 0.0001);
+      }
+    });
+    return;
+  }
+
+  invokeTriggersStopLimit();
+
+  $('#position_position_type_buy').on('change', function() {
+    invokeTriggersStopLimit();
+  });
+  $('#position_position_type_sell').on('change', function() {
+    invokeTriggersStopLimit();
+  });
   if ($('.order_radio_buy').is(':checked')) {
     $('.order_level').val($('#buy_price').text());
+    invokeTriggersStopLimit();
   }
   $('.order_radio_buy').on('change', function() {
     if ($('.order_radio_buy').is(':checked')) {
       $('.order_level').val($('#buy_price').text());
+      invokeTriggersStopLimit();
     }
   });
 
   $('.order_radio_sell').on('change', function() {
     $('.order_level').val($('#sell_price').text());
+    invokeTriggersStopLimit();
+  });
+
+  //Change events triggers
+
+  $('.position-stop-points-away').on('change', function() {
+    if ($('#position_position_type_buy').is(':checked')) {
+      $('.position-stop-at-price').val((closePrice - ($(this).val() * 0.0001)).toFixed(5));
+    }
+    if ($('#position_position_type_sell').is(':checked')) {
+      $('.position-stop-at-price').val((closePrice + ($(this).val() * 0.0001)).toFixed(5));
+    }
+  });
+
+  $('.position-stop-at-price').on('change', function() {
+    if ($('#position_position_type_buy').is(':checked')) {
+      $('.position-stop-points-away').val(((closePrice - $(this).val()) * 10000).toFixed(1));
+    }
+    if ($('#position_position_type_sell').is(':checked')) {
+      $('.position-stop-points-away').val((($(this).val() - closePrice) * 10000).toFixed(1));
+    }
+  });
+
+  $('.position-limit-points-away').on('change', function() {
+
+  });
+
+  $('.position-limit-at-price').on('change', function() {
+
+  });
+
+  $('.order-stop-points-away').on('change', function() {
+
+  });
+
+  $('.order-stop-at-price').on('change', function() {
+
+  });
+
+  $('.order-limit-points-away').on('change', function() {
+
+  });
+
+
+  $('.order-limit-at-price').on('change', function() {
+
   });
 });

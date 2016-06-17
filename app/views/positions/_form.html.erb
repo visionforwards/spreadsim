@@ -42,16 +42,18 @@
       <%= error_span(@position[:amount]) %>
     </div>
     <div class="control-group">
-      <%= f.label :stop_level, :class => 'control-label' %>
       <div class="controls">
-        <%= f.number_field :stop_level, { step: 0.00001, class: 'form-control' } %>
+        <label class="control-label" for="position_stop_level">Stop level at price</label>
+        <%= f.number_field :stop_level, { step: 0.00001, class: 'form-control position-stop-at-price' } %>
+        <label class="control-label" for="position_stop_level">Stop level points away</label>
+        <input step="0.1" class="form-control position-stop-points-away" type="number">
       </div>
       <%= error_span(@position[:stop_level]) %>
     </div>
     <div class="control-group">
       <%= f.label :limit_level, :class => 'control-label' %>
       <div class="controls">
-        <%= f.number_field :limit_level, { step: 0.00001, class: 'form-control' } %>
+        <%= f.number_field :limit_level, { step: 0.00001, class: 'form-control position-limit-at-price' } %>
       </div>
       <%= error_span(@position[:limit_level]) %>
     </div>
