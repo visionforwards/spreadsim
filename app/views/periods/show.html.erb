@@ -195,7 +195,7 @@
                     <%= position.close_price %>
                   </td>
                   <td>
-                    <%= position.gl.round(5) %>
+                    <%= position.gl.round(5) if position.gl %>
                   </td>
                   <td>
                     <%= position.closed_at %>
