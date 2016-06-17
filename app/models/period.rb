@@ -95,18 +95,18 @@ class Period < ActiveRecord::Base
         if stop_period && limit_period
           if stop_period.quote_datetime <= limit_period.quote_datetime
             if stop_period.quote_datetime <= self.quote_datetime
-              position.close_position(user, self)
+              position.close_position(user, stop_period)
             end
           else
             if limit_period && limit_period.quote_datetime <= self.quote_datetime
-              position.close_position(user, self)
+              position.close_position(user, limit_period)
             end
           end
         else
           if stop_period && stop_period.quote_datetime <= self.quote_datetime
-            position.close_position(user, self)
+            position.close_position(user, stop_period)
           elsif limit_period && limit_period.quote_datetime <= self.quote_datetime
-            position.close_position(user, self)
+            position.close_position(user, limit_period)
           end
         end
       end
