@@ -70,6 +70,7 @@ class OrdersController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def order_params
-      params.require(:order).permit(:user_id, :period_id, :level, :amount, :closed, :order_direction, :trigger_period_id)
+      params.require(:order).permit(:user_id, :period_id, :level, :amount, :closed, :order_direction,
+                                    :trigger_period_id, :stop_level, :limit_level)
     end
 end

@@ -77,8 +77,8 @@ class Period < ActiveRecord::Base
         if Period.find(order.trigger_period_id).quote_datetime <= self.quote_datetime
           Position
               .new(user_id: user.id, period_id: order.trigger_period_id, position_type: order.order_direction,
-                   amount: order.amount,
-                   order_id: order.id)
+                   amount: order.amount, order_id: order.id, stop_level: order.stop_level,
+                   limit_level: order.limit_level)
               .save
           order.closed = true
           order.save

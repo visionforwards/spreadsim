@@ -12,6 +12,8 @@
 #  closed            :boolean          default("false")
 #  order_direction   :integer          default("0")
 #  trigger_period_id :integer
+#  stop_level        :float
+#  limit_level       :float
 #
 
 require 'test_helper'
