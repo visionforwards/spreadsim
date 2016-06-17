@@ -72,10 +72,6 @@ class Position < ActiveRecord::Base
     end
   end
 
-  def g_l
-
-  end
-
   def predict_stop_limit_trigger
     if self.stop_level
       if self.position_type == 'buy'
