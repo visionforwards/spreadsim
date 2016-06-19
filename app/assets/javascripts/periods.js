@@ -85,7 +85,7 @@ $( document ).ready(function() {
     invokeTriggersStopLimit();
   });
 
-  //Change events triggers
+  //Onchange-events triggers
 
   $('.position-stop-points-away').on('change', function() {
     if ($('#position_position_type_buy').is(':checked')) {
@@ -106,11 +106,21 @@ $( document ).ready(function() {
   });
 
   $('.position-limit-points-away').on('change', function() {
-
+    if ($('#position_position_type_buy').is(':checked')) {
+      $('.position-limit-at-price').val((closePrice + ($(this).val() * 0.0001)).toFixed(5));
+    }
+    if ($('#position_position_type_sell').is(':checked')) {
+      $('.position-limit-at-price').val((closePrice - ($(this).val() * 0.0001)).toFixed(5));
+    }
   });
 
   $('.position-limit-at-price').on('change', function() {
-
+    if ($('#position_position_type_buy').is(':checked')) {
+      $('.position-limit-points-away').val((($(this).val() - closePrice) * 10000).toFixed(1));
+    }
+    if ($('#position_position_type_sell').is(':checked')) {
+      $('.position-limit-points-away').val(((closePrice - $(this).val()) * 10000).toFixed(1));
+    }
   });
 
   $('.order-stop-points-away').on('change', function() {
