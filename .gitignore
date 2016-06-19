@@ -18,3 +18,5 @@
 /public/system
 /public/sitemaps
 /public/uploads
+
+/config/database.yml
