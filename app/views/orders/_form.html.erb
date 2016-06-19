@@ -24,16 +24,34 @@
       <%= error_span(@order[:user_id]) %>
       <%= error_span(@order[:period_id]) %>
     </div>
-    <div class="control-group">
-      <%= f.label :order_direction, :class => 'control-label' %>
-      <div class="controls">
-        <%= f.radio_button(:order_direction, "buy", {class: 'order_radio_buy'}) %>
-        <%= f.label :buy, :class => 'control-label' %>
-        <%= f.radio_button(:order_direction, "sell", {class: 'order_radio_sell'}) %>
-        <%= f.label :sell, :class => 'control-label' %>
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="control-group">
+          <%= f.label :order_direction, :class => 'control-label' %>
+          <div class="controls">
+            <div>
+              <%= f.radio_button(:order_direction, "buy", {class: 'order_radio_buy'}) %>
+              <%= f.label :buy, :class => 'control-label' %>
+            </div>
+            <div>
+              <%= f.radio_button(:order_direction, "sell", {class: 'order_radio_sell'}) %>
+              <%= f.label :sell, :class => 'control-label' %>
+            </div>
+          </div>
+          <%= error_span(@order[:order_direction]) %>
+        </div>
       </div>
-      <%= error_span(@order[:order_direction]) %>
+      <div class="col-lg-6">
+        <div class="control-group">
+          <%= f.label :amount, :class => 'control-label' %>
+          <div class="controls">
+            <%= f.number_field :amount, {value: 1, min: 1, max: 100, class: 'form-control'} %>
+          </div>
+          <%= error_span(@order[:amount]) %>
+        </div>
+      </div>
     </div>
+
     <div class="control-group">
       <%= f.label :level, :class => 'control-label' %>
       <div class="controls">
@@ -41,29 +59,30 @@
       </div>
       <%= error_span(@order[:level]) %>
     </div>
-    <div class="control-group">
-      <%= f.label :amount, :class => 'control-label' %>
-      <div class="controls">
-        <%= f.number_field :amount, {value: 1, min: 1, max: 100, class: 'form-control'} %>
-      </div>
-      <%= error_span(@order[:amount]) %>
-    </div>
 
     <div class="control-group">
-      <div class="controls">
-        <label class="control-label" for="order_stop_level">Stop level at price</label>
-        <%= f.number_field :stop_level, { step: 0.00001, class: 'form-control order-stop-at-price' } %>
-        <label class="control-label" for="order_stop_level">Stop level points away</label>
-        <input step="0.1" class="form-control order-stop-points-away" type="number">
+      <div class="controls row">
+        <div class="col-lg-6">
+          <label class="control-label" for="order_stop_level">Stop level at price</label>
+          <%= f.number_field :stop_level, { step: 0.00001, class: 'form-control order-stop-at-price' } %>
+        </div>
+        <div class="col-lg-6">
+          <label class="control-label" for="order_stop_level">Stop level points away</label>
+          <input step="0.1" class="form-control order-stop-points-away" type="number">
+        </div>
       </div>
       <%= error_span(@order[:stop_level]) %>
     </div>
     <div class="control-group">
-      <div class="controls">
-        <label class="control-label" for="order_limit_level">Limit level at price</label>
-        <%= f.number_field :limit_level, { step: 0.00001, class: 'form-control order-limit-at-price' } %>
-        <label class="control-label" for="order_limit_level">Limit level points away</label>
-        <input step="0.1" class="form-control order-limit-points-away" type="number">
+      <div class="controls row">
+        <div class="col-lg-6">
+          <label class="control-label" for="order_limit_level">Limit level at price</label>
+          <%= f.number_field :limit_level, { step: 0.00001, class: 'form-control order-limit-at-price' } %>
+        </div>
+        <div class="col-lg-6">
+          <label class="control-label" for="order_limit_level">Limit level points away</label>
+          <input step="0.1" class="form-control order-limit-points-away" type="number">
+        </div>
       </div>
       <%= error_span(@order[:limit_level]) %>
     </div>

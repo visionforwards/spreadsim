@@ -1,43 +1,8 @@
 <div class="row">
   <div class="col-lg-7">
-    <div class="row">
-      <div class="col-lg-2 text-center">
-        <%= link_to '-1 day',
-                    period_path(@previous_day_period.id),
-                    class: 'btn btn-link',
-                    :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_day_period %>
-      </div>
-      <div class="col-lg-2 text-center">
-        <%= link_to '-1 hour',
-                    period_path(@previous_hour_period.id),
-                    class: 'btn btn-link',
-                    :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_hour_period %>
-      </div>
-      <div class="col-lg-2 text-center">
-        <%= link_to '-1 minute',
-                    period_path(@previous_minute_period.id),
-                    class: 'btn btn-link',
-                    :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_minute_period %>
-      </div>
-      <div class="col-lg-2 text-center">
-        <%= link_to '+1 minute', period_path(@next_minute_period.id), class: 'btn btn-link' if @next_minute_period %>
-      </div>
-      <div class="col-lg-2 text-center">
-        <%= link_to '+1 hour', period_path(@next_hour_period.id), class: 'btn btn-link' if @next_hour_period %>
-      </div>
-      <div class="col-lg-2 text-center">
-        <%= link_to '+1 day', period_path(@next_day_period.id), class: 'btn btn-link' if @next_day_period %>
-      </div>
-    </div>
-
     <p>
       <strong>Instrument:</strong>
       <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
-    </p>
-
-    <p>
-      <strong>Quote date/time:</strong>
-      <%= @period.quote_date %> <%= @period.quote_time.to_formatted_s(:time) %>
     </p>
 
     <p>
@@ -65,151 +30,200 @@
       <span id="sell_price"><%= @period.sell.round(5) %></span>
     </p>
 
-    <div>
-      <hr>
-      <!-- Nav tabs -->
-      <ul class="nav nav-tabs pull-left" role="tablist">
-        <li role="presentation" class="active">
-          <a href="#position" aria-controls="position" role="tab" data-toggle="tab">Market</a></li>
-        <li role="presentation"><a href="#order" aria-controls="order" role="tab" data-toggle="tab">Order</a></li>
-      </ul>
-      <div class="clearfix"></div>
-
-      <!-- Tab panes -->
-      <div class="tab-content">
-        <div role="tabpanel" class="tab-pane active" id="position">
-          <div>
-            <h4>New Position</h4>
-            <%= render partial: 'positions/form' %>
-          </div>
-        </div>
-        <div role="tabpanel" class="tab-pane" id="order">
-          <div>
-            <h4>New Order</h4>
-            <%= render partial: 'orders/form' %>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
     <hr>
     <%= link_to 'Edit', edit_period_path(@period) %> |
     <%= link_to 'Back', periods_path %>
   </div>
   <div class="col-lg-5">
     <div class="well">
-      <h4>Positions</h4>
-      <% if @positions_open.any? %>
-          <table id="positions" class="table table-responsive table-condensed">
-            <thead>
-            <tr>
-              <th></th>
-              <th>Sym</th>
-              <th>Entry</th>
-              <th>Close</th>
-              <th>Stop/Limit</th>
-              <th>G/L</th>
-              <th>Debug</th>
-              <th class="position-close">Close</th>
-            </tr>
-            </thead>
-            <tbody>
-            <% @positions_open.each do |position| %>
-                <tr>
-                  <td>
+      <div class="scrollable-fixed-height">
+        <h4>Positions</h4>
+        <% if @positions_open.any? %>
+            <table id="positions" class="table table-responsive table-condensed">
+              <thead>
+              <tr>
+                <th></th>
+                <th>Sym</th>
+                <th>Entry</th>
+                <th>Close</th>
+                <th>Stop/Limit</th>
+                <th>G/L</th>
+                <th>Debug</th>
+                <th class="position-close">Close</th>
+              </tr>
+              </thead>
+              <tbody>
+              <% @positions_open.each do |position| %>
+                  <tr>
+                    <td>
                     <span class="label <%= buy_sell_label_class(position) %>">
                       <%= buy_sell_position_label(position) %>
                     </span>
-                  </td>
-                  <td>
-                    <%= position.amount %>*<%= position.period.instrument.short_name %>
-                  </td>
-                  <td>
-                    <%= position.purchase_price.round(5) %>
-                  </td>
-                  <td>
-                    <%= @period.close_price.round(5) %>
-                  </td>
-                  <td>
-                    <%= position.stop_level || '-' %> / <%= position.limit_level || '-' %>
-                  </td>
-                  <td>
-                    <%= position.predicted_g_l(@period).round(5) %>
-                  </td>
-                  <td>
-                    Position is opened in period: <%= link_to "id: #{position.period.id}", period_path(position.period.id), class: 'text-danger' %><br>
-                    Period buy: <%= position.period.buy %><br>
-                    Period sell: <%= position.period.sell %><br>
-                    Period close price: <%= position.period.close_price %><br>
-                    <hr>
-                    <% if position.order %>
-                    <%= link_to "Order: #{position.order.id}", order_path(position.order), class: 'text-danger' %><br>
-                    Order direction: <%= position.order.order_direction %><br>
-                    Order type: <%= position.order.order_type %><br>
-                    <% end %>
-                  </td>
-                  <td class="position-close">
-                    <%= link_to sanitize('<i class="fa fa-times-circle text-danger" aria-hidden="true"></i>'),
-                                close_position_path(id: position.id, period_id: @period.id) %>
-                  </td>
-                </tr>
-            <% end %>
-            </tbody>
-          </table>
-      <% else %>
-          <p>No positions found</p>
-      <% end %>
+                    </td>
+                    <td>
+                      <%= position.amount %>*<%= position.period.instrument.short_name %>
+                    </td>
+                    <td>
+                      <%= position.purchase_price.round(5) %>
+                    </td>
+                    <td>
+                      <%= @period.close_price.round(5) %>
+                    </td>
+                    <td>
+                      <%= position.stop_level || '-' %> / <%= position.limit_level || '-' %>
+                    </td>
+                    <td>
+                      <%= position.predicted_g_l(@period).round(5) %>
+                    </td>
+                    <td>
+                      Position is opened in
+                      period: <%= link_to "id: #{position.period.id}", period_path(position.period.id), class: 'text-danger' %>
+                      <br>
+                      Period buy: <%= position.period.buy %><br>
+                      Period sell: <%= position.period.sell %><br>
+                      Period close price: <%= position.period.close_price %><br>
+                      <hr>
+                      <% if position.order %>
+                          <%= link_to "Order: #{position.order.id}", order_path(position.order), class: 'text-danger' %>
+                          <br>
+                          Order direction: <%= position.order.order_direction %><br>
+                          Order type: <%= position.order.order_type %><br>
+                      <% end %>
+                    </td>
+                    <td class="position-close">
+                      <%= link_to sanitize('<i class="fa fa-times-circle text-danger" aria-hidden="true"></i>'),
+                                  close_position_path(id: position.id, period_id: @period.id) %>
+                    </td>
+                  </tr>
+              <% end %>
+              </tbody>
+            </table>
+        <% else %>
+            <p>No positions found</p>
+        <% end %>
+      </div>
       <hr>
-      <h4>Orders</h4>
-      <%= render partial: 'orders/list', locals: {orders: @orders_open} %>
+      <div class="scrollable-fixed-height">
+        <h4>Orders</h4>
+        <%= render partial: 'orders/list', locals: {orders: @orders_open} %>
+      </div>
       <hr>
-      <h4>Positions History</h4>
-      <% if @positions_closed.any? %>
-          <table class="table table-responsive table-condensed">
-            <thead>
-            <tr>
-              <th></th>
-              <th>Sym</th>
-              <th>Entry</th>
-              <th>Close</th>
-              <th>G/L</th>
-              <th>Closed at</th>
-            </tr>
-            </thead>
-            <tbody>
-            <% @positions_closed.each do |position| %>
-                <tr>
-                  <td>
+      <div class="scrollable-fixed-height">
+        <h4>Positions History</h4>
+        <% if @positions_closed.any? %>
+            <table class="table table-responsive table-condensed">
+              <thead>
+              <tr>
+                <th></th>
+                <th>Sym</th>
+                <th>Entry</th>
+                <th>Close</th>
+                <th>G/L</th>
+                <th>Closed at</th>
+              </tr>
+              </thead>
+              <tbody>
+              <% @positions_closed.each do |position| %>
+                  <tr>
+                    <td>
                     <span class="label <%= buy_sell_label_class(position) %>">
                       <%= buy_sell_position_label(position) %>
                     </span>
-                  </td>
-                  <td>
-                    <%= position.amount %>*<%= position.period.instrument.short_name %>
-                  </td>
-                  <td>
-                    <%= position.purchase_price.round(5) %>
-                  </td>
-                  <td>
-                    <%= position.close_price %>
-                  </td>
-                  <td>
-                    <%= position.gl.round(5) if position.gl %>
-                  </td>
-                  <td>
-                    <%= position.closed_at %>
-                  </td>
-                </tr>
-            <% end %>
-            </tbody>
-          </table>
-      <% else %>
-          <p>No positions found</p>
-      <% end %>
+                    </td>
+                    <td>
+                      <%= position.amount %>*<%= position.period.instrument.short_name %>
+                    </td>
+                    <td>
+                      <%= position.purchase_price.round(5) %>
+                    </td>
+                    <td>
+                      <%= position.close_price %>
+                    </td>
+                    <td>
+                      <%= position.gl.round(5) if position.gl %>
+                    </td>
+                    <td>
+                      <%= position.closed_at %>
+                    </td>
+                  </tr>
+              <% end %>
+              </tbody>
+            </table>
+        <% else %>
+            <p>No positions found</p>
+        <% end %>
+      </div>
       <hr>
-      <h4>Orders History</h4>
-      <%= render partial: 'orders/list', locals: {orders: @orders_closed} %>
+      <div class="scrollable-fixed-height">
+        <h4>Orders History</h4>
+        <%= render partial: 'orders/list', locals: {orders: @orders_closed} %>
+      </div>
+
+      <div id="position-order-tabs">
+        <hr>
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs pull-left" role="tablist">
+          <li role="presentation" class="active">
+            <a href="#position" aria-controls="position" role="tab" data-toggle="tab">Market</a></li>
+          <li role="presentation"><a href="#order" aria-controls="order" role="tab" data-toggle="tab">Order</a></li>
+        </ul>
+        <div class="clearfix"></div>
+
+        <!-- Tab panes -->
+        <div class="tab-content">
+          <div role="tabpanel" class="tab-pane active" id="position">
+            <div>
+              <h4>New Position</h4>
+              <%= render partial: 'positions/form' %>
+            </div>
+          </div>
+          <div role="tabpanel" class="tab-pane" id="order">
+            <div>
+              <h4>New Order</h4>
+              <%= render partial: 'orders/form' %>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-12">
+    <p>
+      <strong>Quote date/time:</strong>
+      <%= @period.quote_date %> <%= @period.quote_time.to_formatted_s(:time) %>
+    </p>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-2 text-center">
+    <%= link_to '-1 day',
+                period_path(@previous_day_period.id),
+                class: 'btn btn-link',
+                :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_day_period %>
+  </div>
+  <div class="col-lg-2 text-center">
+    <%= link_to '-1 hour',
+                period_path(@previous_hour_period.id),
+                class: 'btn btn-link',
+                :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_hour_period %>
+  </div>
+  <div class="col-lg-2 text-center">
+    <%= link_to '-1 minute',
+                period_path(@previous_minute_period.id),
+                class: 'btn btn-link',
+                :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_minute_period %>
+  </div>
+  <div class="col-lg-2 text-center">
+    <%= link_to '+1 minute', period_path(@next_minute_period.id), class: 'btn btn-link' if @next_minute_period %>
+  </div>
+  <div class="col-lg-2 text-center">
+    <%= link_to '+1 hour', period_path(@next_hour_period.id), class: 'btn btn-link' if @next_hour_period %>
+  </div>
+  <div class="col-lg-2 text-center">
+    <%= link_to '+1 day', period_path(@next_day_period.id), class: 'btn btn-link' if @next_day_period %>
   </div>
 </div>
