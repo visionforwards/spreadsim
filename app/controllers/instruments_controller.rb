@@ -62,20 +62,15 @@ class InstrumentsController < ApplicationController
   end
 
   def upload
-    uploaded_io = params[:csv_file]
-    File.open(Rails.root.join('public', 'uploads', uploaded_io.original_filename), 'wb') do |file|
-      file.write(uploaded_io.read)
-      CSV.foreach(Rails.root.join('public', 'uploads', uploaded_io.original_filename)) do |row|
-        Period.new(instrument_id: @instrument.id, quote_date: Chronic.parse(row[0]),
-                   quote_time: Chronic.parse(row[1]), open_price: row[2],
-                   high_price: row[3], low_price: row[4], close_price: row[5],
-                   volume: row[6])
-            .save
-      end
+    begin
+      PeriodImportService.new(@instrument, params[:csv_file].tempfile).import
+
+      Order.predict_all
+      Position.predict_all
+      redirect_to periods_path, notice: 'Sucessfully uploaded'
+    rescue Exception
+      redirect_to instrument_path(@instrument), alert: 'Import is not completed. Please try agen or contact support.'
     end
-    Order.predict_all
-    Position.predict_all
-    redirect_to periods_path, notice: 'Sucessfully uploaded'
   end
 
   private

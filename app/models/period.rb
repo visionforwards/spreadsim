@@ -36,6 +36,7 @@ class Period < ActiveRecord::Base
           where("quote_datetime > #{start_period.quote_datetime} AND quote_datetime < #{end_period.quote_datetime}") }
 
   before_save :set_quote_datetime
+  after_initialize :set_quote_date_and_quote_time
 
   def buy
     (close_price + 0.5 * spread).round(5)
@@ -127,6 +128,13 @@ class Period < ActiveRecord::Base
     unless self.quote_datetime
       datetime = self.quote_date.to_datetime + self.quote_time.seconds_since_midnight.seconds
       self.update_attribute(:quote_datetime, datetime)
+    end
+  end
+
+  def set_quote_date_and_quote_time
+    if self.quote_datetime.present?
+      self.quote_date = self.quote_datetime
+      self.quote_time = self.quote_datetime
     end
   end
 end
