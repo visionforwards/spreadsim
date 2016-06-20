@@ -6,3 +6,11 @@
   overflow: scroll;
   max-height: 200px;
 }
+
+.period-sidebar h4, .period-sidebar th, .period-sidebar td, .period-sidebar a {
+  font-size: 80% !important;
+}
+
+.period-sidebar td {
+  padding: 3px !important;
+}
