@@ -1,38 +1,51 @@
 <div class="row">
   <div class="col-lg-9">
-    <p>
-      <strong>Instrument:</strong>
-      <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
-    </p>
+    <div class="row">
+      <div id="tv_chart_container"></div>
+    </div>
 
-    <p>
-      <strong>Open price:</strong>
-      <%= @period.open_price.round(5) %>
-    </p>
+    <div class="row">
+      <p>
+        <strong>Instrument:</strong>
+        <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
+      </p>
 
-    <p>
-      <strong>Close price:</strong>
-      <span id="close_price"><%= @period.close_price.round(5) %></span>
-    </p>
+      <div class="row">
+        <p>
+          <strong>Instrument:</strong>
+          <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
+        </p>
 
-    <p>
-      <strong>Volume:</strong>
-      <%= @period.volume %>
-    </p>
+        <p>
+          <strong>Open price:</strong>
+          <%= @period.open_price.round(5) %>
+        </p>
 
-    <p>
-      <strong>Buy:</strong>
-      <span id="buy_price"><%= @period.buy.round(5) %></span>
-    </p>
+        <p>
+          <strong>Close price:</strong>
+          <span id="close_price"><%= @period.close_price.round(5) %></span>
+        </p>
 
-    <p>
-      <strong>Sell:</strong>
-      <span id="sell_price"><%= @period.sell.round(5) %></span>
-    </p>
+        <p>
+          <strong>Volume:</strong>
+          <%= @period.volume %>
+        </p>
 
-    <hr>
-    <%= link_to 'Edit', edit_period_path(@period) %> |
-    <%= link_to 'Back', periods_path %>
+        <p>
+          <strong>Buy:</strong>
+          <span id="buy_price"><%= @period.buy.round(5) %></span>
+        </p>
+
+        <p>
+          <strong>Sell:</strong>
+          <span id="sell_price"><%= @period.sell.round(5) %></span>
+        </p>
+
+        <hr>
+        <%= link_to 'Edit', edit_period_path(@period) %> |
+        <%= link_to 'Back', periods_path %>
+      </div>
+    </div>
   </div>
   <div class="col-lg-3">
     <div class="well period-sidebar">
@@ -201,3 +214,7 @@
     <%= link_to '+1 day', period_path(@next_day_period.id), class: 'btn btn-link' if @next_day_period %>
   </div>
 </div>
+
+<% content_for :run_js do %>
+  new Spreadsim.TradingViewInit('tv_chart_container', '<%= @period.instrument.name %>');
+<% end %>

@@ -41,10 +41,12 @@ class PeriodsController < ApplicationController
     @period.check_positions(current_user)
     @position = @period.positions.new(period_id: @period.id, user_id: current_user.id, position_type: "buy")
     @order = @period.orders.new(period_id: @period.id, user_id: current_user.id)
-    @positions_open = current_user.positions.open_status.includes(period: :instrument).order(created_at: :desc)
+    @positions_open = current_user.positions.open_status.includes(:order, period: :instrument).order(created_at: :desc)
     @positions_closed = current_user.positions.closed_status.includes(period: :instrument).order(created_at: :desc)
     @orders_open = current_user.orders.open_status.includes(period: :instrument).order(created_at: :desc)
     @orders_closed = current_user.orders.closed_status.includes(period: :instrument).order(created_at: :desc)
+    gon.period = @period
+    gon.bars = Period.between(@period.quote_datetime.beginning_of_day - 1.day, @period.quote_datetime.beginning_of_day)
   end
 
   # GET /periods/new

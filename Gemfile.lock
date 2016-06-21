@@ -119,6 +119,11 @@ GEM
     gherkin (4.0.0)
     globalid (0.3.6)
       activesupport (>= 4.1.0)
+    gon (6.0.1)
+      actionpack (>= 3.0)
+      json
+      multi_json
+      request_store (>= 1.0)
     i18n (0.7.0)
     jbuilder (2.4.1)
       activesupport (>= 3.0.0, < 5.1)
@@ -148,6 +153,7 @@ GEM
     multipart-post (2.0.0)
     nokogiri (1.6.7.2)
       mini_portile2 (~> 2.0.0.rc2)
+    oj (2.15.1)
     orm_adapter (0.5.0)
     parser (2.3.1.0)
       ast (~> 2.2)
@@ -204,6 +210,7 @@ GEM
     rake (11.1.2)
     rdoc (4.2.2)
       json (~> 1.4)
+    request_store (1.3.1)
     responders (2.1.0)
       railties (>= 4.2.0, < 5)
     rollbar (2.11.5)
@@ -304,10 +311,13 @@ DEPENDENCIES
   did_you_mean
   factory_girl_rails
   faraday
+  gon
   jbuilder (~> 2.0)
   jquery-rails
   jquery-turbolinks
   jquery-ui-rails
+  multi_json
+  oj
   pg
   proxylocal
   pry-byebug
