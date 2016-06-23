@@ -55,32 +55,28 @@ class Order < ActiveRecord::Base
   def predict_order_trigger
     unless self.trigger_period_id
       if self.order_direction == 'buy' && self.order_type == 'stop'
-        period = Period
+        period = self.period.instrument.periods
             .where("close_price > #{self.level - 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
             .order(quote_datetime: "ASC").first
-        self.trigger_period_id = period.id
-        self.save
+        self.trigger_period_id = period.id if period
       end
       if self.order_direction == 'buy' && self.order_type == 'limit'
-        period = Period
+        period = self.period.instrument.periods
             .where("close_price < #{self.level - 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
             .order(quote_datetime: "ASC").first
-        self.trigger_period_id = period.id
-        self.save
+        self.trigger_period_id = period.id if period
       end
       if self.order_direction == 'sell' && self.order_type == 'stop'
-        period = Period
+        period = self.period.instrument.periods
             .where("close_price < #{self.level + 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
             .order(quote_datetime: "ASC").first
-        self.trigger_period_id = period.id
-        self.save
+        self.trigger_period_id = period.id if period
       end
       if self.order_direction == 'sell' && self.order_type == 'limit'
-        period = Period
+        period = self.period.instrument.periods
             .where("close_price > #{self.level + 0.5 * self.period.instrument.spread} AND quote_datetime > '#{self.period.quote_datetime}'")
             .order(quote_datetime: "ASC").first
-        self.trigger_period_id = period.id
-        self.save
+        self.trigger_period_id = period.id if period
       end
     end
   end
