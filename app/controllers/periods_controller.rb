@@ -37,8 +37,8 @@ class PeriodsController < ApplicationController
   # GET /periods/1.json
   def show
     set_periods
-    @period.check_orders(current_user.orders.open_status, current_user)
-    @period.check_positions(current_user.positions.open_status, current_user)
+    @period.check_orders(current_user)
+    @period.check_positions(current_user)
     @position = @period.positions.new(period_id: @period.id, user_id: current_user.id, position_type: "buy")
     @order = @period.orders.new(period_id: @period.id, user_id: current_user.id)
     @positions_open = current_user.positions.open_status.includes(period: :instrument).order(created_at: :desc)

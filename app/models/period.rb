@@ -71,9 +71,9 @@ class Period < ActiveRecord::Base
     self.instrument.periods.where("quote_datetime <= '#{self.quote_datetime - time}'").order(quote_datetime: :desc).first
   end
 
-  def check_orders(orders, user)
-    if orders.any?
-      orders.each do |order|
+  def check_orders(user)
+    if user.orders.open_status.any?
+      user.orders.open_status.each do |order|
         if Period.find(order.trigger_period_id).quote_datetime <= self.quote_datetime
           Position
               .new(user_id: user.id, period_id: order.trigger_period_id, position_type: order.order_direction,
@@ -87,9 +87,9 @@ class Period < ActiveRecord::Base
     end
   end
 
-  def check_positions(positions, user)
-    if positions.any?
-      positions.each do |position|
+  def check_positions(user)
+    if user.positions.open_status.any?
+      user.positions.open_status.each do |position|
         stop_period = Period.find(position.stop_trigger_position_id) if position.stop_trigger_position_id
         limit_period = Period.find(position.limit_trigger_position_id) if position.limit_trigger_position_id
         if stop_period && limit_period
