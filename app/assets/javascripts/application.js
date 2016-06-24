@@ -16,4 +16,7 @@
 //= require jquery-ui
 //= require twitter/bootstrap
 //= require turbolinks
+//= require charting_library.min
+//= require datafeed
+
 //= require_tree .
