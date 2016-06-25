@@ -46,7 +46,8 @@ class PeriodsController < ApplicationController
     @orders_open = current_user.orders.open_status.includes(period: :instrument).order(created_at: :desc)
     @orders_closed = current_user.orders.closed_status.includes(period: :instrument).order(created_at: :desc)
     gon.period = @period
-    gon.bars = Period.between(@period.quote_datetime.beginning_of_day - 1.day, @period.quote_datetime.beginning_of_day)
+    quotes = Period.between(@period.quote_datetime.beginning_of_day - 1.day, @period.quote_datetime.beginning_of_day).order('quote_datetime')
+    gon.quotes = quotes
   end
 
   # GET /periods/new

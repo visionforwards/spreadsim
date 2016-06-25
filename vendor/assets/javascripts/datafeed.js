@@ -382,7 +382,7 @@ Datafeeds.UDFCompatibleDatafeed.prototype.getBarsByLocalStore = function(symbolI
 
 	var that = this;
 
-	var data = Spreadsim.Simulator.bars();
+	var data = Spreadsim.Simulator.quotes();
 
 	var nodata = data.s == 'no_data';
 

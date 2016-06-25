@@ -9,7 +9,7 @@ class Spreadsim.TradingViewInit
       interval: '1'
       container_id: container_id
       # datafeed: new (Datafeeds.UDFCompatibleDatafeed)('https://demo_feed.tradingview.com')
-      datafeed: new (Datafeeds.UDFCompatibleDatafeed)('/api/v1/chart_data', 1500, 2, 'localstore')
+      datafeed: new (Datafeeds.UDFCompatibleDatafeed)('/api/v1/chart_data', 10, 2, 'localstore')
       library_path: '/charting_library/'
       locale: 'en'
       drawings_access:

@@ -49,6 +49,23 @@ class Api::V1::ChartDataController < ApplicationController
     render text: MultiJson.dump(sym)
   end
 
+  def raw_history
+    periods = Instrument.find_by_name(params[:symbol]).periods.between(
+      Time.zone.at(params[:start_datetime].to_i),
+      Time.zone.at(params[:end_datetime].to_i)
+    ).map do |period|
+      {
+        quote_datetime: period.quote_datetime,
+        close_price: period.close_price,
+        open_price: period.open_price,
+        high_price: period.high_price,
+        low_price: period.low_price,
+        volume: period.volume
+      }
+    end
+    render json: MultiJson.dump(periods)
+  end
+
   def history
     render text: MultiJson.dump(StockQuoteService.new(
       Period.between(
