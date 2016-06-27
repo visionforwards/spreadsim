@@ -14,7 +14,6 @@
 //= require jquery.turbolinks
 //= require jquery_ujs
 //= require jquery-ui
-//= require twitter/bootstrap
 //= require turbolinks
 //= require charting_library.min
 //= require datafeed

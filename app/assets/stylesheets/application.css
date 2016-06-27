@@ -11,6 +11,11 @@
  * file per style scope.
  *
  *= require jquery-ui
+ *=require twitter-bootstrap-static/fontawesome
  *= require_tree .
  *= require_self
  */
+
+.margin-bottom-20{
+    margin-bottom: 20px;
+}

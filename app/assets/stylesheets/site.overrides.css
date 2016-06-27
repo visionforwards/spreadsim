@@ -1,0 +1,23 @@
+.stepper .up {
+    top: 23px;
+    border: 1px solid #269ecb;
+    border-top-right-radius: 3px;
+    -webkit-border-top-right-radius: 3px;
+    -moz-border-radius-topright: 3px;
+}
+
+.stepper .stepper-arrow {
+    position: absolute;
+    right: 10px;
+    display: block;
+    width: 20px;
+    height: 20px;
+    text-indent: -99999px;
+    cursor: pointer;
+    background-color: #3bafda;
+}
+
+.control-label {
+    padding-top: 0px;
+    font-size: 10px;
+}

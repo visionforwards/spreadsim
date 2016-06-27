@@ -5,46 +5,21 @@
     </div>
 
     <div class="row">
-      <p>
         <strong>Instrument:</strong>
         <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
-      </p>
-
-      <div class="row">
-        <p>
-          <strong>Instrument:</strong>
-          <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
-        </p>
-
-        <p>
-          <strong>Open price:</strong>
-          <%= @period.open_price.round(5) %>
-        </p>
-
-        <p>
-          <strong>Close price:</strong>
-          <span id="close_price"><%= @period.close_price.round(5) %></span>
-        </p>
-
-        <p>
-          <strong>Volume:</strong>
-          <%= @period.volume %>
-        </p>
-
-        <p>
-          <strong>Buy:</strong>
-          <span id="buy_price"><%= @period.buy.round(5) %></span>
-        </p>
-
-        <p>
-          <strong>Sell:</strong>
-          <span id="sell_price"><%= @period.sell.round(5) %></span>
-        </p>
-
-        <hr>
-        <%= link_to 'Edit', edit_period_path(@period) %> |
-        <%= link_to 'Back', periods_path %>
-      </div>
+        <strong>Open price:</strong>
+        <%= @period.open_price.round(5) %>
+        <strong>Close price:</strong>
+        <span id="close_price"><%= @period.close_price.round(5) %></span>
+        <strong>Volume:</strong>
+        <%= @period.volume %>
+        <strong>Buy:</strong>
+        <span id="buy_price"><%= @period.buy.round(5) %></span>
+        <strong>Sell:</strong>
+        <span id="sell_price"><%= @period.sell.round(5) %></span>
+      
+      <%= link_to 'Edit', edit_period_path(@period) %> |
+      <%= link_to 'Back', periods_path %>
     </div>
   </div>
   <div class="col-lg-3">
@@ -96,13 +71,13 @@
             <p>No positions found</p>
         <% end %>
       </div>
-      <hr>
+      
       <div>
         <h4>Orders</h4>
         <%= render partial: 'orders/list', locals: {orders: @orders_open} %>
       </div>
-      <hr>
-      <div class="scrollable-fixed-height">
+      
+      <div class="scrollable-fixed-height margin-bottom-20">
         <h4>Positions History</h4>
         <% if @positions_closed.any? %>
             <table class="table table-responsive table-condensed">
@@ -145,7 +120,7 @@
         <% end %>
       </div>
 
-      <hr>
+      
 
       <div id="position-order-tabs">
         <!-- Nav tabs -->
@@ -160,13 +135,11 @@
         <div class="tab-content">
           <div role="tabpanel" class="tab-pane active" id="position">
             <div>
-              <h4>New Position</h4>
               <%= render partial: 'positions/form' %>
             </div>
           </div>
           <div role="tabpanel" class="tab-pane" id="order">
             <div>
-              <h4>New Order</h4>
               <%= render partial: 'orders/form' %>
             </div>
           </div>
@@ -216,5 +189,5 @@
 </div>
 
 <% content_for :run_js do %>
-  new Spreadsim.TradingViewInit('tv_chart_container', '<%= @period.instrument.name %>');
+    new Spreadsim.TradingViewInit('tv_chart_container', '<%= @period.instrument.name %>');
 <% end %>
