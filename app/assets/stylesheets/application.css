@@ -14,3 +14,27 @@
  *= require_tree .
  *= require_self
  */
+
+.margin-bottom-20 {
+    margin-bottom: 20px;
+}
+
+.margin-top-20 {
+    margin-top: 20px;
+}
+
+.padding-top-20 {
+    padding-top: 20px;
+}
+
+.line-height-75 {
+    line-height: 75px;
+}
+
+.line-height-21 {
+    line-height: 21px;
+}
+
+.no-bottom-margin {
+    margin-bottom: 0;
+}
