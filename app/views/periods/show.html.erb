@@ -18,18 +18,8 @@
       <button player-plus-3600>+ 1 HOUR</button>
       <button player-plus-86400>+ 1 DAY</button>
     </div>
-
-    <div class="row">
-      <p>
-        <strong>Instrument:</strong>
-        <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
-      </p>
-
-      <%= link_to 'Edit', edit_period_path(@period) %> |
-      <%= link_to 'Back', periods_path %>
-    </div>
   </div>
-  <div class="col-lg-3">
+  <div class="col-lg-3 sidebar-wrapper">
     <div class="period-sidebar">
       <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
         <div class="panel panel-default">
@@ -105,12 +95,12 @@
         <div class="panel panel-default">
           <div class="panel-heading" role="tab" id="headingThree">
             <h4 class="panel-title">
-              <a role="button" data-toggle="collapse" href="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
+              <a role="button" data-toggle="collapse" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                 History
               </a>
             </h4>
           </div>
-          <div id="collapseThree" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingThree">
+          <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
             <div class="panel-body">
               <% if @positions_closed.any? %>
                   <table class="table table-responsive table-condensed no-bottom-margin">
@@ -184,15 +174,6 @@
 
       </div>
     </div>
-  </div>
-</div>
-
-<div class="row">
-  <div class="col-lg-12">
-    <p>
-      <strong>Quote date/time:</strong>
-      <%= @period.quote_date %> <%= @period.quote_time.to_formatted_s(:time) %>
-    </p>
   </div>
 </div>
 <div class="row timescale-controls">
