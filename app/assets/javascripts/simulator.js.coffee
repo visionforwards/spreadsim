@@ -3,11 +3,13 @@ class @Spreadsim.Simulator
   @data = []
   @default_data = []
   @current_time_position
-  @tmp_data = {start_datetime: null, end_datetime: null, data: null}
+  @current_speed = 1
+  @tmp_data = {start_datetime: null, end_datetime: null, data: []}
   @speed = 1
   @paused = false
   @onDataCallback
   @last_resolution = '1'
+  @last_record = null
 
   @time: ->
     Date.parse(window.gon.period.quote_datetime)/1000
@@ -44,6 +46,7 @@ class @Spreadsim.Simulator
   @return_and_reset_data: ->
     data = @data
     @data = []
+    @last_record = data[data.length - 1]
     data
 
   @quotes: ->
@@ -101,14 +104,15 @@ class @Spreadsim.Simulator
         end_datetime: end_datetime
       success: (data)=>
         if data.length < 2
-          console.warn('For this date range nodata.')
+          console.warn('For this period there is no data.')
           @set_current_time(parseInt(end_datetime))
           @current_time_position = parseInt(end_datetime)
           console.log @current_time_position
-        @tmp_data =
-          start_datetime: start_datetime
-          end_datetime: end_datetime
-          data: data
+        else
+          @tmp_data =
+            start_datetime: start_datetime
+            end_datetime: end_datetime
+            data: data
 
   @get_history_by_time: (seconds)->
     @get_history(@current_time_position, @current_time_position + seconds)
@@ -119,10 +123,17 @@ class @Spreadsim.Simulator
     @tmp_data = {start_datetime: null, end_datetime: null, data: null}
     tmp_data
 
+  @get_number_of_records: ->
+    if @current_speed == 1
+      1
+
   @get_data_for_pushing: ->
     if @tmp_data.data.length > 0
-      data = @tmp_data.data.splice(0, @get_interval_in_minutes())
+      data = @tmp_data.data.splice(0, @get_number_of_records())
       @set_current_time(Date.parse(data[data.length - 1].quote_datetime)/1000)
+      if @last_record
+        data.unshift(@last_record)
+      @last_record = data[data.length - 1]
       data
     else
       []
@@ -142,8 +153,10 @@ class @Spreadsim.Simulator
 
   @play: ->
     window.setInterval =>
-      data = @get_data_for_pushing()
       unless @paused
+        data = @get_data_for_pushing()
+        if data.length == 0
+          $('[player-stop]').trigger('click')
         i = 0
         while i < data.length
           @onDataCallback(@to_on_data_callback_format(data.slice(0, 2)), {version: 2, noData: 0})
@@ -155,17 +168,31 @@ class @Spreadsim.Simulator
     @paused = !@paused
 
   @stop: ->
-    console.log('stop')
+    @paused = true
+    @tmp_data.data = []
 
   @bind_player: ->
+    $('[player-pause], [player-resume], [player-stop]').hide()
     $(document).on 'CURRENT_TIME_POSITION', =>
-      $('[current-time-position]').text(@current_time_position)
+      date = new Date(null);
+      date.setSeconds(@current_time_position)
+      $('[current-time-position]').text(date.toISOString())
 
     $(document).on 'click', '[player-start]', =>
+      $('[player-pause], [player-stop]').show()
+      $('[player-start]').hide()
       @play()
     $(document).on 'click', '[player-stop]', =>
+      $('[player-start]').show()
+      $('[player-stop], [player-pause], [player-resume]').hide()
       @stop()
     $(document).on 'click', '[player-pause]', =>
+      $('[player-pause]').hide()
+      $('[player-resume]').show()
+      @pause()
+    $(document).on 'click', '[player-resume]', =>
+      $('[player-pause]').show()
+      $('[player-resume]').hide()
       @pause()
 
     $(document).on 'click', '[player-plus-60]', =>
