@@ -4,7 +4,9 @@ class Spreadsim.TradingViewInit
   # Datafeeds.UDFCompatibleDatafeed.prototype._historyURL = "/history/#{quote_datetime}";
   TradingView.onready ->
     widget = window.tvWidget = new (TradingView.widget)(
-      fullscreen: true
+      fullscreen: false
+      height: 644
+      width: '100%'
       symbol: symbol
       interval: '1'
       container_id: container_id
