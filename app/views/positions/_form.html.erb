@@ -30,16 +30,16 @@
         <div class="controls">
           <div>
             <%= f.radio_button(:position_type, "buy") %>
-            <%= f.label :buy, :class => 'control-label' %>
+            <%= f.label :buy, :class => 'control-label direction-radio-label' %>
           </div>
           <div>
             <%= f.radio_button(:position_type, "sell") %>
-            <%= f.label :sell, :class => 'control-label' %>
+            <%= f.label :sell, :class => 'control-label direction-radio-label' %>
           </div>
         </div>
         <%= error_span(@position[:type]) %>
       </div>
-      <div class="control-group  col-lg-6">
+      <div class="control-group col-lg-6">
         <%= f.label :amount, :class => 'control-label' %>
         <div class="controls">
           <%= f.number_field :amount, {value: 1, min: 1, max: 100, class: 'form-control'} %>
@@ -49,12 +49,15 @@
     </div>
     <div class="control-group">
       <div class="controls row">
-        <div class="col-lg-6">
-          <label class="control-label" for="position_stop_level">Stop level at price</label>
+        <div class="col-lg-2">
+          <label class="control-label line-height-75">Stop</label>
+        </div>
+        <div class="col-lg-5">
+          <label class="control-label" for="position_stop_level">At price</label>
           <%= f.number_field :stop_level, { step: 0.00001, class: 'form-control position-stop-at-price' } %>
         </div>
-        <div class="col-lg-6">
-          <label class="control-label" for="position_stop_level">points away</label>
+        <div class="col-lg-5">
+          <label class="control-label" for="position_stop_level">Points away</label>
           <input step="0.1" class="form-control position-stop-points-away" type="number">
         </div>
       </div>
@@ -62,18 +65,23 @@
     </div>
     <div class="control-group">
       <div class="controls row">
-        <div class="col-lg-6">
-          <label class="control-label" for="position_limit_level">Limit level at price</label>
+        <div class="col-lg-2">
+          <label class="control-label line-height-75">Limit</label>
+        </div>
+        <div class="col-lg-5">
+          <label class="control-label" for="position_limit_level">At price</label>
           <%= f.number_field :limit_level, { step: 0.00001, class: 'form-control position-limit-at-price' } %>
         </div>
-        <div class="col-lg-6">
-          <label class="control-label" for="position_limit_level">points away</label>
+        <div class="col-lg-5">
+          <label class="control-label" for="position_limit_level">Points away</label>
           <input step="0.1" class="form-control position-limit-points-away" type="number">
         </div>
       </div>
       <%= error_span(@position[:limit_level]) %>
     </div>
 
-    <%= f.submit nil, :class => 'btn btn-primary' %>
+    <div class="text-right">
+      <%= f.submit 'Submit', :class => 'btn btn-default' %>
+    </div>
 
 <% end %>

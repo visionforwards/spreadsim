@@ -1,16 +1,32 @@
-.nav-tabs>li.active>a, .nav-tabs>li.active>a:hover, .nav-tabs>li.active>a:focus {
-  background-color: #00c8b8 !important;
-}
-
 .scrollable-fixed-height {
   overflow: scroll;
-  max-height: 200px;
+  max-height: 75px;
 }
 
-.period-sidebar h4, .period-sidebar th, .period-sidebar td, .period-sidebar a {
-  font-size: 80% !important;
+.period-sidebar th, .period-sidebar td, .period-sidebar a {
+  font-size: 10px;
+}
+
+.period-sidebar h4 a {
+  color: #000000;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .period-sidebar td {
   padding: 3px !important;
+}
+
+.direction-radio-label {
+  padding-top: 0 !important;
+}
+
+.timescale-controls {
+  background-color: #f5f5f5;
+  border: 1px solid #e3e3e3;
+}
+
+.period-sidebar {
+  background-color: #f5f5f5;
+  border: 1px solid #e3e3e3;
 }
