@@ -21,8 +21,8 @@ class Api::V1::ChartDataController < ApplicationController
         {"name":"Index","value":"index"},
         {"name":"Forex","value":"forex"}
       ],
-      "supportedResolutions":["1","5","15","D","2D","3D","W","3W","M","6M"],
-      "intraday_multipliers": ["1","5","15"]
+      "supportedResolutions":["1","5","15","30","60","240","D","W"],
+      "intraday_multipliers": ["1","5","15","30","60","240"]
     }
     render text: MultiJson.dump(config)
   end
@@ -43,8 +43,8 @@ class Api::V1::ChartDataController < ApplicationController
       "ticker": params[:symbol],
       "description": params[:symbol],
       "type": "forex",
-      "supported_resolutions":["1","5","15","D","2D","3D","W","3W","M","6M"],
-      "intraday_multipliers": ["1","5","15"]
+      "supported_resolutions":["1","5","15","30","60","240","D","W"],
+      "intraday_multipliers": ["1","5","15","30","60","240"]
     }
     render text: MultiJson.dump(sym)
   end

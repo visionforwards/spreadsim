@@ -378,7 +378,6 @@ Datafeeds.UDFCompatibleDatafeed.prototype.getHistoryByHttp = function(symbolInfo
 };
 
 Datafeeds.UDFCompatibleDatafeed.prototype.getBarsByLocalStore = function(symbolInfo, resolution, rangeStartDate, rangeEndDate, onDataCallback, onErrorCallback) {
-	// console.log(symbolInfo, resolution, new Date(rangeStartDate).toUTCString(), new Date(rangeEndDate).toUTCString(), onDataCallback, onErrorCallback)
 
 	var that = this;
 
@@ -425,6 +424,7 @@ Datafeeds.UDFCompatibleDatafeed.prototype.getBarsByLocalStore = function(symbolI
 		bars.push(barValue);
 	}
 
+	window.Spreadsim.Simulator.onDataCallback = onDataCallback
 	onDataCallback(bars, {version: that._protocolVersion, noData: nodata, nextTime: data.nb || data.nextTime});
 };
 

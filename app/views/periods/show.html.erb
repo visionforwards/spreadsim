@@ -5,18 +5,24 @@
     </div>
 
     <div class="row">
-      <strong>Instrument:</strong>
-      <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
-      <strong>Open price:</strong>
-      <%= @period.open_price.round(5) %>
-      <strong>Close price:</strong>
-      <span id="close_price"><%= @period.close_price.round(5) %></span>
-      <strong>Volume:</strong>
-      <%= @period.volume %>
-      <strong>Buy:</strong>
-      <span id="buy_price"><%= @period.buy.round(5) %></span>
-      <strong>Sell:</strong>
-      <span id="sell_price"><%= @period.sell.round(5) %></span>
+      <div current-time-position></div>
+    </div>
+
+    <div class="row">
+      <button player-start>START</button>
+      <button player-stop>STOP</button>
+      <button player-pause>PAUSE</button>
+
+      <button player-plus-60>+ 1 MINUTE</button>
+      <button player-plus-3600>+ 1 HOUR</button>
+      <button player-plus-86400>+ 1 DAY</button>
+    </div>
+
+    <div class="row">
+      <p>
+        <strong>Instrument:</strong>
+        <%= link_to @period.instrument.name, instrument_path(@period.instrument) %>
+      </p>
 
       <%= link_to 'Edit', edit_period_path(@period) %> |
       <%= link_to 'Back', periods_path %>
@@ -219,5 +225,7 @@
 </div>
 
 <% content_for :run_js do %>
-    new Spreadsim.TradingViewInit('tv_chart_container', '<%= @period.instrument.name %>');
+  new Spreadsim.TradingViewInit('tv_chart_container', '<%= @period.instrument.name %>');
+  Spreadsim.Simulator.bind_player();
 <% end %>
+
