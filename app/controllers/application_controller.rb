@@ -5,7 +5,7 @@ class ApplicationController < ActionController::Base
   before_action :authenticate_user!
 
   helper_method :current_user_admin?
-  
+
   def current_user_admin?
     #TODO: To implement
     false
