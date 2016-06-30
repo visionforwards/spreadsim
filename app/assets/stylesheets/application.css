@@ -57,3 +57,7 @@
 .field_with_errors label {
     color: red;
 }
+
+.min-height-800 {
+    min-height: 800px;
+}
