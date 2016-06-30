@@ -4,8 +4,10 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
   before_action :authenticate_user!
 
+  helper_method :current_user_admin?
+  
   def current_user_admin?
     #TODO: To implement
-    return false
+    false
   end
 end
