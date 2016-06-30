@@ -1,15 +1,50 @@
 class @Spreadsim.Simulator
 
+  @data_pool = {start_datetime: null, end_datetime: null, data: []}
   @data = []
   @default_data = []
   @current_time_position
   @current_speed = 1
   @tmp_data = {start_datetime: null, end_datetime: null, data: []}
   @speed = 1
-  @paused = false
+  @paused = true
   @onDataCallback
   @last_resolution = '1'
   @last_record = null
+
+  @bind_data_pool: ->
+    window.setInterval =>
+      if @need_add_data_to_pool()
+        if @data_pool.end_datetime
+          time = @data_pool.end_datetime
+        else
+          time = @current_time_position
+        @get_data_pool(time, time+86400)
+    , 1000
+
+  @get_data_pool: (start_datetime, end_datetime)->
+    $.ajax
+      url: "/api/v1/chart_data/raw_history"
+      dataType: 'json'
+      data:
+        symbol: @get_symbol()
+        start_datetime: start_datetime
+        end_datetime: end_datetime
+      success: (data)=>
+        if data && data.length > 0
+          @data_pool.start_datetime = start_datetime
+          @data_pool.end_datetime = end_datetime
+          data.forEach (row)=>
+            @data_pool.data.push(row)
+        else
+          @data_pool.start_datetime = start_datetime
+          @data_pool.end_datetime = end_datetime
+
+  @need_add_data_to_pool: ->
+    if @current_time_position && @data_pool.data.length < 7200
+      true
+    else
+      false
 
   @time: ->
     Date.parse(window.gon.period.quote_datetime)/1000
@@ -94,28 +129,41 @@ class @Spreadsim.Simulator
   @get_symbol: ->
     window.tvWidget.options.symbol
 
-  @get_history: (start_datetime, end_datetime)->
-    $.ajax
-      url: "/api/v1/chart_data/raw_history"
-      dataType: 'json'
-      data:
-        symbol: @get_symbol()
-        start_datetime: start_datetime
-        end_datetime: end_datetime
-      success: (data)=>
-        if data.length < 2
-          console.warn('For this period there is no data.')
-          @set_current_time(parseInt(end_datetime))
-          @current_time_position = parseInt(end_datetime)
-          console.log @current_time_position
-        else
-          @tmp_data =
-            start_datetime: start_datetime
-            end_datetime: end_datetime
-            data: data
+  @get_history_60: (last_record, end_datetime)->
+    @data_pool.data = @data_pool.data.sort (a, b)->
+        if a.id > b.id
+          return 1
+        if a.id < b.id
+          return -1
+        return 0
+    data = @data_pool.data.splice(0, 1)
+    if data.length == 1
+      data.unshift(last_record)
+      @last_record = data[data.length - 1]
+    data
+
+  @get_history: (last_record, minutes)->
+    @data_pool.data = @data_pool.data.sort (a, b)->
+        if Date.parse(a.quote_datetime) > Date.parse(b.quote_datetime)
+          return 1
+        if Date.parse(a.quote_datetime) < Date.parse(b.quote_datetime)
+          return -1
+        return 0
+    data = @data_pool.data.splice(0, minutes)
+    @last_record = data[data.length - 1]
+    data
 
   @get_history_by_time: (seconds)->
-    @get_history(@current_time_position, @current_time_position + seconds)
+    if @paused == false
+      @paused = true
+      turn_on_player = true
+    if seconds == 60
+      data = @get_history_60(@last_record, @current_time_position + seconds)
+    else
+      data = @get_history(@last_record, seconds/60)
+    if turn_on_player
+      @paused = false
+    data
 
   @return_and_reset_tmp_data: ->
     @set_current_time(@tmp_data.end_datetime)
@@ -128,8 +176,8 @@ class @Spreadsim.Simulator
       1
 
   @get_data_for_pushing: ->
-    if @tmp_data.data.length > 0
-      data = @tmp_data.data.splice(0, @get_number_of_records())
+    if @data_pool.data.length > 0
+      data = @data_pool.data.splice(0, @get_number_of_records())
       @set_current_time(Date.parse(data[data.length - 1].quote_datetime)/1000)
       if @last_record
         data.unshift(@last_record)
@@ -157,47 +205,40 @@ class @Spreadsim.Simulator
         data = @get_data_for_pushing()
         if data.length == 0
           $('[player-stop]').trigger('click')
-        i = 0
-        while i < data.length
-          @onDataCallback(@to_on_data_callback_format(data.slice(0, 2)), {version: 2, noData: 0})
-          data.shift()
-          ++i
+        @push_to_chart(data)
     , 1000
+
+  @push_to_chart: (data)->
+    i = 0
+    while i < data.length
+      @onDataCallback(@to_on_data_callback_format(data.slice(0, 2)), {version: 2, noData: 0})
+      data.shift()
+      ++i
 
   @pause: ->
     @paused = !@paused
 
-  @stop: ->
-    @paused = true
-    @tmp_data.data = []
-
   @bind_player: ->
-    $('[player-pause], [player-resume], [player-stop]').hide()
+    @bind_data_pool()
+    @play()
+    $('[player-stop]').hide()
     $(document).on 'CURRENT_TIME_POSITION', =>
       date = new Date(null);
       date.setSeconds(@current_time_position)
       $('[current-time-position]').text(date.toISOString())
 
     $(document).on 'click', '[player-start]', =>
-      $('[player-pause], [player-stop]').show()
+      $('[player-stop]').show()
       $('[player-start]').hide()
-      @play()
+      @pause()
     $(document).on 'click', '[player-stop]', =>
       $('[player-start]').show()
-      $('[player-stop], [player-pause], [player-resume]').hide()
-      @stop()
-    $(document).on 'click', '[player-pause]', =>
-      $('[player-pause]').hide()
-      $('[player-resume]').show()
-      @pause()
-    $(document).on 'click', '[player-resume]', =>
-      $('[player-pause]').show()
-      $('[player-resume]').hide()
+      $('[player-stop]').hide()
       @pause()
 
     $(document).on 'click', '[player-plus-60]', =>
-      @get_history_by_time(60)
+      @push_to_chart(@get_history_by_time(60))
     $(document).on 'click', '[player-plus-3600]', =>
-      @get_history_by_time(3600)
+      @push_to_chart(@get_history_by_time(3600))
     $(document).on 'click', '[player-plus-86400]', =>
-      @get_history_by_time(86400)
+      @push_to_chart(@get_history_by_time(86400))
