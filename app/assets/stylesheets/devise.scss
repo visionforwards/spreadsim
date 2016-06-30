@@ -2,40 +2,8 @@
   background-size: cover;
 }
 
-#background {
-  display:none;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  min-width: 100%;
-  min-height: 100%;
-  width: auto;
-  height: auto;
-  z-index: -100;
-  -webkit-transform: translateX(-50%) translateY(-50%);
-  transform: translateX(-50%) translateY(-50%);
-}
-
-@media (min-width: 62em) {
-  #background {
-    display:block;
-  }
-}
-
-.video-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  pointer-events: none;
-  opacity: 0.5;
-  background-repeat: repeat;
-  background-image: image-url('white-squares.png');
-}
-
 #login-wrapper {
-  margin-bottom: 100px;
+  min-height: 800px;
 }
 
 /* Typography */
@@ -116,6 +84,13 @@ p.small {
   border-radius: 2px;
   font-size: .9em;
   color: #888;
+}
+
+.actions input {
+  background-color: #19B5FE;
+  color: #FFFFFF;
+  min-width: 145px;
+  border: none;
 }
 
 .login-box input:focus {
