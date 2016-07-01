@@ -1,45 +1,30 @@
-<p>
-  <strong>Name:</strong>
-  <%= @instrument.name %>
-</p>
+<div class="container margin-top-70">
+  <div class="text-center">
+    <h1 class="text-muted"><%= @instrument.name %></h1>
 
-<p>
-  <strong>Short name:</strong>
-  <%= @instrument.short_name %>
-</p>
-
-<p>
-  <strong>Description:</strong>
-  <%= @instrument.description %>
-</p>
-
-<p>
-  <strong>Spread:</strong>
-  <%= @instrument.spread %>
-</p>
-
-<p>
-  <strong>Exchange:</strong>
-  <%= @instrument.exchange %>
-</p>
-
-<form action="/date">
-  <div class="form-group">
-    <label for="datepicker">By date:</label>
-    <input type="hidden" name="instrument_id", id="instrument_id" value="<%= @instrument.id %>">
-    <input type="text" id="datepicker" name="quote_date" class="form-control" value="<%= @instrument.default_date.strftime("%m/%d/%Y") %>">
-    <input type="submit" class="btn btn-primary" value="Load">
+    <h2>Step 2: Choose a trading start date</h2>
   </div>
-</form>
-<hr>
+  <div class="form-group date-form text-center">
+    <form action="/date">
 
-<%= link_to 'Edit', edit_instrument_path(@instrument) %> |
-<%= link_to 'Back', instruments_path %>
+      <input type="hidden" name="instrument_id" , id="instrument_id" value="<%= @instrument.id %>">
+      <div><input type="text" id="datepicker" name="quote_date" class="text-center form-control" value="<%= @instrument.default_date.strftime("%m/%d/%Y") %>"></div>
+      <input type="submit" class="btn btn-primary" value="Load">
 
-<div class="well">
-  <%= form_tag({action: :upload}, multipart: true) do %>
-      <%= file_field_tag 'csv_file' %>
-      <%= hidden_field_tag 'id', @instrument.id %>
-      <input type="submit" class="btn-primary" value="Upload">
+    </form>
+  </div>
+
+  <% if current_user_admin? %>
+      <hr>
+      <%= link_to 'Edit', edit_instrument_path(@instrument) %> |
+      <%= link_to 'Back', instruments_path %>
+
+      <div class="well">
+        <%= form_tag({action: :upload}, multipart: true) do %>
+            <%= file_field_tag 'csv_file' %>
+            <%= hidden_field_tag 'id', @instrument.id %>
+            <input type="submit" class="btn-primary" value="Upload">
+        <% end %>
+      </div>
   <% end %>
 </div>
