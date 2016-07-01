@@ -45,7 +45,7 @@
         <div class="control-group">
           <%= f.label :amount, :class => 'control-label' %>
           <div class="controls">
-            <%= f.number_field :amount, {value: 1, min: 1, max: 100, class: 'form-control'} %>
+            <%= f.number_field :amount, {value: 1, min: 1, max: 100, class: 'form-control position-order-field'} %>
           </div>
           <%= error_span(@order[:amount]) %>
         </div>
@@ -58,7 +58,7 @@
           <%= f.label :level, :class => 'control-label line-height-21' %>
         </div>
         <div class="col-lg-10">
-          <%= f.number_field :level, {:class => 'form-control order_level', :step => 0.00001} %>
+          <%= f.number_field :level, {:class => 'form-control order_level position-order-field', :step => 0.00001} %>
         </div>
       </div>
       <%= error_span(@order[:level]) %>
@@ -67,15 +67,15 @@
     <div class="control-group">
       <div class="controls row">
         <div class="col-lg-2">
-          <label class="control-label line-height-75">Stop</label>
+          <label class="control-label line-height-65">Stop</label>
         </div>
         <div class="col-lg-5">
-          <label class="control-label" for="order_stop_level">At price</label>
-          <%= f.number_field :stop_level, {step: 0.00001, class: 'form-control order-stop-at-price'} %>
+          <label class="control-label form-label" for="order_stop_level">At price</label>
+          <%= f.number_field :stop_level, {step: 0.00001, class: 'form-control order-stop-at-price position-order-field'} %>
         </div>
         <div class="col-lg-5">
-          <label class="control-label" for="order_stop_level">Points away</label>
-          <input step="0.1" class="form-control order-stop-points-away" type="number">
+          <label class="control-label form-label" for="order_stop_level">Points away</label>
+          <input step="0.1" class="form-control order-stop-points-away position-order-field" type="number">
         </div>
       </div>
       <%= error_span(@order[:stop_level]) %>
@@ -83,15 +83,15 @@
     <div class="control-group">
       <div class="controls row">
         <div class="col-lg-2">
-          <label class="control-label line-height-75">Limit</label>
+          <label class="control-label line-height-65">Limit</label>
         </div>
         <div class="col-lg-5">
-          <label class="control-label" for="order_limit_level">At price</label>
-          <%= f.number_field :limit_level, {step: 0.00001, class: 'form-control order-limit-at-price'} %>
+          <label class="control-label form-label" for="order_limit_level">At price</label>
+          <%= f.number_field :limit_level, {step: 0.00001, class: 'form-control order-limit-at-price position-order-field'} %>
         </div>
         <div class="col-lg-5">
-          <label class="control-label" for="order_limit_level">Points away</label>
-          <input step="0.1" class="form-control order-limit-points-away" type="number">
+          <label class="control-label form-label" for="order_limit_level">Points away</label>
+          <input step="0.1" class="form-control order-limit-points-away position-order-field" type="number">
         </div>
       </div>
       <%= error_span(@order[:limit_level]) %>
