@@ -19,7 +19,7 @@ class @Spreadsim.Simulator
           time = @data_pool.end_datetime
         else
           time = @current_time_position
-        @get_data_pool(time, time+86400)
+        @get_data_pool(time+60, time+86400)
     , 1000
 
   @get_data_pool: (start_datetime, end_datetime)->
@@ -36,6 +36,7 @@ class @Spreadsim.Simulator
           @data_pool.end_datetime = end_datetime
           data.forEach (row)=>
             @data_pool.data.push(row)
+          @sort_data_by_asc()
         else
           @data_pool.start_datetime = start_datetime
           @data_pool.end_datetime = end_datetime
@@ -129,40 +130,49 @@ class @Spreadsim.Simulator
   @get_symbol: ->
     window.tvWidget.options.symbol
 
+  @sort_data_by_asc: ->
+    @data_pool.data = @data_pool.data.sort (a, b)->
+      if Date.parse(a.quote_datetime) > Date.parse(b.quote_datetime)
+        return 1
+      if Date.parse(a.quote_datetime) < Date.parse(b.quote_datetime)
+        return -1
+      return 0
+    @data_pool.data
+
   @get_history_60: (last_record, end_datetime)->
     @data_pool.data = @data_pool.data.sort (a, b)->
-        if a.id > b.id
-          return 1
-        if a.id < b.id
-          return -1
-        return 0
+      if Date.parse(a.quote_datetime) > Date.parse(b.quote_datetime)
+        return 1
+      if Date.parse(a.quote_datetime) < Date.parse(b.quote_datetime)
+        return -1
+      return 0
     data = @data_pool.data.splice(0, 1)
     if data.length == 1
       data.unshift(last_record)
       @last_record = data[data.length - 1]
+    if Date.parse(data[0].quote_datetime) == Date.parse(data[1].quote_datetime)
+      $('[player-plus-60]').trigger 'click'
     data
 
-  @get_history: (last_record, minutes)->
-    @data_pool.data = @data_pool.data.sort (a, b)->
-        if Date.parse(a.quote_datetime) > Date.parse(b.quote_datetime)
-          return 1
-        if Date.parse(a.quote_datetime) < Date.parse(b.quote_datetime)
-          return -1
-        return 0
-    data = @data_pool.data.splice(0, minutes)
+  @get_history: (last_record, end_datetime)->
+    data = []
+    new_data = []
+    @data_pool.data.forEach (el, key)->
+      if (Date.parse(el.quote_datetime)/1000) < end_datetime
+        data.push(el)
+      else
+        new_data.push(el)
+    @data_pool.data = new_data
     @last_record = data[data.length - 1]
     data
 
   @get_history_by_time: (seconds)->
-    if @paused == false
-      @paused = true
-      turn_on_player = true
+    @paused = true
     if seconds == 60
       data = @get_history_60(@last_record, @current_time_position + seconds)
     else
-      data = @get_history(@last_record, seconds/60)
-    if turn_on_player
-      @paused = false
+      data = @get_history(@last_record, @current_time_position + seconds)
+    @set_current_time(Date.parse(data[data.length - 1].quote_datetime)/1000)
     data
 
   @return_and_reset_tmp_data: ->
@@ -172,8 +182,7 @@ class @Spreadsim.Simulator
     tmp_data
 
   @get_number_of_records: ->
-    if @current_speed == 1
-      1
+    @current_speed
 
   @get_data_for_pushing: ->
     if @data_pool.data.length > 0
@@ -210,13 +219,17 @@ class @Spreadsim.Simulator
 
   @push_to_chart: (data)->
     i = 0
-    while i < data.length
+    count = data.length
+    while i < count
       @onDataCallback(@to_on_data_callback_format(data.slice(0, 2)), {version: 2, noData: 0})
       data.shift()
       ++i
 
   @pause: ->
     @paused = !@paused
+
+  @set_speed: (speed)->
+    @current_speed = speed
 
   @bind_player: ->
     @bind_data_pool()
@@ -242,3 +255,6 @@ class @Spreadsim.Simulator
       @push_to_chart(@get_history_by_time(3600))
     $(document).on 'click', '[player-plus-86400]', =>
       @push_to_chart(@get_history_by_time(86400))
+
+    $(document).on 'click', '[data-set-speed]', (el)=>
+      @set_speed($(el.currentTarget).data('set-speed'))
