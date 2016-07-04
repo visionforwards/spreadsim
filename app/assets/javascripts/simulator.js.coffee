@@ -230,15 +230,28 @@ class @Spreadsim.Simulator
 
   @set_speed: (speed)->
     @current_speed = speed
+    $(document).trigger 'CURRENT_SPEED'
 
   @bind_player: ->
     @bind_data_pool()
     @play()
     $('[player-stop]').hide()
+
+    $(document).on 'CURRENT_SPEED', =>
+      if @current_speed == 1
+        text = 'x 1.0'
+      else if @current_speed == 5
+        text = 'x 2.0'
+      else if @current_speed == 15
+        text = 'x 3.0'
+      else
+        text = 'x ?'
+      $('[current-speed]').text(text)
+
     $(document).on 'CURRENT_TIME_POSITION', =>
-      date = new Date(null);
+      date = new Date(null)
       date.setSeconds(@current_time_position)
-      $('[current-time-position]').text(date.toISOString())
+      $('[current-time-position]').text(date.toUTCString())
 
     $(document).on 'click', '[player-start]', =>
       $('[player-stop]').show()

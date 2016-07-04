@@ -4,21 +4,43 @@
       <div id="tv_chart_container"></div>
     </div>
 
-    <div class="row">
+    <div class="row timescale-controls">
+      <div class="col-lg-2 text-center">
+        <span class="controll-buttons" player-start title="START">
+          <i class="fa fa-play" aria-hidden="true"></i>
+        </span>
+
+        <span class="controll-buttons" player-stop title="STOP">
+          <i class="fa fa-stop" aria-hidden="true"></i>
+        </span>
+
+        <div class="controll-buttons dropup">
+          <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <span current-speed>x 1.0</span>
+            <span class="caret"></span>
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="dropdownMenu2">
+            <li><a href="#data-set-speed-1" data-set-speed="1">x 1.0 | 1 min/sec</a></li>
+            <li><a href="#data-set-speed-5" data-set-speed="5">x 2.0 | 5 min/sec</a></li>
+            <li><a href="#data-set-speed-15" data-set-speed="15">x 3.0 | 15 min/sec</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-2 text-center">
+        <a class="controll-link" href="#1minute" player-plus-60>+ 1 MINUTE</a>
+      </div>
+      <div class="col-lg-2 text-center">
+        <a class="controll-link" href="#1hour" player-plus-3600>+ 1 HOUR</a>
+      </div>
+      <div class="col-lg-2 text-center">
+        <a class="controll-link" href="#1day" player-plus-86400>+ 1 DAY</a>
+      </div>
+      <div class="col-lg-2 text-center">
+        <a class="controll-link end-session" href="#end-session" end-session>End session</a>
+      </div>
+
       <div current-time-position></div>
-    </div>
-
-    <div class="row">
-      <button player-start>START</button>
-      <button player-stop>STOP</button>
-
-      <button data-set-speed="1">1 min/sec</button>
-      <button data-set-speed="5">5 min/sec</button>
-      <button data-set-speed="15">15 min/sec</button>
-
-      <button player-plus-60>+ 1 MINUTE</button>
-      <button player-plus-3600>+ 1 HOUR</button>
-      <button player-plus-86400>+ 1 DAY</button>
     </div>
   </div>
   <div class="col-lg-3 sidebar-wrapper">

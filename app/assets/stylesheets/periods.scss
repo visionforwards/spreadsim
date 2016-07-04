@@ -25,6 +25,7 @@
 .timescale-controls {
   background-color: #f5f5f5;
   border: 1px solid #e3e3e3;
+  line-height: 40px;
 }
 
 .period-sidebar {
@@ -43,4 +44,39 @@
 
 .position-order-field {
   height: 33px !important;
+}
+
+.controll-link{
+  color: #222222;
+  text-decoration: none;
+}
+.controll-link:hover{
+  color: #222222;
+  text-decoration: none;
+}
+
+.end-session{
+  font-weight: bold;
+}
+
+.fa.fa-play, .fa.fa-stop{
+  cursor: pointer;
+}
+
+.controll-buttons{
+  float: left;
+  margin: 0 15px;
+  .dropdown-toggle{
+    border-radius: 3px;
+    background: none;
+    color: #222222;
+    padding: 2px 10px;
+    border-color: #222222;
+  }
+  .dropdown-toggle:hover{
+    border-radius: 3px;
+    background: none;
+    color: #222222;
+    padding: 2px 10px;
+  }
 }
