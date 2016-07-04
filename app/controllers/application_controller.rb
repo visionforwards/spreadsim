@@ -6,8 +6,21 @@ class ApplicationController < ActionController::Base
 
   helper_method :current_user_admin?
 
+  def deny_access
+    redirect_to root_path, alert: 'Access denied. Incident reported.'
+  end
+
   def current_user_admin?
-    #TODO: To implement
-    false
+    if user_signed_in? && AdminUser.where(email: current_user.email).exists?
+      true
+    else
+      false
+    end
+  end
+
+  def validate_admin_privileges!
+    unless current_user_admin?
+      deny_access
+    end
   end
 end

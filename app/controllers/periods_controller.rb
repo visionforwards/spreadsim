@@ -1,5 +1,6 @@
 class PeriodsController < ApplicationController
   before_action :set_period, only: [:show, :edit, :update, :destroy]
+  before_action :validate_admin_privileges!, only: [:set_datetime_all, :edit, :update, :destroy, :new, :create]
 
   def date
     unless params[:quote_time]

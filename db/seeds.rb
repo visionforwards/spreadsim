@@ -5,3 +5,4 @@
 #
 #   cities = City.create([{ name: 'Chicago' }, { name: 'Copenhagen' }])
 #   Mayor.create(name: 'Emanuel', city: cities.first)
+AdminUser.create!(email: 'spreadjunction@tradingsim.success', password: 'lovetotrade', password_confirmation: 'lovetotrade')
