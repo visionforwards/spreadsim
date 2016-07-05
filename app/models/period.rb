@@ -33,7 +33,8 @@ class Period < ActiveRecord::Base
   #Get all periods between two periods
   scope :between,
         ->(start_period, end_period) {
-          where("quote_datetime > #{start_period.quote_datetime} AND quote_datetime < #{end_period.quote_datetime}") }
+          where("quote_datetime > ? AND quote_datetime < ?",
+                start_period.quote_datetime, end_period.quote_datetime) }
 
   before_save :set_quote_datetime
 
@@ -64,7 +65,8 @@ class Period < ActiveRecord::Base
 
   #Get next period based on the 'time' argument, may be 1.hour or 1.day etc
   def next_period(time)
-    self.instrument.periods.where("quote_datetime >= '#{self.quote_datetime + time}'").order(quote_datetime: :asc).first
+    self.instrument.periods.where("quote_datetime >= ?",
+                                  self.quote_datetime + time).order(quote_datetime: :asc).first
   end
 
   def next_day_first_trade_of_the_day
@@ -72,7 +74,8 @@ class Period < ActiveRecord::Base
   end
 
   def previous_period(time)
-    self.instrument.periods.where("quote_datetime <= '#{self.quote_datetime - time}'").order(quote_datetime: :desc).first
+    self.instrument.periods.where("quote_datetime <= ?",
+                                  self.quote_datetime - time).order(quote_datetime: :desc).first
   end
 
   def check_orders(user)
