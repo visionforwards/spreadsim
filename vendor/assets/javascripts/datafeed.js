@@ -441,7 +441,7 @@ Datafeeds.UDFCompatibleDatafeed.prototype.getBars = function(symbolInfo, resolut
 	var requestStartTime = Date.now();
 
   if (this._history_source == 'html') {
-    this.getBarsByHttp(symbolInfo, resolution, rangeStartDate, rangeEndDate, onDataCallback, onErrorCallback)
+    this.getHistoryByHttp(symbolInfo, resolution, rangeStartDate, rangeEndDate, onDataCallback, onErrorCallback)
   }
   else if (this._history_source == 'localstore') {
     this.getBarsByLocalStore(symbolInfo, resolution, rangeStartDate, rangeEndDate, onDataCallback, onErrorCallback)
@@ -745,7 +745,7 @@ Datafeeds.DataPulseUpdater = function(datafeed, updateFrequency) {
 			that._requestsPending++;
 
 			(function(_subscriptionRecord) {
-
+        Spreadsim.Simulator._subscriptionRecord = _subscriptionRecord
 				that._datafeed.getBars(_subscriptionRecord.symbolInfo, resolution, datesRangeLeft, datesRangeRight, function(bars) {
 					that._requestsPending--;
 

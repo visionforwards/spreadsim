@@ -25,6 +25,7 @@ Rails.application.routes.draw do
         collection do
           get :config, to: 'chart_data#tw_config'
           get :symbols
+          get :raw_history_by_count
           get :raw_history
           get :history
         end

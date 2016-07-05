@@ -23,8 +23,8 @@ class Api::V1::ChartDataController < ApplicationController
         {"name":"Index","value":"index"},
         {"name":"Forex","value":"forex"}
       ],
-      "supportedResolutions":["1","5","15","30","60","240","D"],
-      "intraday_multipliers": ["1","5","15","30","60","240"]
+      "supportedResolutions": StockQuoteService::RESOLUTIONS,
+      "intraday_multipliers": StockQuoteService::INTRADAY
     }
     render text: MultiJson.dump(config)
   end
@@ -45,24 +45,30 @@ class Api::V1::ChartDataController < ApplicationController
       "ticker": params[:symbol],
       "description": params[:symbol],
       "type": "forex",
-      "supported_resolutions":["1","5","15","30","60","240","D"],
-      "intraday_multipliers": ["1","5","15","30","60","240"]
+      "supportedResolutions": StockQuoteService::RESOLUTIONS,
+      "intraday_multipliers": StockQuoteService::INTRADAY
     }
     render text: MultiJson.dump(sym)
   end
 
-  def raw_history
-    quotes = @quotes.map do |quote|
+  def raw_history_by_count
+    quotes = Instrument.find_by_name(params[:symbol]).quotes.where(
+      resolution: params[:resolution]
+    ).where('datetime >= ?', Time.zone.at(params[:from].to_i)).limit(params[:count]).order('datetime ASC')
+    render json: MultiJson.dump(quotes.map {|quote|
       {
-        quote_datetime: quote.datetime,
-        close_price: quote.close,
-        open_price: quote.open,
-        high_price: quote.high,
-        low_price: quote.low,
+        datetime: quote.datetime,
+        open: quote.open,
+        close: quote.close,
+        high: quote.high,
+        low: quote.low,
         volume: quote.volume
       }
-    end
-    render json: MultiJson.dump(quotes)
+    })
+  end
+
+  def raw_history
+    render json: MultiJson.dump(@quotes)
   end
 
   def history
@@ -73,8 +79,8 @@ class Api::V1::ChartDataController < ApplicationController
     @quotes = Instrument.find_by_name(params[:symbol]).quotes.where(
       resolution: params[:resolution]
     ).between(
-      Time.zone.at(params[:start_datetime].to_i),
-      Time.zone.at(params[:end_datetime].to_i)
+      Time.zone.at(params[:from].to_i),
+      Time.zone.at(params[:to].to_i)
     ).order('datetime ASC')
   end
 end
