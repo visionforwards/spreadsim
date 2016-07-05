@@ -1,4 +1,6 @@
 class Api::V1::ChartDataController < ApplicationController
+
+  before_action :set_quotes, only: [:raw_history, :history]
   def tw_config
     config = {
       "supports_search":true,
@@ -21,7 +23,7 @@ class Api::V1::ChartDataController < ApplicationController
         {"name":"Index","value":"index"},
         {"name":"Forex","value":"forex"}
       ],
-      "supportedResolutions":["1","5","15","30","60","240","D","W"],
+      "supportedResolutions":["1","5","15","30","60","240","D"],
       "intraday_multipliers": ["1","5","15","30","60","240"]
     }
     render text: MultiJson.dump(config)
@@ -43,35 +45,36 @@ class Api::V1::ChartDataController < ApplicationController
       "ticker": params[:symbol],
       "description": params[:symbol],
       "type": "forex",
-      "supported_resolutions":["1","5","15","30","60","240","D","W"],
+      "supported_resolutions":["1","5","15","30","60","240","D"],
       "intraday_multipliers": ["1","5","15","30","60","240"]
     }
     render text: MultiJson.dump(sym)
   end
 
   def raw_history
-    periods = Instrument.find_by_name(params[:symbol]).periods.between(
-      Time.zone.at(params[:start_datetime].to_i),
-      Time.zone.at(params[:end_datetime].to_i)
-    ).map do |period|
+    quotes = @quotes.map do |quote|
       {
-        quote_datetime: period.quote_datetime,
-        close_price: period.close_price,
-        open_price: period.open_price,
-        high_price: period.high_price,
-        low_price: period.low_price,
-        volume: period.volume
+        quote_datetime: quote.datetime,
+        close_price: quote.close,
+        open_price: quote.open,
+        high_price: quote.high,
+        low_price: quote.low,
+        volume: quote.volume
       }
     end
-    render json: MultiJson.dump(periods)
+    render json: MultiJson.dump(quotes)
   end
 
   def history
-    render text: MultiJson.dump(StockQuoteService.new(
-      Period.between(
-        Time.zone.at(params[:from].to_i),
-        Time.zone.at(params[:to].to_i)
-      ).order('quote_datetime DESC')
-    ).resolutions(params[:resolution]).to_udf)
+    render text: MultiJson.dump(StockQuoteService.new(@quotes).to_udf)
+  end
+
+  def set_quotes
+    @quotes = Instrument.find_by_name(params[:symbol]).quotes.where(
+      resolution: params[:resolution]
+    ).between(
+      Time.zone.at(params[:start_datetime].to_i),
+      Time.zone.at(params[:end_datetime].to_i)
+    ).order('datetime ASC')
   end
 end

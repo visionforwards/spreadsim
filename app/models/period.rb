@@ -38,10 +38,6 @@ class Period < ActiveRecord::Base
 
   before_save :set_quote_datetime
 
-  scope :between, ->(from, to) {
-    where(quote_datetime: from..to)
-  }
-
   def buy
     (close_price + 0.5 * spread).round(5)
   end

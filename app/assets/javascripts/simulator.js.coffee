@@ -27,6 +27,7 @@ class @Spreadsim.Simulator
       url: "/api/v1/chart_data/raw_history"
       dataType: 'json'
       data:
+        resolution: @get_interval()
         symbol: @get_symbol()
         start_datetime: start_datetime
         end_datetime: end_datetime
@@ -42,7 +43,7 @@ class @Spreadsim.Simulator
           @data_pool.end_datetime = end_datetime
 
   @need_add_data_to_pool: ->
-    if @current_time_position && @data_pool.data.length < 7200
+    if @current_time_position && @data_pool.data.length < 500
       true
     else
       false
@@ -51,6 +52,7 @@ class @Spreadsim.Simulator
     Date.parse(window.gon.period.quote_datetime)/1000
 
   @set_current_time: (time)->
+    console.log 'set_current_time', time
     @current_time_position = time
     $(document).trigger 'CURRENT_TIME_POSITION'
 
@@ -66,18 +68,26 @@ class @Spreadsim.Simulator
 
   @set_default_data_if_resolution_was_changed: ->
     if @get_interval() != @last_resolution
-      @set_data_by_interval()
+      @get_default_data_for_resolution(@get_start_datetime_by_resolution(), @get_end_datetime_by_resolution())
       @last_resolution = @get_interval()
 
-  @set_data_by_interval: ->
-    @data = @get_data_by_interval(@default_data, @get_interval_in_minutes())
+  @get_default_data_for_resolution: (start_datetime, end_datetime)->
+    $.ajax
+      url: "/api/v1/chart_data/raw_history"
+      dataType: 'json'
+      data:
+        resolution: @get_interval()
+        symbol: @get_symbol()
+        start_datetime: start_datetime
+        end_datetime: end_datetime
+      success: (data)=>
+        @push_to_chart(data)
 
-  @get_data_by_interval: (data, interval)->
-    new_data = []
-    data.forEach (data, key)->
-      if ((Date.parse(data.quote_datetime)/1000)%interval) == 0
-        new_data.push(data)
-    new_data
+  @get_start_datetime_by_resolution: ->
+    @time()-86400
+
+  @get_end_datetime_by_resolution: ->
+    @time()+86400
 
   @return_and_reset_data: ->
     data = @data
@@ -90,7 +100,7 @@ class @Spreadsim.Simulator
     @set_default_time()
     @set_default_data()
     if @data.length > 0
-      d = @to_udf(@return_and_reset_data())
+      @to_udf(@return_and_reset_data())
     else
       {v:[], t:[], o:[], h:[], l:[], c:[], s:'no_data'}
 
@@ -124,8 +134,6 @@ class @Spreadsim.Simulator
         return 14400
       when 'D'
         return 86400
-      when 'W'
-        return 604800
 
   @get_symbol: ->
     window.tvWidget.options.symbol
@@ -199,7 +207,7 @@ class @Spreadsim.Simulator
     new_quotes_array = []
     quotes.forEach (quote)->
       new_quotes_array.push({
-        time:   Date.parse(quote.quote_datetime),
+        time:   Date.parse(quote.quote_datetime)/1000,
         open:   quote.open_price,
         close:  quote.close_price,
         high:   quote.high_price,
@@ -222,6 +230,7 @@ class @Spreadsim.Simulator
     count = data.length
     while i < count
       @onDataCallback(@to_on_data_callback_format(data.slice(0, 2)), {version: 2, noData: 0})
+      @set_current_time(data[0].time)
       data.shift()
       ++i
 
@@ -253,21 +262,27 @@ class @Spreadsim.Simulator
       date.setSeconds(@current_time_position)
       $('[current-time-position]').text(date.toUTCString())
 
-    $(document).on 'click', '[player-start]', =>
+    $(document).on 'click', '[player-start]', (event)=>
+      event.preventDefault()
       $('[player-stop]').show()
       $('[player-start]').hide()
       @pause()
-    $(document).on 'click', '[player-stop]', =>
+    $(document).on 'click', '[player-stop]', (event)=>
+      event.preventDefault()
       $('[player-start]').show()
       $('[player-stop]').hide()
       @pause()
 
-    $(document).on 'click', '[player-plus-60]', =>
+    $(document).on 'click', '[player-plus-60]', (event)=>
+      event.preventDefault()
       @push_to_chart(@get_history_by_time(60))
-    $(document).on 'click', '[player-plus-3600]', =>
+    $(document).on 'click', '[player-plus-3600]', (event)=>
+      event.preventDefault()
       @push_to_chart(@get_history_by_time(3600))
-    $(document).on 'click', '[player-plus-86400]', =>
+    $(document).on 'click', '[player-plus-86400]', (event)=>
+      event.preventDefault()
       @push_to_chart(@get_history_by_time(86400))
 
-    $(document).on 'click', '[data-set-speed]', (el)=>
-      @set_speed($(el.currentTarget).data('set-speed'))
+    $(document).on 'click', '[data-set-speed]', (event)=>
+      event.preventDefault()
+      @set_speed($(event.currentTarget).data('set-speed'))

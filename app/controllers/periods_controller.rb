@@ -47,8 +47,8 @@ class PeriodsController < ApplicationController
     @orders_open = current_user.orders.open_status.includes(period: :instrument).order(created_at: :desc)
     @orders_closed = current_user.orders.closed_status.includes(period: :instrument).order(created_at: :desc)
     gon.period = @period
-    quotes = Period.between(@period.quote_datetime.beginning_of_day - 1.day, @period.quote_datetime.beginning_of_day).order('quote_datetime')
-    gon.quotes = quotes
+    quotes = Quote.between(@period.quote_datetime.beginning_of_day - 1.day, @period.quote_datetime.beginning_of_day).order('datetime')
+    gon.quotes = quotes.map {|quote| {quote_datetime: quote.datetime, close_price: quote.close, open_price: quote.open, high_price: quote.high, low_price: quote.low, volume: quote.volume} }
   end
 
   # GET /periods/new

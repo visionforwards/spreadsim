@@ -423,8 +423,12 @@ Datafeeds.UDFCompatibleDatafeed.prototype.getBarsByLocalStore = function(symbolI
 
 		bars.push(barValue);
 	}
-
+  
+  // if(bars.length){
+  //   window.bars = bars
+  // }
 	window.Spreadsim.Simulator.onDataCallback = onDataCallback
+
 	onDataCallback(bars, {version: that._protocolVersion, noData: nodata, nextTime: data.nb || data.nextTime});
 };
 

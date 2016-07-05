@@ -15,6 +15,7 @@
 
 class Instrument < ActiveRecord::Base
   has_many :periods, dependent: :destroy
+  has_many :quotes, dependent: :destroy
 
   validates_presence_of [:spread]
 end
