@@ -12,7 +12,7 @@ class PeriodImportService < QuoteImportService
       periods = CSV.foreach(file).map do |row|
         Period.new(get_attributes(row))
       end
-      Period.import(periods)
+      Period.import(periods, validate: false)
     end
   end
 
