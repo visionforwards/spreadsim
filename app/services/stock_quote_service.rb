@@ -21,10 +21,10 @@ class StockQuoteService
     result
   end
 
-  def self.get_data_all_resolution(from, to)
+  def self.get_data_all_resolution(instrument_id, from, to)
     resolutions = Hash.new
     RESOLUTIONS.each do |resolution|
-      quotes = Quote.where(resolution: resolution).between(from, to).order('datetime')
+      quotes = Quote.where(instrument_id: instrument_id).where(resolution: resolution).between(from, to).order('datetime')
       resolutions[resolution] = quotes.map { |quote|
         {
           datetime: quote.datetime,

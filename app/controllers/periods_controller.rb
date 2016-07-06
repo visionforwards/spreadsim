@@ -47,7 +47,7 @@ class PeriodsController < ApplicationController
     @orders_open = current_user.orders.open_status.includes(period: :instrument).order(created_at: :desc)
     @orders_closed = current_user.orders.closed_status.includes(period: :instrument).order(created_at: :desc)
     gon.period = @period
-    gon.resolutions = StockQuoteService.get_data_all_resolution(@period.quote_datetime.beginning_of_day - 1.day, @period.quote_datetime.beginning_of_day)
+    gon.resolutions = StockQuoteService.get_data_all_resolution(@period.instrument_id, @period.quote_datetime.beginning_of_day - 1.day, @period.quote_datetime.beginning_of_day)
   end
 
   # GET /periods/new
