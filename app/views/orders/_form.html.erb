@@ -25,7 +25,7 @@
     <div class="row">
       <div class="col-lg-6">
         <div class="control-group">
-          <%= f.label 'Direction', :class => 'control-label' %>
+          <%= f.label 'Direction', :class => 'control-label required' %>
           <div class="controls">
             <div>
               <%= f.radio_button(:order_direction, "buy", {class: 'order_radio_buy'}) %>
@@ -40,7 +40,7 @@
       </div>
       <div class="col-lg-6">
         <div class="control-group">
-          <%= f.label :amount, :class => 'control-label' %>
+          <%= f.label :amount, :class => 'control-label required' %>
           <div class="controls">
             <%= f.number_field :amount, {value: 1, min: 1, max: 100, class: 'form-control position-order-field'} %>
           </div>
@@ -51,7 +51,7 @@
     <div class="control-group order-level-div">
       <div class="controls row">
         <div class="col-lg-2">
-          <%= f.label :level, :class => 'control-label line-height-21' %>
+          <%= f.label :level, :class => 'control-label order-level-label required' %>
         </div>
         <div class="col-lg-10">
           <%= f.number_field :level, {:class => 'form-control order_level position-order-field', :step => 0.00001} %>

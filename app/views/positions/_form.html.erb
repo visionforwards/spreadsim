@@ -24,7 +24,7 @@
     </div>
     <div class="row">
       <div class="control-group col-lg-6">
-        <%= f.label :direction, :class => 'control-label' %>
+        <%= f.label :direction, :class => 'control-label required' %>
         <div class="controls">
           <div>
             <%= f.radio_button(:position_type, "buy") %>
@@ -37,7 +37,7 @@
         </div>
       </div>
       <div class="control-group col-lg-6">
-        <%= f.label :amount, :class => 'control-label' %>
+        <%= f.label :amount, :class => 'control-label required' %>
         <div class="controls">
           <%= f.number_field :amount, {value: 1, min: 1, max: 100, class: 'form-control position-order-field'} %>
         </div>
