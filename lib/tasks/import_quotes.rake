@@ -1,6 +1,6 @@
 namespace :import do
   task quotes: :environment do
-    tmp_file = Tempfile.new()
+    tmp_file = Tempfile.new('quotes')
     tmp_file.write(RestClient.get(ENV['csv_file']))
     tmp_file.rewind
 
