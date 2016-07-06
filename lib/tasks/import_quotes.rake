@@ -5,7 +5,7 @@ namespace :import do
     tmp_file.rewind
 
     instrument = Instrument.find_by_name(ENV['instrument'])
-    QuoteImportService.new(instrument, ENV['resolution'], tmp_file).import
+    QuoteImportService.new(instrument, ENV['resolution'], tmp_file.path).import
   end
 
   task synchronize_instruments: :environment do
