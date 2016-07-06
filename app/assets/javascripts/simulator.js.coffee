@@ -57,61 +57,8 @@ class @Spreadsim.Simulator
   @get_resolution: ->
     window.tvWidget.symbolInterval().interval
 
-  @get_interval_in_minutes: ->
-    switch @get_resolution()
-      when '1'
-        return 60
-      when '5'
-        return 300
-      when '15'
-        return 900
-      when '30'
-        return 1800
-      when '60'
-        return 3600
-      when '240'
-        return 14400
-      when 'D'
-        return 86400
-
   @get_symbol: ->
     window.tvWidget.options.symbol
-
-  @get_history_60: (last_record, end_datetime)->
-    @data_pool = @data_pool.sort (a, b)->
-      if Date.parse(a.quote_datetime) > Date.parse(b.quote_datetime)
-        return 1
-      if Date.parse(a.quote_datetime) < Date.parse(b.quote_datetime)
-        return -1
-      return 0
-    data = @data_pool.splice(0, 1)
-    if data.length == 1
-      data.unshift(last_record)
-      @last_record = data[data.length - 1]
-    if Date.parse(data[0].quote_datetime) == Date.parse(data[1].quote_datetime)
-      $('[player-plus-60]').trigger 'click'
-    data
-
-  @get_history: (last_record, end_datetime)->
-    data = []
-    new_data = []
-    @data_pool.forEach (el, key)->
-      if (Date.parse(el.quote_datetime)/1000) < end_datetime
-        data.push(el)
-      else
-        new_data.push(el)
-    @data_pool = new_data
-    @last_record = data[data.length - 1]
-    data
-
-  @get_history_by_time: (seconds)->
-    @paused = true
-    if seconds == 60
-      data = @get_history_60(@last_record, @current_time_position + seconds)
-    else
-      data = @get_history(@last_record, @current_time_position + seconds)
-    @set_current_time(Date.parse(data[data.length - 1].quote_datetime)/1000)
-    data
 
   @get_number_of_records: ->
     @current_speed
@@ -140,8 +87,8 @@ class @Spreadsim.Simulator
       })
     new_quotes_array
 
-  @plus_one_periond: ->
-    @push_next_data(@get_time_from_last_record(), 1)
+  @plus_candles: (candles)->
+    @push_next_data(@get_time_from_last_record(), candles)
 
   @push_next_data: (from, count)->
     @queue = true
@@ -257,25 +204,22 @@ class @Spreadsim.Simulator
       $('[player-stop]').show()
       $('[player-start]').hide()
       @pause(false)
+
     $(document).on 'click', '[player-stop]', (event)=>
       event.preventDefault()
       $('[player-start]').show()
       $('[player-stop]').hide()
       @pause(true)
 
-    $(document).on 'click', '[player-plus-60]', (event)=>
+    $(document).on 'click', '[player-plus-1]', (event)=>
       event.preventDefault()
       $('[player-stop]').trigger('click')
-      @plus_one_periond()
+      @plus_candles(1)
 
-    $(document).on 'click', '[player-plus-3600]', (event)=>
+    $(document).on 'click', '[player-plus-10]', (event)=>
       event.preventDefault()
       $('[player-stop]').trigger('click')
-      alert('need optimize performance')
-    $(document).on 'click', '[player-plus-86400]', (event)=>
-      event.preventDefault()
-      $('[player-stop]').trigger('click')
-      alert('need optimize performance')
+      @plus_candles(10)
 
     $(document).on 'click', '[data-set-speed]', (event)=>
       event.preventDefault()
@@ -283,4 +227,3 @@ class @Spreadsim.Simulator
 
     $(document).on 'click', '[end-session]', (event)=>
       event.preventDefault()
-
