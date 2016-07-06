@@ -70,27 +70,29 @@
                     </thead>
                     <tbody>
                     <% @positions_open.each do |position| %>
-                        <tr>
+                        <tr data-positions data-position-type="<%= position.position_type %>" data-amount="<%= position.amount %>" data-purchase-price="<%= position.purchase_price %>">
                           <td>
-                    <span class="label <%= buy_sell_label_class(position) %>">
-                      <%= buy_sell_position_label(position) %>
-                    </span>
+                            <span class="label <%= buy_sell_label_class(position) %>">
+                              <%= buy_sell_position_label(position) %>
+                            </span>
                           </td>
                           <td>
                             <%= position.amount %>
                           </td>
                           <td>
-                            <%= position.purchase_price.round(5) %>/<%= @period.close_price.round(5) %>
+                            <span><%= position.purchase_price.round(5) %></span>/<span data-block-close-price><%= @period.close_price.round(5) %></span>
                           </td>
                           <td>
                             <%= position.stop_level || '-' %>/<%= position.limit_level || '-' %>
                           </td>
-                          <td>
+                          <td data-block-gl>
                             <%= position.predicted_g_l(@period).round(5) %>
                           </td>
                           <td>
-                      <span><%= link_to sanitize('<i class="fa fa-times-circle text-danger" aria-hidden="true"></i>'),
-                                        close_position_path(id: position.id, period_id: @period.id) %></span>
+                            <span>
+                              <%= link_to sanitize('<i class="fa fa-times-circle text-danger" aria-hidden="true"></i>'),
+                                        close_position_path(id: position.id, period_id: @period.id) %>
+                            </span>
                           </td>
                         </tr>
                     <% end %>

@@ -197,6 +197,7 @@ class @Spreadsim.Simulator
     count = data.length
     while i < count && data.length >=2
       @onDataCallback(@to_on_data_callback_format(data.slice(0, 2)), {version: 2, noData: 0})
+      @render_positions(data[1])
       data.shift()
       ++i
 
@@ -207,7 +208,32 @@ class @Spreadsim.Simulator
     @current_speed = speed
     $(document).trigger 'CURRENT_SPEED'
 
+  @bind_positions: ->
+    @$positions = $("[data-positions]")
+
+  @render_positions: (quote)->
+    @$positions.each (key, el)=>
+      position = $(el)
+
+      position.find('[data-block-close-price]').text(parseFloat(quote.close).toFixed(5))
+      position.find('[data-block-gl]').text(
+        @calculate_gl(
+          position.data('position-type'),
+          position.data('purchase-price'),
+          quote.close,
+          position.data('amount')
+        )
+      )
+
+  @calculate_gl: (type, purchase, close, amount)->
+    switch type
+      when 'buy'
+        parseFloat((close - purchase) * amount * 10000).toFixed(1)
+      when 'sell'
+        parseFloat((purchase - close) * amount * 10000).toFixed(1)
+
   @bind_player: ->
+    @bind_positions()
     @play()
     $('[player-stop]').hide()
 
