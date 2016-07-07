@@ -40,7 +40,9 @@ class PositionsController < ApplicationController
       redirect_to :root, alert: 'Hacking attempt detected. Incident is reported'
       return
     end
-    @position = Position.new(position_params)
+
+    period_id = Period.find(params[:position][:period_id]).instrument.periods.where(quote_datetime: Time.at(params[:position][:datetime].to_i)).first.id
+    @position = Position.new(position_params.merge(period_id: period_id))
     @period = @position.period
 
     respond_to do |format|

@@ -32,6 +32,8 @@ class Position < ActiveRecord::Base
   validates_presence_of :user_id
   validates_presence_of :period_id
 
+  attr_accessor :datetime
+
   enum position_type: [:buy, :sell]
 
   scope :closed_status, -> { where(closed: true) }

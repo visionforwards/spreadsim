@@ -270,8 +270,12 @@ class @Spreadsim.Simulator
       $('[no-positions-closed-found]').show()
       $('[positions-closed-available]').hide()
 
+  @bind_form_create_position: ->
+    $(document).on "click", '#new_position .btn-default', ()=>
+      $('[name="position[datetime]"]').val(@get_time_from_last_record())
 
   @bind_player: ->
+    @bind_form_create_position()
     @bind_positions_block()
     @bind_orders_block()
     @bind_positions_closed()
