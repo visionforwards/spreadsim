@@ -1,10 +1,16 @@
 class PositionsController < ApplicationController
-  before_action :set_position, only: [:show, :edit, :update, :destroy, :close]
+  before_action :set_position, only: [:show, :edit, :update, :destroy, :close, :close_position_by_datetime]
 
   def close
     @period = Period.find(params[:period_id])
     @position.close_position(current_user, @period)
     redirect_to period_path(@period)
+  end
+
+  def close_position_by_datetime
+    @period = Period.get_by_datetime(
+      params[:symbol], Time.at(params[:datetime].to_i))
+    @position.close_position(current_user, @period)
   end
 
   # GET /positions
@@ -41,9 +47,11 @@ class PositionsController < ApplicationController
       if @position.save
         format.html { redirect_to period_path(@period), notice: 'Position was successfully created.' }
         format.json { render :show, status: :created, location: @position }
+        format.js
       else
         format.html { redirect_to period_path(@period), alert: @position.errors }
         format.json { render json: @position.errors, status: :unprocessable_entity }
+        format.js
       end
     end
   end
@@ -70,6 +78,24 @@ class PositionsController < ApplicationController
     respond_to do |format|
       format.html { redirect_to period_path(@period), notice: 'Position was successfully destroyed.' }
       format.json { head :no_content }
+      format.js
+    end
+  end
+
+  def create_by_order
+    ActiveRecord::Base.transaction do
+      @period = Period.get_by_datetime(params[:symbol], params[:datetime])
+      @order = Order.where(id: params[:order_id]).where(closed: false).first
+      if @period.present? && @order.present?
+        @position = current_user.positions.create!({
+          period_id:     @period.id,
+          position_type: @order.order_direction,
+          amount:        @order.amount,
+          stop_level:    @order.stop_level,
+          limit_level:   @order.limit_level
+        })
+        @order.update_attributes(closed: true)
+      end
     end
   end
 

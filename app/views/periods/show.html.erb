@@ -53,9 +53,9 @@
           </div>
           <div id="collapseOne" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingOne">
             <div class="panel-body">
-              <% if @positions_open.any? %>
-                  <table id="positions" class="table table-responsive table-condensed">
-                    <thead>
+              <div positions-available>
+                <table id="positions" class="table table-responsive table-condensed">
+                  <thead>
                     <tr>
                       <th></th>
                       <th>Qty</th>
@@ -64,40 +64,17 @@
                       <th>G/L</th>
                       <th></th>
                     </tr>
-                    </thead>
-                    <tbody>
+                  </thead>
+                  <tbody positions>
                     <% @positions_open.each do |position| %>
-                        <tr data-positions data-position-type="<%= position.position_type %>" data-amount="<%= position.amount %>" data-purchase-price="<%= position.purchase_price %>">
-                          <td>
-                            <span class="label <%= buy_sell_label_class(position) %>">
-                              <%= buy_sell_position_label(position) %>
-                            </span>
-                          </td>
-                          <td>
-                            <%= position.amount %>
-                          </td>
-                          <td>
-                            <span><%= position.purchase_price.round(5) %></span>/<span data-block-close-price><%= @period.close_price.round(5) %></span>
-                          </td>
-                          <td>
-                            <%= position.stop_level || '-' %>/<%= position.limit_level || '-' %>
-                          </td>
-                          <td data-block-gl>
-                            <%= position.predicted_g_l(@period).round(5) %>
-                          </td>
-                          <td>
-                            <span>
-                              <%= link_to sanitize('<i class="fa fa-times-circle text-danger" aria-hidden="true"></i>'),
-                                        close_position_path(id: position.id, period_id: @period.id) %>
-                            </span>
-                          </td>
-                        </tr>
+                      <%= render partial: 'positions/position', locals: {position: position} %>
                     <% end %>
-                    </tbody>
-                  </table>
-              <% else %>
-                  <p>No positions found</p>
-              <% end %>
+                  </tbody>
+                </table>
+              </div>
+              <div no-positions-found>
+                <p>No positions found</p>
+              </div>
             </div>
           </div>
         </div>
@@ -111,7 +88,28 @@
           </div>
           <div id="collapseTwo" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingTwo">
             <div class="panel-body">
-              <%= render partial: 'orders/list', locals: {orders: @orders_open} %>
+              <div orders-available>
+                <table class="table table-responsive table-condensed">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>Qty</th>
+                      <th><%= Order.human_attribute_name(:level) %></th>
+                      <th><%= Order.human_attribute_name(:type) %></th>
+                      <th>Stop/Limit</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody orders>
+                    <% @orders_open.each do |order| %>
+                      <%= render partial: 'orders/order', locals: {order: order} %>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+              <div no-orders-found>
+                No orders found.
+              </div>
             </div>
           </div>
         </div>
@@ -125,48 +123,31 @@
           </div>
           <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
             <div class="panel-body">
-              <% if @positions_closed.any? %>
-                  <table class="table table-responsive table-condensed no-bottom-margin">
-                    <thead>
-                    <tr>
-                      <th></th>
-                      <th>Qty</th>
-                      <th>Entry/Last</th>
-                      <th>G/L</th>
-                      <th>Closed at</th>
-                    </tr>
-                    </thead>
-                  </table>
-                  <div class="scrollable-fixed-height margin-bottom-20">
-                    <table class="table table-responsive table-condensed">
-                      <tbody>
+              <div positions-closed-available>
+                <table class="table table-responsive table-condensed no-bottom-margin">
+                  <thead>
+                  <tr>
+                    <th></th>
+                    <th>Qty</th>
+                    <th>Entry/Last</th>
+                    <th>G/L</th>
+                    <th>Closed at</th>
+                  </tr>
+                  </thead>
+                </table>
+                <div class="scrollable-fixed-height margin-bottom-20">
+                  <table class="table table-responsive table-condensed">
+                    <tbody closed-positions>
                       <% @positions_closed.each do |position| %>
-                          <tr>
-                            <td>
-                    <span class="label <%= buy_sell_label_class(position) %>">
-                      <%= buy_sell_position_label(position) %>
-                    </span>
-                            </td>
-                            <td>
-                              <%= position.amount %>
-                            </td>
-                            <td>
-                              <%= position.purchase_price.round(5) %>/<%= position.close_price %>
-                            </td>
-                            <td>
-                              <%= position.gl.round(5) if position.gl %>
-                            </td>
-                            <td>
-                              <%= position.closed_at.strftime("%d/%m/%y %H:%M") %>
-                            </td>
-                          </tr>
+                        <%= render partial: 'positions/position_closed', locals: {position: position} %>
                       <% end %>
-                      </tbody>
-                    </table>
-                  </div>
-              <% else %>
-                  <p>No positions found</p>
-              <% end %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div no-positions-closed-found>
+                <p>No positions found</p>
+              </div>
             </div>
           </div>
         </div>

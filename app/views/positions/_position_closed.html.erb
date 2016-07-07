@@ -1,0 +1,19 @@
+<tr closed-position-id="<%= position.id %>">
+  <td>
+    <span class="label <%= buy_sell_label_class(position) %>">
+      <%= buy_sell_position_label(position) %>
+    </span>
+  </td>
+  <td>
+    <%= position.amount %>
+  </td>
+  <td>
+    <%= position.purchase_price.round(5) %>/<%= position.close_price %>
+  </td>
+  <td>
+    <%= position.gl.round(5) if position.gl %>
+  </td>
+  <td>
+    <%= position.closed_at.strftime("%d/%m/%y %H:%M") %>
+  </td>
+</tr>

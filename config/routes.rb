@@ -2,7 +2,14 @@ Rails.application.routes.draw do
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
   resources :orders
-  resources :positions
+  resources :positions do
+    collection do
+      post :create_by_order
+    end
+    member do
+      post :close_position_by_datetime   
+    end
+  end
   devise_for :users
   resources :periods
   get 'date', to: 'periods#date'

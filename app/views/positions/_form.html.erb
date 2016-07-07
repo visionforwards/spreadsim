@@ -1,4 +1,4 @@
-<%= form_for @position, :html => {:class => "form-horizontal position"} do |f| %>
+<%= form_for @position, remote: true, :html => {:class => "form-horizontal position"} do |f| %>
 
     <% if @position.errors.any? %>
         <div id="error_expl" class="panel panel-danger">

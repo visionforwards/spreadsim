@@ -1,0 +1,8 @@
+<%- if @position.present? %>
+  $('[positions]').append("<%= escape_javascript(render(partial: 'positions/position', locals: {position: @position})) %>")
+  $('[data-order-id="<%= @order.id %>"]').remove()
+  Spreadsim.Simulator.bind_positions()
+  Spreadsim.Simulator.bind_orders()
+  Spreadsim.Simulator.bind_positions_block()
+  Spreadsim.Simulator.bind_orders_block()
+<% end %>

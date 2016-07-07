@@ -144,7 +144,8 @@ class @Spreadsim.Simulator
     count = data.length
     while i < count && data.length >=2
       @onDataCallback(@to_on_data_callback_format(data.slice(0, 2)), {version: 2, noData: 0})
-      @render_positions(data[1])
+      @process_positions(data[1])
+      @process_orders(data[1])
       data.shift()
       ++i
 
@@ -158,19 +159,85 @@ class @Spreadsim.Simulator
   @bind_positions: ->
     @$positions = $("[data-positions]")
 
-  @render_positions: (quote)->
+  @process_positions: (quote)->
     @$positions.each (key, el)=>
-      position = $(el)
+      $position = $(el)
+      @trigger_position($position, quote)
 
-      position.find('[data-block-close-price]').text(parseFloat(quote.close).toFixed(5))
-      position.find('[data-block-gl]').text(
+      $position.find('[data-block-close-price]').text(parseFloat(quote.close).toFixed(5))
+      $position.find('[data-block-gl]').text(
         @calculate_gl(
-          position.data('position-type'),
-          position.data('purchase-price'),
+          $position.data('position-type'),
+          $position.data('purchase-price'),
           quote.close,
-          position.data('amount')
+          $position.data('amount')
         )
       )
+
+  @trigger_position: ($position, quote)->
+    position_type = $position.data('position-type')
+    position_id = $position.data('position-id')
+    stop_level = $position.find('[data-stop-level]').data('stop-level')
+    limit_level = $position.find('[data-limit-level]').data('limit-level')
+
+    if stop_level && position_type == 'buy' && quote.close < stop_level
+      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
+
+    if stop_level && position_type == 'sell' && quote.close > stop_level
+      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
+
+    if limit_level && position_type == 'buy' && quote.close > limit_level
+      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
+
+    if limit_level && position_type == 'sell' && quote.close < limit_level
+      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
+
+  @bind_orders: ->
+    @$orders = $("[data-order-id]")
+
+  @process_orders: (quote)->
+    @$orders.each (key, el)=>
+      order = $(el)
+      order_direction_type = order.data('order-direction-type')
+      level = order.data('order-level')
+      spread = order.data('spread')
+      if order_direction_type == 'buy_stop'
+        if quote.close > @get_buy_close_price(level, spread)
+          @trigger_order(quote, order.data('order-id'))
+      else if order_direction_type == 'buy_limit'
+        if quote.close < @get_buy_close_price(level, spread)
+          @trigger_order(quote, order.data('order-id'))
+      else if order_direction_type == 'sell_limit'
+        if quote.close < @get_sell_close_price(level, spread)
+          @trigger_order(quote, order.data('order-id'))
+      else if order_direction_type == 'sell_stop'
+        if quote.close > @get_sell_close_price(level, spread)
+          @trigger_order(quote, order.data('order-id'))
+
+  @close_position_by_datetime: (position_id, datetime)->
+    $.ajax
+      url: "/positions/#{position_id}/close_position_by_datetime"
+      dataType: 'script'
+      type: 'POST'
+      data:
+        symbol: @get_symbol()
+        datetime: datetime
+
+  @get_buy_close_price: (level, spread)->
+    level - 0.5 * spread
+
+  @get_sell_close_price: (level, spread)->
+    level + 0.5 * spread
+
+  @trigger_order: (quote, order_id)->
+    $.ajax
+      url: "/positions/create_by_order"
+      dataType: 'script'
+      type: 'POST'
+      data:
+        symbol: @get_symbol()
+        datetime: quote.datetime
+        order_id: order_id
 
   @calculate_gl: (type, purchase, close, amount)->
     switch type
@@ -179,8 +246,37 @@ class @Spreadsim.Simulator
       when 'sell'
         parseFloat((purchase - close) * amount * 10000).toFixed(1)
 
+  @bind_positions_block: ->
+    if $('[data-position-id]').length > 0
+      $('[positions-available]').show()
+      $('[no-positions-found]').hide()
+    else
+      $('[no-positions-found]').show()
+      $('[positions-available]').hide()
+
+  @bind_orders_block: ->
+    if $('[data-order-id]').length > 0
+      $('[orders-available]').show()
+      $('[no-orders-found]').hide()
+    else
+      $('[no-orders-found]').show()
+      $('[orders-available]').hide()  
+
+  @bind_positions_closed: ->
+    if $('[closed-position-id]').length > 0
+      $('[positions-closed-available]').show()
+      $('[no-positions-closed-found]').hide()
+    else
+      $('[no-positions-closed-found]').show()
+      $('[positions-closed-available]').hide()
+
+
   @bind_player: ->
+    @bind_positions_block()
+    @bind_orders_block()
+    @bind_positions_closed()
     @bind_positions()
+    @bind_orders()
     @play()
     $('[player-stop]').hide()
 
@@ -227,3 +323,8 @@ class @Spreadsim.Simulator
 
     $(document).on 'click', '[end-session]', (event)=>
       event.preventDefault()
+
+    $(document).on 'click', '[data-close-position]', (event)=>
+      event.preventDefault()
+      position_id = $(event.currentTarget).data('close-position')
+      @close_position_by_datetime(position_id, @get_time_from_last_record())

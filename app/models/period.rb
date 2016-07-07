@@ -38,6 +38,10 @@ class Period < ActiveRecord::Base
 
   before_save :set_quote_datetime
 
+  scope :get_by_datetime, ->(symbol, datetime) {
+    joins(:instrument).where('instruments.name': symbol).where(quote_datetime: datetime).first
+  }
+
   def buy
     (close_price + 0.5 * spread).round(5)
   end

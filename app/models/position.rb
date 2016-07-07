@@ -34,8 +34,8 @@ class Position < ActiveRecord::Base
 
   enum position_type: [:buy, :sell]
 
-  scope :closed_status, -> { where("closed = true") }
-  scope :open_status, -> { where("closed = false") }
+  scope :closed_status, -> { where(closed: true) }
+  scope :open_status, -> { where(closed: false) }
 
   before_save :predict_stop_limit_trigger
 

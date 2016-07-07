@@ -1,0 +1,5 @@
+$('[data-position-id="<%= @position.id %>"]').remove()
+$('[closed-positions]').append("<%= escape_javascript(render(partial: 'positions/position_closed', locals: {position: @position})) %>")
+Spreadsim.Simulator.bind_orders()
+Spreadsim.Simulator.bind_positions_block()
+Spreadsim.Simulator.bind_positions_closed()

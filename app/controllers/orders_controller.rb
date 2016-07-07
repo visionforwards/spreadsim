@@ -30,9 +30,11 @@ class OrdersController < ApplicationController
       if @order.save
         format.html { redirect_to period_url(@order.period), notice: 'Order was successfully created.' }
         format.json { render :show, status: :created, location: @order }
+        format.js
       else
         format.html { redirect_to period_url(@order.period) }
         format.json { render json: @order.errors, status: :unprocessable_entity }
+        format.js
       end
     end
   end
@@ -54,11 +56,11 @@ class OrdersController < ApplicationController
   # DELETE /orders/1
   # DELETE /orders/1.json
   def destroy
-    period = Period.find(params[:period_id])
     @order.destroy
     respond_to do |format|
       format.html { redirect_to period_url(period), notice: 'Order was successfully destroyed.' }
       format.json { head :no_content }
+      format.js
     end
   end
 

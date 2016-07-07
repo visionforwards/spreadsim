@@ -13,7 +13,7 @@
       </thead>
       <tbody>
       <% orders.each do |order| %>
-          <tr>
+          <tr data-order-id="<%= order.id %>" data-order-level="<%= order.level %>" data-spread="<%= order.period.instrument.spread %>" data-order-direction-type="<%= order.order_direction_type %>">
             <td><span class="label <%= buy_sell_order_label_class(order) %>"><%= buy_sell_order_label(order) %></span></td>
             <td><%= order.amount %></td>
             <td><%= order.level %></td>
