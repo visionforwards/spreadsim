@@ -17,7 +17,7 @@ class Spreadsim.TradingViewInit
       drawings_access:
         type: 'black'
         tools: [ { name: 'Regression Trend' } ]
-      disabled_features: [ 'use_localstorage_for_settings' ]
+      disabled_features: [ 'use_localstorage_for_settings', 'timeframes_toolbar' ]
       enabled_features: [ 'study_templates' ]
       charts_storage_url: 'http://saveload.tradingview.com'
       charts_storage_api_version: '1.1'
