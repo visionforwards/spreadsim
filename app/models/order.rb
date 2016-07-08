@@ -22,6 +22,8 @@ class Order < ActiveRecord::Base
 
   has_one :position
 
+  attr_accessor :datetime
+
   validates :amount, numericality: {greater_than: 0, less_than: 101}
   validates_presence_of :level
   validates_presence_of :period_id

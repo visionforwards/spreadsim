@@ -274,11 +274,16 @@ class @Spreadsim.Simulator
     $(document).on "click", '#new_position .btn-default', ()=>
       $('[name="position[datetime]"]').val(@get_time_from_last_record())
 
+  @bind_form_create_order: ->
+    $(document).on "click", '#new_order .btn-default', ()=>
+      $('[name="order[datetime]"]').val(@get_time_from_last_record())
+
   @set_balance: (balance)->
     $('[balance]').text(balance)
 
   @bind_player: ->
     @bind_form_create_position()
+    @bind_form_create_order()
     @bind_positions_block()
     @bind_orders_block()
     @bind_positions_closed()
