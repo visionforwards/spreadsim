@@ -58,7 +58,10 @@
             <li><%= link_to('Logout', destroy_user_session_path, :method => :delete) %></li>
             <li><a href="#">Help</a></li>
             <li><%= current_user.email %></li>
-            <li>Balance: <%= current_user.balance %></li>
+            <li>
+              <span>Balance:</span>
+              <span balance><%= current_user.balance %></span>
+            </li>
         <% end %>
       </ul>
     </div>

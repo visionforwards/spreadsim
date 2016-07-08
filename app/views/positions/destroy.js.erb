@@ -1,3 +1,4 @@
 $('[data-position-id="<%= @position.id %>"]').remove()
 Spreadsim.Simulator.bind_orders()
 Spreadsim.Simulator.bind_positions_block()
+Spreadsim.Simulator.set_balance("<%= current_user.balance %>")

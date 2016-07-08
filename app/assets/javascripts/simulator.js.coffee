@@ -274,6 +274,9 @@ class @Spreadsim.Simulator
     $(document).on "click", '#new_position .btn-default', ()=>
       $('[name="position[datetime]"]').val(@get_time_from_last_record())
 
+  @set_balance: (balance)->
+    $('[balance]').text(balance)
+
   @bind_player: ->
     @bind_form_create_position()
     @bind_positions_block()
