@@ -6,4 +6,8 @@ class Quote < ActiveRecord::Base
   scope :between, ->(from, to) {
     where(datetime: from..to)
   }
+
+  scope :by_instrument_name_resolution, ->(symbol, resolution) {
+    joins(:instrument).where('instruments.name': symbol).where(resolution: resolution)
+  }
 end

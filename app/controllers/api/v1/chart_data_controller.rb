@@ -68,7 +68,8 @@ class Api::V1::ChartDataController < ApplicationController
   end
 
   def raw_history
-    render json: MultiJson.dump(@quotes)
+    render json: MultiJson.dump(
+      StockQuoteService.new(@quotes).to_filter_params)
   end
 
   def history
@@ -76,8 +77,8 @@ class Api::V1::ChartDataController < ApplicationController
   end
 
   def set_quotes
-    @quotes = Instrument.find_by_name(params[:symbol]).quotes.where(
-      resolution: params[:resolution]
+    @quotes = Quote.by_instrument_name_resolution(
+      params[:symbol], params[:resolution]
     ).between(
       Time.zone.at(params[:from].to_i),
       Time.zone.at(params[:to].to_i)

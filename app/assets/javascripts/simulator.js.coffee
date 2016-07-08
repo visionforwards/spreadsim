@@ -26,9 +26,31 @@ class @Spreadsim.Simulator
   @set_default_data_if_resolution_was_changed: ->
     if @get_resolution() != @last_resolution
       $('[player-stop]').trigger('click')
-      @data = window.gon.resolutions[@get_resolution()]
+      @data = @get_history()
       @set_current_time(Date.parse(@data[@data.length - 1].datetime)/1000)
       @last_resolution = @get_resolution()
+
+  @get_history: ->
+    $.ajax
+      url: '/api/v1/chart_data/raw_history'
+      data:
+        symbol: @get_symbol()
+        resolution: @get_resolution()
+        from: @get_from_time_for_history()
+        to: @get_to_time_for_history()
+      async: false
+      success: (data)=>
+        @data = data
+    @data
+
+  @get_from_time_for_history: ->
+    window.gon.start_session_timestamp
+
+  @get_to_time_for_history: ->
+    if @time() == @get_time_from_last_record()
+      window.gon.end_session_timestamp
+    else
+      @get_time_from_last_record()
 
   @return_and_reset_data: ->
     data = @data

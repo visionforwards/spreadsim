@@ -21,6 +21,19 @@ class StockQuoteService
     result
   end
 
+  def to_filter_params
+    @quotes.map { |quote|
+      {
+        datetime: quote.datetime,
+        open: quote.open,
+        close: quote.close,
+        high: quote.high,
+        low: quote.low,
+        volume: quote.volume
+      }
+    }
+  end
+
   def self.get_data_all_resolution(instrument_id, from, to)
     resolutions = Hash.new
     RESOLUTIONS.each do |resolution|
