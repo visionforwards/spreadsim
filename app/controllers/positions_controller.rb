@@ -90,6 +90,7 @@ class PositionsController < ApplicationController
       @order = Order.where(id: params[:order_id]).where(closed: false).first
       if @period.present? && @order.present?
         @position = current_user.positions.create!({
+          order_id:      @order.id,
           period_id:     @period.id,
           position_type: @order.order_direction,
           amount:        @order.amount,
