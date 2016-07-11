@@ -5,7 +5,7 @@ class Spreadsim.TradingViewInit
   TradingView.onready ->
     widget = window.tvWidget = new (TradingView.widget)(
       fullscreen: false
-      height: 584.5
+      height: 649.5
       width: '100%'
       symbol: symbol
       interval: '1'
