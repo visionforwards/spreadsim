@@ -14,4 +14,6 @@ ActiveAdmin.register Order do
 # end
 
 
+  remove_filter :period
+
 end

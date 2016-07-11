@@ -13,5 +13,7 @@ ActiveAdmin.register Period do
 #   permitted
 # end
 
+  remove_filter :positions
+  remove_filter :orders
 
 end

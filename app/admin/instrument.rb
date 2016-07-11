@@ -13,5 +13,7 @@ ActiveAdmin.register Instrument do
 #   permitted
 # end
 
+  remove_filter :periods
+  remove_filter :quotes
 
 end
