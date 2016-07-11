@@ -4,27 +4,44 @@
   <p class="welcome-text">We want to help you learn to trade. We welcome any feedback/bug reports please click on the bottom right to let us know.</p>
   <h2 class="welcome-subtitle">Step 1. Choose a market</h2>
 
-  <table class="table table-responsive table-striped">
-    <thead>
-    <tr>
-      <th>Symbol</th>
-      <th>Description</th>
-      <th>Exchange</th>
-      <th>Spread</th>
-      <th></th>
-    </tr>
-    </thead>
-
-    <tbody>
-    <% @instruments.each do |instrument| %>
+  <div class="row">
+    <div class="col-lg-9">
+      <table class="table table-responsive table-striped">
+        <thead>
         <tr>
-          <td><%= instrument.name %></td>
-          <td><%= instrument.description %></td>
-          <td><%= instrument.exchange %></td>
-          <td><%= (instrument.spread * 10000).round %> pip</td>
-          <td><%= link_to 'Load', instrument %></td>
+          <th>Symbol</th>
+          <th>Description</th>
+          <th>Exchange</th>
+          <th>Spread</th>
+          <th></th>
         </tr>
-    <% end %>
-    </tbody>
-  </table>
+        </thead>
+
+        <tbody>
+        <% @instruments.each do |instrument| %>
+            <tr>
+              <td><%= instrument.name %></td>
+              <td><%= instrument.description %></td>
+              <td><%= instrument.exchange %></td>
+              <td><%= (instrument.spread * 10000).round %> pip</td>
+              <td><%= link_to 'Load', instrument %></td>
+            </tr>
+        <% end %>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-lg-3">
+      <h3>Finding us useful?</h3>
+      <p><strong>Please like or share our app below, it will help more people find SpreadJunction.</strong></p>
+      <div id="fb-root"></div>
+      <script>(function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = "//connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v2.6&appId=237913394173";
+        fjs.parentNode.insertBefore(js, fjs);
+      }(document, 'script', 'facebook-jssdk'));</script>
+      <div class="fb-like" data-href="https://www.spreadjunction.com" data-width="100" data-layout="standard" data-action="like" data-size="large" data-show-faces="false" data-share="true"></div>
+    </div>
+  </div>
 </div>

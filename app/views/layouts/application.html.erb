@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="SpreadJunction - The trading simulator for forex traders"/>
   <title><%= content_for?(:title) ? yield(:title) : "Spreadsim" %></title>
   <%= csrf_meta_tags %>
 
@@ -50,7 +51,7 @@
 
     <div class="navbar-collapse collapse navbar-responsive-collapse">
       <ul class="nav navbar-nav">
-        <li><%= link_to "HOME", instruments_path %></li>
+        <li><%= link_to "HOME", instruments_path, data: { turbolinks: false } %></li>
         <li><a href="http://blog.spreadjunction.com" target="_blank">BLOG</a></li>
       </ul>
       <ul class="pull-right user-info">
