@@ -11,8 +11,8 @@ class PeriodsController < ApplicationController
         return
       end
       set_periods
-      handle_trading_session
-      redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: @period.quote_time)
+      trading_session = handle_trading_session
+      redirect_to period_path(@period.id, anchor: "last_period_date=#{trading_session.last_period_date.to_i}")
     else
       @period = @instrument.periods.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
       if !@period.respond_to?(:id)
@@ -20,8 +20,8 @@ class PeriodsController < ApplicationController
         return
       end
       set_periods
-      handle_trading_session
-      redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: params[:quote_time])
+      trading_session = handle_trading_session
+      redirect_to period_path(@period.id, anchor: "last_period_date=#{trading_session.last_period_date.to_i}")
     end
   end
 
@@ -122,7 +122,7 @@ class PeriodsController < ApplicationController
 
     def handle_trading_session
       if params[:session_option] == 'new'
-        return current_user.start_trading_session(@instrument, params[:balance], @period.quote_datetime)
+        return current_user.start_trading_session(@instrument, params[:balance], @period.quote_datetime.beginning_of_day)
       end
       if params[:session_option] == 'resume'
         old_session = current_user.resume_trading_session(@instrument)

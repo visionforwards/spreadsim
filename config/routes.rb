@@ -12,6 +12,11 @@ Rails.application.routes.draw do
   end
   devise_for :users
   resources :periods
+  resources :trading_sessions, only: [:show] do
+    member do
+      post :update_last_period_date  
+    end
+  end
   get 'date', to: 'periods#date'
   get 'set-datetime-all', to: 'periods#set_datetime_all'
   get 'close-position', to: 'positions#close', as: 'close_position'

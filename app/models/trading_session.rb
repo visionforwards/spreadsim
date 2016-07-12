@@ -20,9 +20,14 @@ class TradingSession < ActiveRecord::Base
   validates :balance, numericality: {greater_than: 0}
 
   before_create :set_start_balance
+  before_create :set_last_period_date
 
   def set_start_balance
     self.start_balance = self.balance
+  end
+
+  def set_last_period_date
+    self.last_period_date = self.start_period_date
   end
 
   def change_balance(amount)

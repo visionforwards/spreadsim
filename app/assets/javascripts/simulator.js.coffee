@@ -10,11 +10,15 @@ class @Spreadsim.Simulator
   @last_record
   @queue
 
+  @get_session_id: ->
+    1
+
   @time: ->
     Date.parse(window.gon.period.quote_datetime)/1000
 
-  @set_current_time: (time)->
-    @current_time_position = time
+  @set_current_time: (timestamp)->
+    @set_anchor_last_period_date(timestamp)
+    @current_time_position = timestamp
     $(document).trigger 'CURRENT_TIME_POSITION'
 
   @get_time_from_last_record: ->
@@ -48,9 +52,16 @@ class @Spreadsim.Simulator
 
   @get_to_time_for_history: ->
     if @time() == @get_time_from_last_record()
-      window.gon.end_session_timestamp
+      hash = window.location.hash.substring(1)
+      if hash.indexOf('last_period_date=') == 0
+        parseInt(hash.split('=')[1])
+      else
+        window.gon.end_session_timestamp
     else
       @get_time_from_last_record()
+
+  @set_anchor_last_period_date: (timestamp)->
+    window.location.hash = "last_period_date=#{timestamp}"
 
   @return_and_reset_data: ->
     data = @data
@@ -362,3 +373,6 @@ class @Spreadsim.Simulator
       event.preventDefault()
       position_id = $(event.currentTarget).data('close-position')
       @close_position_by_datetime(position_id, @get_time_from_last_record())
+
+$(window).unload ->
+  navigator.sendBeacon("/trading_sessions/#{Spreadsim.Simulator.get_session_id()}/update_last_period_date", Spreadsim.Simulator.current_time_position)
