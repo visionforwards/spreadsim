@@ -13,5 +13,6 @@ ActiveAdmin.register Position do
 #   permitted
 # end
 
+  remove_filter :period
 
 end
