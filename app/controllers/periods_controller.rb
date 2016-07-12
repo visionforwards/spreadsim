@@ -3,21 +3,24 @@ class PeriodsController < ApplicationController
   before_action :validate_admin_privileges!, only: [:set_datetime_all, :edit, :update, :destroy, :new, :create]
 
   def date
+    @instrument = Instrument.find(params[:instrument_id])
     unless params[:quote_time]
-      @period = Instrument.find(params[:instrument_id]).periods.for_date(Chronic.parse(params[:quote_date])).first_trade_of_the_day
+      @period = @instrument.periods.for_date(Chronic.parse(params[:quote_date])).first_trade_of_the_day
       if !@period.respond_to?(:id)
-        redirect_to instrument_path(Instrument.find(params[:instrument_id])), alert: 'No periods found for selected date'
+        redirect_to instrument_path(@instrument), alert: 'No periods found for selected date'
         return
       end
       set_periods
+      handle_trading_session
       redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: @period.quote_time)
     else
-      @period = Instrument.find(params[:instrument_id]).periods.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
+      @period = @instrument.periods.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
       if !@period.respond_to?(:id)
-        redirect_to instrument_path(Instrument.find(params[:instrument_id])), alert: 'No periods found for selected date'
+        redirect_to instrument_path(@instrument), alert: 'No periods found for selected date'
         return
       end
       set_periods
+      handle_trading_session
       redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: params[:quote_time])
     end
   end
@@ -38,6 +41,7 @@ class PeriodsController < ApplicationController
   # GET /periods/1.json
   def show
     set_periods
+    set_session
     @period.check_orders(current_user)
     @period.check_positions(current_user)
     @position = @period.positions.new(period_id: @period.id, user_id: current_user.id, position_type: "buy")
@@ -116,8 +120,34 @@ class PeriodsController < ApplicationController
       @next_day_first_trade_of_the_date = @period.next_day_first_trade_of_the_day
     end
 
+    def handle_trading_session
+      if params[:session_option] == 'new'
+        return current_user.start_trading_session(@instrument, params[:balance], @period.quote_datetime)
+      end
+      if params[:session_option] == 'resume'
+        old_session = current_user.resume_trading_session(@instrument)
+        if old_session
+          @period = @instrument.periods.where(quote_datetime: old_session.last_period_date).first
+          return old_session
+        end
+      end
+    end
+
+    def set_session
+      @session = current_user.trading_sessions.where(instrument_id: @period.instrument.id).first
+    end
+
     # Never trust parameters from the scary internet, only allow the white list through.
     def period_params
-      params.require(:period).permit(:instrument_id, :quote_date, :quote_time, :open_price, :close_price, :low_price, :high_price, :volume)
+      params.require(:period).permit(:instrument_id,
+                                     :quote_date,
+                                     :quote_time,
+                                     :open_price,
+                                     :close_price,
+                                     :low_price,
+                                     :high_price,
+                                     :volume,
+                                     :session_option,
+                                     :balance)
     end
 end

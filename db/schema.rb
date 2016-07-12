@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160704214004) do
+ActiveRecord::Schema.define(version: 20160712161635) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -134,6 +134,20 @@ ActiveRecord::Schema.define(version: 20160704214004) do
 
   add_index "quotes", ["instrument_id"], name: "index_quotes_on_instrument_id", using: :btree
 
+  create_table "trading_sessions", force: :cascade do |t|
+    t.integer  "user_id"
+    t.integer  "instrument_id"
+    t.float    "start_balance"
+    t.float    "balance"
+    t.datetime "start_period_date"
+    t.datetime "last_period_date"
+    t.datetime "created_at",        null: false
+    t.datetime "updated_at",        null: false
+  end
+
+  add_index "trading_sessions", ["instrument_id"], name: "index_trading_sessions_on_instrument_id", using: :btree
+  add_index "trading_sessions", ["user_id"], name: "index_trading_sessions_on_user_id", using: :btree
+
   create_table "users", force: :cascade do |t|
     t.string   "email",                  default: "",      null: false
     t.string   "encrypted_password",     default: "",      null: false
@@ -160,4 +174,6 @@ ActiveRecord::Schema.define(version: 20160704214004) do
   add_foreign_key "positions", "periods"
   add_foreign_key "positions", "users"
   add_foreign_key "quotes", "instruments"
+  add_foreign_key "trading_sessions", "instruments"
+  add_foreign_key "trading_sessions", "users"
 end

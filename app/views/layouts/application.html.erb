@@ -51,7 +51,7 @@
 
     <div class="navbar-collapse collapse navbar-responsive-collapse">
       <ul class="nav navbar-nav">
-        <li><%= link_to "HOME", instruments_path, data: { turbolinks: false } %></li>
+        <li><%= link_to "HOME", instruments_path, data: {turbolinks: false} %></li>
         <li><a href="http://blog.spreadjunction.com" target="_blank">BLOG</a></li>
       </ul>
       <ul class="pull-right user-info">
@@ -59,10 +59,12 @@
             <li><%= link_to('Logout', destroy_user_session_path, :method => :delete) %></li>
             <li><a href="#">Help</a></li>
             <li><%= current_user.email %></li>
-            <li>
-              <span>Balance:</span>
-              <span balance><%= current_user.balance %></span>
-            </li>
+            <% if @session %>
+                <li>
+                  <span>Balance:</span>
+                  <span><%= @session.balance %></span>
+                </li>
+            <% end %>
         <% end %>
       </ul>
     </div>
@@ -90,13 +92,22 @@
   });
 </script>
 <!-- Google Tag Manager -->
-<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PWZT24"
-                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PWZT24');</script>
+<noscript>
+  <iframe src="//www.googletagmanager.com/ns.html?id=GTM-PWZT24"
+          height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<script>(function (w, d, s, l, i) {
+  w[l] = w[l] || [];
+  w[l].push({
+    'gtm.start': new Date().getTime(), event: 'gtm.js'
+  });
+  var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src =
+      '//www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-PWZT24');</script>
 <!-- End Google Tag Manager -->
 </body>
 </html>
