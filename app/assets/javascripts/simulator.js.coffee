@@ -13,8 +13,9 @@ class @Spreadsim.Simulator
   @time: ->
     Date.parse(window.gon.period.quote_datetime)/1000
 
-  @set_current_time: (time)->
-    @current_time_position = time
+  @set_current_time: (timestamp)->
+    @set_anchor_current_time_position(timestamp)
+    @current_time_position = timestamp
     $(document).trigger 'CURRENT_TIME_POSITION'
 
   @get_time_from_last_record: ->
@@ -48,9 +49,16 @@ class @Spreadsim.Simulator
 
   @get_to_time_for_history: ->
     if @time() == @get_time_from_last_record()
-      window.gon.end_session_timestamp
+      hash = window.location.hash.substring(1)
+      if hash.indexOf('current_time_position=') == 0
+        parseInt(hash.split('=')[1])
+      else
+        window.gon.end_session_timestamp
     else
       @get_time_from_last_record()
+
+  @set_anchor_current_time_position: (timestamp)->
+    window.location.hash = "current_time_position=#{timestamp}"
 
   @return_and_reset_data: ->
     data = @data

@@ -10,7 +10,7 @@ class PeriodsController < ApplicationController
         return
       end
       set_periods
-      redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: @period.quote_time)
+      redirect_to period_path(@period.id, anchor: "current_time_position=#{@period.quote_datetime.beginning_of_day.to_i}")
     else
       @period = Instrument.find(params[:instrument_id]).periods.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
       if !@period.respond_to?(:id)
@@ -18,7 +18,7 @@ class PeriodsController < ApplicationController
         return
       end
       set_periods
-      redirect_to period_path(@period.id, quote_date: params[:quote_date], quote_time: params[:quote_time])
+      redirect_to period_path(@period.id, anchor: "current_time_position=#{@period.quote_datetime.beginning_of_day.to_i}")
     end
   end
 
