@@ -1,5 +1,6 @@
 class PositionsController < ApplicationController
   before_action :set_position, only: [:show, :edit, :update, :destroy, :close, :close_position_by_datetime]
+  before_action :set_trading_session, only: [:create, :close_position_by_datetime]
 
   def close
     @period = Period.find(params[:period_id])
@@ -10,7 +11,6 @@ class PositionsController < ApplicationController
   def close_position_by_datetime
     @period = Period.get_by_datetime(
       params[:symbol], Time.at(params[:datetime].to_i))
-    @session = current_user.trading_sessions.where(instrument_id: @period.instrument.id).first
     @position.close_position(current_user, @period)
   end
 
@@ -42,21 +42,8 @@ class PositionsController < ApplicationController
       return
     end
 
-    period_id = Period.find(params[:position][:period_id]).instrument.periods.where(quote_datetime: Time.at(params[:position][:datetime].to_i)).first.id
-    @position = Position.new(position_params.merge(period_id: period_id))
-    @period = @position.period
-
-    respond_to do |format|
-      if @position.save
-        format.html { redirect_to period_path(@period), notice: 'Position was successfully created.' }
-        format.json { render :show, status: :created, location: @position }
-        format.js
-      else
-        format.html { redirect_to period_path(@period), alert: @position.errors }
-        format.json { render json: @position.errors, status: :unprocessable_entity }
-        format.js
-      end
-    end
+    @period = Period.find_by_quote_datetime(Time.at(params[:position][:datetime].to_i))
+    @position = @trading_session.positions.create!(position_params.merge(period_id: @period.id))
   end
 
   # PATCH/PUT /positions/1
@@ -113,6 +100,11 @@ class PositionsController < ApplicationController
     def position_params
       params.require(:position).permit(:user_id, :position_type, :amount, :period_id, :closed, :order_id, :stop_level,
                                        :limit_level, :stop_trigger_position_id, :limit_trigger_position_id, :gl,
-                                       :close_price, :closed_at)
+                                       :close_price, :closed_at, :trading_session_id)
+    end
+
+    def set_trading_session
+      @trading_session = current_user.trading_sessions.where(id: params[:position][:trading_session_id]).first
+      raise ActiveRecord::RecordNotFound unless @trading_session
     end
 end

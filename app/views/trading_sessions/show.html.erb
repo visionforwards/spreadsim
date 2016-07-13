@@ -1,0 +1,186 @@
+<div class="row">
+  <div class="col-lg-9">
+    <div class="row">
+      <div id="tv_chart_container"></div>
+    </div>
+
+    <div class="row timescale-controls">
+      <div class="col-lg-2 text-center">
+        <span class="controll-buttons" player-start title="START">
+          <i class="fa fa-play" aria-hidden="true"></i>
+        </span>
+
+        <span class="controll-buttons" player-stop title="STOP">
+          <i class="fa fa-stop" aria-hidden="true"></i>
+        </span>
+
+        <div class="controll-buttons dropup">
+          <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <span current-speed>x 1.0</span>
+            <span class="caret"></span>
+          </button>
+          <ul class="dropdown-menu" aria-labelledby="dropdownMenu2">
+            <li><a href="#data-set-speed-1" data-set-speed="1">x 1.0 | 1 candle/sec</a></li>
+            <li><a href="#data-set-speed-5" data-set-speed="5">x 2.0 | 5 candles/sec</a></li>
+            <li><a href="#data-set-speed-15" data-set-speed="15">x 3.0 | 15 candles/sec</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-2 text-center">
+        <a class="controll-link" href="#1minute" player-plus-1>+ 1 CANDLE</a>
+      </div>
+      <div class="col-lg-2 text-center">
+        <a class="controll-link" href="#1hour" player-plus-10>+ 10 CANDLES</a>
+      </div>
+
+      <div current-time-position></div>
+    </div>
+  </div>
+  <div class="col-lg-3 sidebar-wrapper">
+    <div class="period-sidebar">
+      <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+        <div class="panel panel-default">
+          <div class="panel-heading" role="tab" id="headingOne">
+            <h4 class="panel-title">
+              <a role="button" data-toggle="collapse" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                Positions
+              </a>
+            </h4>
+          </div>
+          <div id="collapseOne" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingOne">
+            <div class="panel-body">
+              <div positions-available>
+                <table id="positions" class="table table-responsive table-condensed">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>Qty</th>
+                      <th>Entry/Last</th>
+                      <th>Stop/Limit</th>
+                      <th>G/L</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody positions>
+                    <% @positions_open.each do |position| %>
+                      <%= render partial: 'positions/position', locals: {position: position} %>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+              <div no-positions-found>
+                <p>No positions found</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel panel-default">
+          <div class="panel-heading" role="tab" id="headingTwo">
+            <h4 class="panel-title">
+              <a role="button" data-toggle="collapse" href="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                Orders
+              </a>
+            </h4>
+          </div>
+          <div id="collapseTwo" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingTwo">
+            <div class="panel-body">
+              <div orders-available>
+                <table class="table table-responsive table-condensed">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>Qty</th>
+                      <th><%= Order.human_attribute_name(:level) %></th>
+                      <th><%= Order.human_attribute_name(:type) %></th>
+                      <th>Stop/Limit</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody orders>
+                    <% @orders_open.each do |order| %>
+                      <%= render partial: 'orders/order', locals: {order: order} %>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+              <div no-orders-found>
+                No orders found.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel panel-default">
+          <div class="panel-heading" role="tab" id="headingThree">
+            <h4 class="panel-title">
+              <a role="button" data-toggle="collapse" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                History
+              </a>
+            </h4>
+          </div>
+          <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+            <div class="panel-body">
+              <div positions-closed-available>
+                <table class="table table-responsive table-condensed no-bottom-margin">
+                  <thead>
+                  <tr>
+                    <th></th>
+                    <th>Qty</th>
+                    <th>Entry/Last</th>
+                    <th>G/L</th>
+                    <th>Closed at</th>
+                  </tr>
+                  </thead>
+                </table>
+                <div class="scrollable-fixed-height margin-bottom-20">
+                  <table class="table table-responsive table-condensed">
+                    <tbody closed-positions>
+                      <% @positions_closed.each do |position| %>
+                        <%= render partial: 'positions/position_closed', locals: {position: position} %>
+                      <% end %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div no-positions-closed-found>
+                <p>No positions found</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="position-order-tabs">
+        <h5><strong>Dealing</strong></h5>
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs pull-left" role="tablist">
+          <li role="presentation" class="active">
+            <a href="#position" aria-controls="position" role="tab" data-toggle="tab">Market</a></li>
+          <li role="presentation"><a href="#order" aria-controls="order" role="tab" data-toggle="tab">Order</a></li>
+        </ul>
+        <div class="clearfix"></div>
+
+        <!-- Tab panes -->
+        <div class="tab-content">
+          <div role="tabpanel" class="tab-pane active" id="position">
+            <div>
+              <%= render partial: 'positions/form' %>
+            </div>
+          </div>
+          <div role="tabpanel" class="tab-pane" id="order">
+            <div>
+              <%= render partial: 'orders/form' %>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<% content_for :run_js do %>
+  new Spreadsim.TradingViewInit('tv_chart_container', '<%= @trading_session.instrument.name %>');
+  Spreadsim.Simulator.bind_player();
+<% end %>
+

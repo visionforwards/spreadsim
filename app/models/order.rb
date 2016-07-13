@@ -19,6 +19,7 @@
 class Order < ActiveRecord::Base
   belongs_to :period
   belongs_to :user
+  belongs_to :trading_session
 
   has_one :position
 

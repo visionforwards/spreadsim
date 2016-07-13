@@ -24,6 +24,7 @@ class Position < ActiveRecord::Base
   belongs_to :user
   belongs_to :period
   belongs_to :order
+  belongs_to :trading_session
 
   validates :amount, numericality: {greater_than: 0, less_than: 101}
   validates :stop_level, numericality: { greater_than: 0, allow_nil: true }
