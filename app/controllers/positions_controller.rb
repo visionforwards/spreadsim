@@ -10,6 +10,7 @@ class PositionsController < ApplicationController
   def close_position_by_datetime
     @period = Period.get_by_datetime(
       params[:symbol], Time.at(params[:datetime].to_i))
+    @session = current_user.trading_sessions.where(instrument_id: @period.instrument.id).first
     @position.close_position(current_user, @period)
   end
 

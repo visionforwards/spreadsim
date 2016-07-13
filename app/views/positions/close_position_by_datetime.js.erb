@@ -3,4 +3,4 @@ $('[closed-positions]').prepend("<%= escape_javascript(render(partial: 'position
 Spreadsim.Simulator.bind_positions()
 Spreadsim.Simulator.bind_positions_block()
 Spreadsim.Simulator.bind_positions_closed()
-Spreadsim.Simulator.set_balance("<%= current_user.balance %>")
+Spreadsim.Simulator.set_balance("<%= @session.balance %>")
