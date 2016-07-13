@@ -8,12 +8,15 @@ class QuoteImportService
   end
 
   def import
+    ActiveRecord::Base.logger.level = 1
     split_csv.each do |file|
       quotes = CSV.foreach(file).map do |row|
         Quote.new(get_attributes(row))
       end
+      Rails.logger.info("Quote: #{quotes.last.datetime} #{file.path}")
       Quote.import(quotes)
     end
+    ActiveRecord::Base.logger.level = 0
   end
 
   def get_attributes(row)
@@ -51,11 +54,11 @@ class QuoteImportService
     elsif lines > 100_000
       file_count = 10
     elsif lines > 50_000
-      file_count = 5
+      file_count = 1
     else
       file_count = 1
     end
-    lines_per_file = (lines / file_count)
+    lines_per_file = (lines / file_count)+10
 
     start = 0
     file_count.times do |i|

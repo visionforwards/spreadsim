@@ -8,12 +8,15 @@ class PeriodImportService < QuoteImportService
   end
 
   def import
+    ActiveRecord::Base.logger.level = 1
     split_csv.each do |file|
       periods = CSV.foreach(file).map do |row|
         Period.new(get_attributes(row))
       end
+      Rails.logger.info("Period: #{periods.last.quote_datetime} #{file.path}")
       Period.import(periods, validate: false)
     end
+    ActiveRecord::Base.logger.level = 0
   end
 
   def get_attributes(row)

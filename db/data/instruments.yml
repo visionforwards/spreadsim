@@ -1,0 +1,168 @@
+- 
+  name:         USDCAD
+  description:  UNITED STATES OF AMERICA, DOLLARS - CANADA, DOLLARS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         GBPUSD
+  description:  UNITED KINGDOM, POUNDS - UNITED STATES OF AMERICA, DOLLARS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         EURUSD
+  description:  EURO MEMBER COUNTRIES, EURO - UNITED STATES OF AMERICA, DOLLARS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         GBPAUD
+  description:  UNITED KINGDOM, POUNDS - AUSTRALIA, DOLLARS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         AUDCAD
+  description:  AUSTRALIA, DOLLARS - CANADA, DOLLARS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         AUDCHF
+  description:  AUSTRALIA, DOLLARS - SWITZERLAND, FRANCS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         AUDJPY
+  description:  AUSTRALIA, DOLLARS - JAPAN, YEN
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         AUDNZD
+  description:  AUSTRALIA, DOLLARS - NEW ZEALAND, DOLLARS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         AUDUSD
+  description:  AUSTRALIA, DOLLARS - UNITED STATES OF AMERICA, DOLLARS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         CADJPY
+  description:  CANADA, DOLLARS - JAPAN, YEN
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         CHFJPY
+  description:  SWITZERLAND, FRANCS - JAPAN, YEN
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         EURAUD
+  description:  EURO MEMBER COUNTRIES, EURO - AUSTRALIA, DOLLARS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         EURCAD
+  description:  EURO MEMBER COUNTRIES, EURO - CANADA, DOLLARS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         EURCHF
+  description:  EURO MEMBER COUNTRIES, EURO - SWITZERLAND, FRANCS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         EURGBP
+  description:  EURO MEMBER COUNTRIES, EURO - UNITED KINGDOM, POUNDS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         EURJPY
+  description:  EURO MEMBER COUNTRIES, EURO - JAPAN, YEN
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         EURNZD
+  description:  EURO MEMBER COUNTRIES, EURO - NEW ZEALAND, DOLLARS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         GBPCHF
+  description:  UNITED KINGDOM, POUNDS - SWITZERLAND, FRANCS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         GBPJPY
+  description:  UNITED KINGDOM, POUNDS - JAPAN, YEN
+  spread:       0.0001
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         NZDJPY
+  description:  NEW ZEALAND, DOLLARS - JAPAN, YEN
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         NZDUSD
+  description:  NEW ZEALAND, DOLLARS - UNITED STATES OF AMERICA, DOLLARS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         USDCHF
+  description:  UNITED STATES OF AMERICA, DOLLARS - SWITZERLAND, FRANCS
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         USDJPY
+  description:  UNITED STATES OF AMERICA, DOLLARS - JAPAN, YEN
+  spread:       0.0001,
+  exchange:     FX
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         SPY
+  description:  SPDR S&P 500
+  spread:       0.0001,
+  exchange:     ETF
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         IWM
+  description:  iShares Russell 2000 Index
+  spread:       0.0001,
+  exchange:     ETF
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         QQQ
+  description:  PowerShares QQQ
+  spread:       0.0001,
+  exchange:     ETF
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         EEM
+  description:  iShares MSCI Emerging Markets Index
+  spread:       0.0001,
+  exchange:     ETF
+  default_date: 2015-01-01T00:00:00.000Z
+- 
+  name:         GLD
+  description:  SPDR Gold Shares
+  spread:       0.0001,
+  exchange:     ETF
+  default_date: 2015-01-01T00:00:00.000Z

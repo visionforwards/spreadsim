@@ -17,6 +17,10 @@ namespace :import do
     PeriodImportService.new(instrument, tmp_file.path).import
   end
 
+  task markets: :environment do
+    QuoteSyncService.new.check_number_of_lines_and_import
+  end
+
   task synchronize_instruments: :environment do
     SynchronizeInstrumentsService.new.synchronize
   end
