@@ -52,7 +52,8 @@ class PeriodsController < ApplicationController
     @orders_closed = current_user.orders.closed_status.includes(period: :instrument).order(created_at: :desc)
     gon.period = @period
     gon.start_session_timestamp = (@period.quote_datetime.beginning_of_day - 1.day).to_i
-    gon.end_session_timestamp = @period.quote_datetime.beginning_of_day.to_i
+    gon.end_session_timestamp = @session.last_period_date.to_i
+    gon.trading_sessions_id = @session.id
   end
 
   # GET /periods/new

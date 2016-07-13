@@ -184,35 +184,6 @@
 <div id="period-meta-data" class="hidden">
   <span id="close_price"><%= @period.close_price %></span>
 </div>
-<div class="row timescale-controls">
-  <div class="col-lg-2 text-center">
-    <%= link_to '-1 day',
-                period_path(@previous_day_period.id),
-                class: 'btn btn-link',
-                :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_day_period %>
-  </div>
-  <div class="col-lg-2 text-center">
-    <%= link_to '-1 hour',
-                period_path(@previous_hour_period.id),
-                class: 'btn btn-link',
-                :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_hour_period %>
-  </div>
-  <div class="col-lg-2 text-center">
-    <%= link_to '-1 minute',
-                period_path(@previous_minute_period.id),
-                class: 'btn btn-link',
-                :data => {:confirm => 'All orders will be deleted, are you sure?'} if @previous_minute_period %>
-  </div>
-  <div class="col-lg-2 text-center">
-    <%= link_to '+1 minute', period_path(@next_minute_period.id), class: 'btn btn-link' if @next_minute_period %>
-  </div>
-  <div class="col-lg-2 text-center">
-    <%= link_to '+1 hour', period_path(@next_hour_period.id), class: 'btn btn-link' if @next_hour_period %>
-  </div>
-  <div class="col-lg-2 text-center">
-    <%= link_to '+1 day', period_path(@next_day_period.id), class: 'btn btn-link' if @next_day_period %>
-  </div>
-</div>
 
 <% content_for :run_js do %>
   new Spreadsim.TradingViewInit('tv_chart_container', '<%= @period.instrument.name %>');

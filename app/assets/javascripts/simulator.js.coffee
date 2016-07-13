@@ -11,7 +11,7 @@ class @Spreadsim.Simulator
   @queue
 
   @get_session_id: ->
-    1
+    window.gon.trading_sessions_id
 
   @time: ->
     Date.parse(window.gon.period.quote_datetime)/1000
@@ -374,5 +374,5 @@ class @Spreadsim.Simulator
       position_id = $(event.currentTarget).data('close-position')
       @close_position_by_datetime(position_id, @get_time_from_last_record())
 
-$(window).unload ->
-  navigator.sendBeacon("/trading_sessions/#{Spreadsim.Simulator.get_session_id()}/update_last_period_date", Spreadsim.Simulator.current_time_position)
+    $(window).unload ->
+      navigator.sendBeacon("/trading_sessions/#{Spreadsim.Simulator.get_session_id()}/update_last_period_date?last_period_date=#{Spreadsim.Simulator.current_time_position}")
