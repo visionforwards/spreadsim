@@ -47,14 +47,16 @@ class QuoteImportService
 
   def split_csv
     lines = `cat "#{@csv_file}" | wc -l`.to_i
-    if lines > 1_000_000
-      file_count = 100
+    if lines > 1_500_000
+      file_count = 1000
+    elsif lines > 1_000_000
+      file_count = 500
     elsif lines > 500_000
-      file_count = 50
+      file_count = 100
     elsif lines > 100_000
-      file_count = 10
+      file_count = 50
     elsif lines > 50_000
-      file_count = 1
+      file_count = 10
     else
       file_count = 1
     end
