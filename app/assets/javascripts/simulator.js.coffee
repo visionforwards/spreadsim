@@ -11,10 +11,10 @@ class @Spreadsim.Simulator
   @queue
 
   @get_session_id: ->
-    window.gon.trading_sessions_id
+    window.gon.trading_session.id
 
   @time: ->
-    Date.parse(window.gon.period.quote_datetime)/1000
+    Date.parse(window.gon.trading_session.start_period_date)/1000
 
   @set_current_time: (timestamp)->
     @set_anchor_last_period_date(timestamp)
@@ -29,6 +29,7 @@ class @Spreadsim.Simulator
 
   @set_default_data_if_resolution_was_changed: ->
     if @get_resolution() != @last_resolution
+      @update_resolution()
       $('[player-stop]').trigger('click')
       @data = @get_history()
       @set_current_time(Date.parse(@data[@data.length - 1].datetime)/1000)
@@ -181,6 +182,7 @@ class @Spreadsim.Simulator
       @process_orders(data[1])
       data.shift()
       ++i
+    @update_last_period_date()
 
   @pause: (val)->
     @paused = val
@@ -255,6 +257,8 @@ class @Spreadsim.Simulator
       data:
         symbol: @get_symbol()
         datetime: datetime
+        position:
+          trading_session_id: @get_session_id()
 
   @get_buy_close_price: (level, spread)->
     level - 0.5 * spread
@@ -278,6 +282,20 @@ class @Spreadsim.Simulator
         parseFloat((close - purchase) * amount * 10000).toFixed(1)
       when 'sell'
         parseFloat((purchase - close) * amount * 10000).toFixed(1)
+
+  @update_resolution: ->
+    $.ajax
+      url: "/trading_sessions/#{@get_session_id()}/update_resolution"
+      type: 'POST'
+      data:
+        resolution: @get_resolution()
+
+  @update_last_period_date: ->
+    $.ajax
+      url: "/trading_sessions/#{@get_session_id()}/update_last_period_date"
+      type: 'POST'
+      data:
+        last_period_date: @current_time_position
 
   @bind_positions_block: ->
     if $('[data-position-id]').length > 0
@@ -373,6 +391,3 @@ class @Spreadsim.Simulator
       event.preventDefault()
       position_id = $(event.currentTarget).data('close-position')
       @close_position_by_datetime(position_id, @get_time_from_last_record())
-
-    $(window).unload ->
-      navigator.sendBeacon("/trading_sessions/#{Spreadsim.Simulator.get_session_id()}/update_last_period_date?last_period_date=#{Spreadsim.Simulator.current_time_position}")

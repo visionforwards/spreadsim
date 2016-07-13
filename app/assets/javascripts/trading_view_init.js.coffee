@@ -8,7 +8,7 @@ class Spreadsim.TradingViewInit
       height: 649.5
       width: '100%'
       symbol: symbol
-      interval: '1'
+      interval: window.gon.trading_session.resolution
       container_id: container_id
       # datafeed: new (Datafeeds.UDFCompatibleDatafeed)('/api/v1/chart_data', 10000, 2, 'html')
       datafeed: new (Datafeeds.UDFCompatibleDatafeed)('/api/v1/chart_data', 750, 2, 'localstore')

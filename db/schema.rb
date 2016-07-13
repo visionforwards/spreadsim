@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160712161635) do
+ActiveRecord::Schema.define(version: 20160713123133) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -66,15 +66,16 @@ ActiveRecord::Schema.define(version: 20160712161635) do
   create_table "orders", force: :cascade do |t|
     t.integer  "user_id"
     t.integer  "period_id"
-    t.float    "level",             default: 0.0
-    t.integer  "amount",            default: 0
-    t.datetime "created_at",                        null: false
-    t.datetime "updated_at",                        null: false
-    t.boolean  "closed",            default: false
-    t.integer  "order_direction",   default: 0
+    t.float    "level",              default: 0.0
+    t.integer  "amount",             default: 0
+    t.datetime "created_at",                         null: false
+    t.datetime "updated_at",                         null: false
+    t.boolean  "closed",             default: false
+    t.integer  "order_direction",    default: 0
     t.integer  "trigger_period_id"
     t.float    "stop_level"
     t.float    "limit_level"
+    t.integer  "trading_session_id"
   end
 
   add_index "orders", ["period_id"], name: "index_orders_on_period_id", using: :btree
@@ -113,6 +114,7 @@ ActiveRecord::Schema.define(version: 20160712161635) do
     t.float    "gl"
     t.float    "close_price"
     t.datetime "closed_at"
+    t.integer  "trading_session_id"
   end
 
   add_index "positions", ["order_id"], name: "index_positions_on_order_id", using: :btree
@@ -143,6 +145,7 @@ ActiveRecord::Schema.define(version: 20160712161635) do
     t.datetime "last_period_date"
     t.datetime "created_at",        null: false
     t.datetime "updated_at",        null: false
+    t.string   "resolution"
   end
 
   add_index "trading_sessions", ["instrument_id"], name: "index_trading_sessions_on_instrument_id", using: :btree

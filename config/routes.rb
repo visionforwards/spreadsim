@@ -14,7 +14,8 @@ Rails.application.routes.draw do
   resources :periods
   resources :trading_sessions, only: [:show] do
     member do
-      post :update_last_period_date  
+      post :update_last_period_date
+      post :update_resolution
     end
   end
   get 'date', to: 'periods#date'

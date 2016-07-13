@@ -12,7 +12,7 @@ class PeriodsController < ApplicationController
       end
       set_periods
       trading_session = handle_trading_session
-      redirect_to period_path(@period.id, anchor: "last_period_date=#{trading_session.last_period_date.to_i}")
+      redirect_to trading_session_path(trading_session.id)
     else
       @period = @instrument.periods.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
       if !@period.respond_to?(:id)
@@ -21,7 +21,7 @@ class PeriodsController < ApplicationController
       end
       set_periods
       trading_session = handle_trading_session
-      redirect_to period_path(@period.id, anchor: "last_period_date=#{trading_session.last_period_date.to_i}")
+      redirect_to trading_session_path(trading_session.id)
     end
   end
 

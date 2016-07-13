@@ -17,10 +17,14 @@ class TradingSession < ActiveRecord::Base
   belongs_to :user
   belongs_to :instrument
 
+  has_many :positions
+  has_many :orders
+
   validates :balance, numericality: {greater_than: 0}
 
   before_create :set_start_balance
   before_create :set_last_period_date
+  after_initialize :set_default_resolution
 
   def set_start_balance
     self.start_balance = self.balance
@@ -34,5 +38,9 @@ class TradingSession < ActiveRecord::Base
     self.balance += amount
     return nil if amount < 0 && self.balance <= 0
     self.save
+  end
+
+  def set_default_resolution
+    self.resolution = 1
   end
 end

@@ -59,10 +59,10 @@
             <li><%= link_to('Logout', destroy_user_session_path, :method => :delete) %></li>
             <li><a href="#">Help</a></li>
             <li><%= current_user.email %></li>
-            <% if @session %>
+            <% if @trading_session %>
                 <li>
                   <span>Balance:</span>
-                  <span balance><%= @session.balance %></span>
+                  <span balance><%= @trading_session.reload.balance %></span>
                 </li>
             <% end %>
         <% end %>
