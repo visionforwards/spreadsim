@@ -5,7 +5,7 @@ class InstrumentsController < ApplicationController
   # GET /instruments
   # GET /instruments.json
   def index
-    @instruments = Instrument.all
+    @instruments = Instrument.all.order(:id)
   end
 
   # GET /instruments/1
