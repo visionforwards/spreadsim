@@ -1,3 +1,20 @@
+# == Schema Information
+#
+# Table name: quotes
+#
+#  id            :integer          not null, primary key
+#  instrument_id :integer
+#  resolution    :string
+#  datetime      :datetime
+#  open          :float
+#  close         :float
+#  low           :float
+#  high          :float
+#  volume        :float
+#  created_at    :datetime         not null
+#  updated_at    :datetime         not null
+#
+
 class Quote < ActiveRecord::Base
   belongs_to :instrument
 

@@ -87,6 +87,12 @@ class InstrumentsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def instrument_params
-      params.require(:instrument).permit(:name, :short_name, :description, :exchange, :spread, :default_date, :csv_file)
+      params.require(:instrument).permit(:name,
+                                         :short_name,
+                                         :description,
+                                         :exchange,
+                                         :spread,
+                                         :default_date,
+                                         :csv_file)
     end
 end

@@ -1,18 +1,33 @@
 <div class="container margin-top-70">
-  <div class="text-center">
-    <h1 class="text-muted"><%= @instrument.name %></h1>
+  <div class="row">
+    <div class="col-lg-6 col-lg-offset-3">
+      <div class="text-left">
+        <div class="text-center">
+          <h1 class="text-muted"><%= @instrument.name %></h1>
+          <h2>Step 2: Trading session options</h2>
+        </div>
+      </div>
+      <div class="form-group date-form text-left">
+        <form action="/date">
 
-    <h2>Step 2: Choose a trading start date</h2>
-    <p class="text-muted">mm/dd/yyyy</p>
-  </div>
-  <div class="form-group date-form text-center">
-    <form action="/date">
+          <input type="hidden" name="instrument_id" id="instrument_id" value="<%= @instrument.id %>">
 
-      <input type="hidden" name="instrument_id" , id="instrument_id" value="<%= @instrument.id %>">
-      <div><input type="text" id="datepicker" name="quote_date" class="text-center form-control" value="<%= @instrument.default_date.strftime("%m/%d/%Y") %>"></div>
-      <input type="submit" class="btn btn-primary" value="Load">
+          <div class="controls session-radio-button-group">
+            <div><input type="radio" name="session_option" value="new" checked="checked"><strong class="session-radio-button">New session</strong></div>
+            <% if @instrument.user_have_sessions?(current_user) %>
+                <div><input type="radio" name="session_option" value="resume"><strong class="session-radio-button">Resume session</strong></div>
+            <% end %>
+          </div>
 
-    </form>
+          <label class="instument-field-label">Balance</label>
+          <div><input type="text" id="balance" name="balance" class="form-control" value="10000"></div>
+          <label class="instument-field-label">Start date <span class="text-muted">(mm/dd/yyyy)</span></label>
+          <div><input type="text" id="datepicker" name="quote_date" class="form-control" value="<%= @instrument.default_date.strftime("%m/%d/%Y") %>"></div>
+          <input type="submit" class="btn btn-primary" value="Load">
+
+        </form>
+      </div>
+    </div>
   </div>
 
   <% if current_user_admin? %>

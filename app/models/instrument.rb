@@ -16,6 +16,15 @@
 class Instrument < ActiveRecord::Base
   has_many :periods, dependent: :destroy
   has_many :quotes, dependent: :destroy
+  has_many :trading_sessions
 
   validates_presence_of [:spread]
+
+  def user_have_sessions?(user)
+    if self.trading_sessions.where(user_id: user.id).empty?
+      return false
+    else
+      return true
+    end
+  end
 end

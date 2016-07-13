@@ -9,7 +9,7 @@
 #  period_id                 :integer
 #  created_at                :datetime         not null
 #  updated_at                :datetime         not null
-#  closed                    :boolean          default("false")
+#  closed                    :boolean          default(FALSE)
 #  order_id                  :integer
 #  stop_level                :float
 #  limit_level               :float
@@ -42,7 +42,11 @@ class Position < ActiveRecord::Base
   before_save :predict_stop_limit_trigger
 
   def close_position(user, period)
-    user.change_balance(self.predicted_g_l(period))
+    user.trading_sessions
+        .where(instrument_id: period.instrument.id)
+        .first
+        .change_balance(self.predicted_g_l(period))
+
     self.closed = true
     self.gl = predicted_g_l(period)
     self.close_price = period.close_price

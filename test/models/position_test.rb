@@ -9,7 +9,7 @@
 #  period_id                 :integer
 #  created_at                :datetime         not null
 #  updated_at                :datetime         not null
-#  closed                    :boolean          default("false")
+#  closed                    :boolean          default(FALSE)
 #  order_id                  :integer
 #  stop_level                :float
 #  limit_level               :float
