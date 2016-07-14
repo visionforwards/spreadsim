@@ -18,5 +18,6 @@
 //= require turbolinks
 //= require charting_library.min
 //= require datafeed
+//= require lodash
 
 //= require_tree .

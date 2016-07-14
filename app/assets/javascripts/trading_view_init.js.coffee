@@ -1,9 +1,9 @@
 class Spreadsim.TradingViewInit
 
  constructor: (container_id = 'tv_chart_container', symbol)->
-  # Datafeeds.UDFCompatibleDatafeed.prototype._historyURL = "/history/#{quote_datetime}";
+
   TradingView.onready ->
-    widget = window.tvWidget = new (TradingView.widget)(
+    config =
       fullscreen: false
       height: 649.5
       width: '100%'
@@ -22,4 +22,16 @@ class Spreadsim.TradingViewInit
       charts_storage_url: 'http://saveload.tradingview.com'
       charts_storage_api_version: '1.1'
       client_id: 'tradingview.com'
-      user_id: 'public_user_id')
+      user_id: 'public_user_id'
+
+    if window.gon.trading_session.state
+      config.saved_data = JSON.parse(window.gon.trading_session.state)
+
+    widget = window.tvWidget = new (TradingView.widget)(config)
+
+    widget.onChartReady ->
+      Spreadsim.State.widget = widget
+      window.setInterval ->
+        Spreadsim.State.save()
+      , 1000
+      true

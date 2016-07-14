@@ -2,7 +2,7 @@ class TradingSessionsController < ApplicationController
 
   protect_from_forgery except: [:update_last_period_date, :update_resolution]
 
-  before_action :set_trading_session, only: [:show, :update_last_period_date, :update_resolution]
+  before_action :set_trading_session, only: [:show, :update_last_period_date, :update_resolution, :update_state]
 
   def show
     @period = Period.find_by_quote_datetime(@trading_session.last_period_date)
@@ -35,6 +35,11 @@ class TradingSessionsController < ApplicationController
 
   def update_resolution
     @trading_session.update_attributes(resolution: params[:resolution])
+    head :ok
+  end
+
+  def update_state
+    @trading_session.update_attributes(state: params[:state].to_s)
     head :ok
   end
 

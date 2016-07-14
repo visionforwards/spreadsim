@@ -16,6 +16,7 @@ Rails.application.routes.draw do
     member do
       post :update_last_period_date
       post :update_resolution
+      post :update_state
     end
   end
   get 'date', to: 'periods#date'
