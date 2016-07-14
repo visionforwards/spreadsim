@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160714060847) do
+ActiveRecord::Schema.define(version: 20160714061802) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -136,6 +136,7 @@ ActiveRecord::Schema.define(version: 20160714060847) do
     t.datetime "updated_at",    null: false
   end
 
+  add_index "quotes", ["instrument_id", "resolution", "datetime"], name: "index_quotes_on_instrument_id_and_resolution_and_datetime", using: :btree
   add_index "quotes", ["instrument_id"], name: "index_quotes_on_instrument_id", using: :btree
 
   create_table "trading_sessions", force: :cascade do |t|
