@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160713123133) do
+ActiveRecord::Schema.define(version: 20160714060847) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -95,6 +95,8 @@ ActiveRecord::Schema.define(version: 20160713123133) do
     t.datetime "quote_datetime"
   end
 
+  add_index "periods", ["instrument_id", "quote_date", "quote_time"], name: "index_periods_on_instrument_id_and_quote_date_and_quote_time", using: :btree
+  add_index "periods", ["instrument_id", "quote_datetime"], name: "index_periods_on_instrument_id_and_quote_datetime", using: :btree
   add_index "periods", ["instrument_id"], name: "index_periods_on_instrument_id", using: :btree
   add_index "periods", ["quote_date"], name: "index_periods_on_quote_date", using: :btree
 
