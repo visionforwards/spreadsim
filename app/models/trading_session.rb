@@ -24,7 +24,7 @@ class TradingSession < ActiveRecord::Base
 
   before_create :set_start_balance
   before_create :set_last_period_date
-  after_initialize :set_default_resolution
+  before_create :set_default_resolution
 
   def set_start_balance
     self.start_balance = self.balance
