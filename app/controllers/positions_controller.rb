@@ -42,7 +42,9 @@ class PositionsController < ApplicationController
       return
     end
 
-    @period = Period.find_by_quote_datetime(Time.at(params[:position][:datetime].to_i))
+    @period = Period.where(
+      quote_datetime: Time.at(params[:position][:datetime].to_i)
+    ).where(instrument_id: @trading_session.instrument.id).first
     @position = @trading_session.positions.create!(position_params.merge(period_id: @period.id))
   end
 
