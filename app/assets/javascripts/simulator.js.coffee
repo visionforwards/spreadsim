@@ -215,16 +215,16 @@ class @Spreadsim.Simulator
     stop_level = $position.find('[data-stop-level]').data('stop-level')
     limit_level = $position.find('[data-limit-level]').data('limit-level')
 
-    if stop_level && position_type == 'buy' && quote.close < stop_level
+    if stop_level && position_type == 'buy' && quote.low < stop_level
       @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
 
-    if stop_level && position_type == 'sell' && quote.close > stop_level
+    if stop_level && position_type == 'sell' && quote.high > stop_level
       @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
 
-    if limit_level && position_type == 'buy' && quote.close > limit_level
+    if limit_level && position_type == 'buy' && quote.high > limit_level
       @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
 
-    if limit_level && position_type == 'sell' && quote.close < limit_level
+    if limit_level && position_type == 'sell' && quote.low < limit_level
       @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
 
   @bind_orders: ->
