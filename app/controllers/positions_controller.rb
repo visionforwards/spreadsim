@@ -9,9 +9,15 @@ class PositionsController < ApplicationController
   end
 
   def close_position_by_datetime
-    @period = Period.get_by_datetime(
-      params[:symbol], Time.at(params[:datetime].to_i))
-    @position.auto_close_position(current_user, @period)
+    ActiveRecord::Base.transaction do
+      @period = Period.get_by_datetime(
+        params[:symbol], Time.at(params[:datetime].to_i))
+      if params[:type_of_close] == 'automatically'
+        @position.auto_close_position(current_user, @period)
+      else
+        @position.close_position(current_user, @period)
+      end
+    end
   end
 
   # GET /positions

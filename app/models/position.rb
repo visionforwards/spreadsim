@@ -73,9 +73,7 @@ class Position < ActiveRecord::Base
     price = price_for_auto_closing(period)
     if position_type == 'buy'
       (price - purchase_price.round(5)) * amount * 10000
-    end
-
-    if position_type == 'sell'
+    elsif position_type == 'sell'
       (purchase_price.round(5) - price) * amount * 10000
     end
   end

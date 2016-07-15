@@ -214,17 +214,21 @@ class @Spreadsim.Simulator
     position_id = $position.data('position-id')
     stop_level = $position.find('[data-stop-level]').data('stop-level')
     limit_level = $position.find('[data-limit-level]').data('limit-level')
+    # console.log position_type, quote.low, '<', stop_level
     if stop_level && position_type == 'buy' && quote.low < stop_level
-      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
+      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000, 'automatically')
 
+    # console.log position_type, quote.high, '>', stop_level
     if stop_level && position_type == 'sell' && quote.high > stop_level
-      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
+      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000, 'automatically')
 
+    # console.log position_type, quote.high, '>', limit_level
     if limit_level && position_type == 'buy' && quote.high > limit_level
-      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
+      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000, 'automatically')
 
+    # console.log position_type, quote.low, '<', limit_level
     if limit_level && position_type == 'sell' && quote.low < limit_level
-      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
+      @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000, 'automatically')
 
   @bind_orders: ->
     @$orders = $("[data-order-id]")
@@ -248,7 +252,7 @@ class @Spreadsim.Simulator
         if quote.close > @get_sell_close_price(level, spread)
           @trigger_order(quote, order.data('order-id'))
 
-  @close_position_by_datetime: (position_id, datetime)->
+  @close_position_by_datetime: (position_id, datetime, type_of_close)->
     $.ajax
       url: "/positions/#{position_id}/close_position_by_datetime"
       dataType: 'script'
@@ -256,6 +260,7 @@ class @Spreadsim.Simulator
       data:
         symbol: @get_symbol()
         datetime: datetime
+        type_of_close: type_of_close
         position:
           trading_session_id: @get_session_id()
 
@@ -389,4 +394,4 @@ class @Spreadsim.Simulator
     $(document).on 'click', '[data-close-position]', (event)=>
       event.preventDefault()
       position_id = $(event.currentTarget).data('close-position')
-      @close_position_by_datetime(position_id, @get_time_from_last_record())
+      @close_position_by_datetime(position_id, @get_time_from_last_record(), 'manual')
