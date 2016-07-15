@@ -1,0 +1,4 @@
+$('[data-position-id="<%= @position.id %>"]').replaceWith("<%= escape_javascript(render(partial: 'positions/position', locals: {position: @position})) %>")
+Spreadsim.Simulator.bind_positions()
+Spreadsim.Simulator.bind_positions_block()
+$("[modal-window]").modal('hide');

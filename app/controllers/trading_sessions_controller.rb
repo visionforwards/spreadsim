@@ -5,7 +5,7 @@ class TradingSessionsController < ApplicationController
   before_action :set_trading_session, only: [:show, :update_last_period_date, :update_resolution, :update_state]
 
   def show
-    @period = Period.find_by_quote_datetime(@trading_session.last_period_date)
+    @period = Period.where('quote_datetime >= ?', @trading_session.last_period_date).order(:quote_datetime).first
 
     @position = Position.new(
       period_id: @period.try(:id),

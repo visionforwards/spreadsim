@@ -17,13 +17,15 @@
     </span>
   </td>
   <td>
-    <span data-stop-level="<%= position.stop_level %>">
-      <%= position.stop_level || '-' %>
-    </span>
-    <span>/</span>
-    <span data-limit-level="<%= position.limit_level %>">
-      <%= position.limit_level || '-' %>
-    </span>
+    <a class="edit-position" href="<%= edit_position_path(position) %>" data-remote="true">
+      <span data-stop-level="<%= position.stop_level %>">
+        <%= position.stop_level || '-' %>
+      </span>
+      <span>/</span>
+      <span data-limit-level="<%= position.limit_level %>">
+        <%= position.limit_level || '-' %>
+      </span>
+    </a>
   </td>
   <td data-block-gl>
     <%= position.predicted_g_l(@period).round(5) %>
