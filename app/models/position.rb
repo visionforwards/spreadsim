@@ -40,7 +40,7 @@ class Position < ActiveRecord::Base
   scope :closed_status, -> { where(closed: true) }
   scope :open_status, -> { where(closed: false) }
 
-  before_save :predict_stop_limit_trigger
+  # before_save :predict_stop_limit_trigger
 
   def close_position(user, period)
     user.trading_sessions
@@ -53,6 +53,50 @@ class Position < ActiveRecord::Base
     self.close_price = period.close_price
     self.closed_at = period.quote_datetime
     self.save
+  end
+
+  def auto_close_position(user, period)
+    user.trading_sessions
+      .where(instrument_id: period.instrument.id)
+      .first
+      .change_balance(auto_calculate_g_l(period))
+
+    self.update_attributes({
+      closed: true,
+      gl: auto_calculate_g_l(period),
+      close_price: price_for_auto_closing(period),
+      closed_at: period.quote_datetime
+    })
+  end
+
+  def auto_calculate_g_l(period)
+    price = price_for_auto_closing(period)
+    if position_type == 'buy'
+      (price - purchase_price.round(5)) * amount * 10000
+    end
+
+    if position_type == 'sell'
+      (purchase_price.round(5) - price) * amount * 10000
+    end
+  end
+
+  def price_for_auto_closing(period)
+    if stop_level && position_type == 'buy' && period.low_price < stop_level
+      Rails.logger.info("############ position_type: #{position_type}, period.low_price: #{period.low_price} < stop_level: #{stop_level}")
+      return stop_level
+    end
+    if stop_level && position_type == 'sell' && period.high_price > stop_level
+      Rails.logger.info("############ position_type: #{position_type}, period.low_price: #{period.high_price} > stop_level: #{stop_level}")
+      return stop_level
+    end
+    if limit_level && position_type == 'buy' && period.high_price > limit_level
+      Rails.logger.info("############ position_type: #{position_type}, period.high_price: #{period.high_price} > stop_level: #{limit_level}")
+      return limit_level
+    end
+    if limit_level && position_type == 'sell' && period.low_price < limit_level
+      Rails.logger.info("############ position_type: #{position_type}, period.low_price: #{period.low_price} < stop_level: #{limit_level}")
+      return limit_level
+    end
   end
 
   def purchase_price

@@ -11,7 +11,7 @@ class PositionsController < ApplicationController
   def close_position_by_datetime
     @period = Period.get_by_datetime(
       params[:symbol], Time.at(params[:datetime].to_i))
-    @position.close_position(current_user, @period)
+    @position.auto_close_position(current_user, @period)
   end
 
   # GET /positions

@@ -214,7 +214,6 @@ class @Spreadsim.Simulator
     position_id = $position.data('position-id')
     stop_level = $position.find('[data-stop-level]').data('stop-level')
     limit_level = $position.find('[data-limit-level]').data('limit-level')
-
     if stop_level && position_type == 'buy' && quote.low < stop_level
       @close_position_by_datetime(position_id, Date.parse(quote.datetime)/1000)
 

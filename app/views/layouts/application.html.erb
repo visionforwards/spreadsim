@@ -62,7 +62,7 @@
             <% if @trading_session %>
                 <li>
                   <span>Balance:</span>
-                  <span balance><%= @trading_session.reload.balance %></span>
+                  <span balance><%= @trading_session.reload.balance.round(2) %></span>
                 </li>
             <% end %>
         <% end %>
