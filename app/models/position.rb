@@ -29,6 +29,8 @@ class Position < ActiveRecord::Base
   validates :amount, numericality: {greater_than: 0, less_than: 101}
   validates :stop_level, numericality: { greater_than: 0, allow_nil: true }
   validates :limit_level, numericality: { greater_than: 0, allow_nil: true }
+  validates_with StopLevelValidator
+  validates_with LimitLevelValidator
   validates_presence_of :position_type
   validates_presence_of :user_id
   validates_presence_of :period_id

@@ -1,3 +1,4 @@
 $('[orders]').append("<%= escape_javascript(render(partial: 'orders/order', locals: {order: @order})) %>")
 Spreadsim.Simulator.bind_orders()
 Spreadsim.Simulator.bind_orders_block()
+$(document).trigger('REINIT_CREATE_POSITION_ORDER')
