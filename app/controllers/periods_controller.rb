@@ -4,25 +4,16 @@ class PeriodsController < ApplicationController
 
   def date
     @instrument = Instrument.find(params[:instrument_id])
-    unless params[:quote_time]
-      @period = @instrument.periods.for_date(Chronic.parse(params[:quote_date])).first_trade_of_the_day
-      if !@period.respond_to?(:id)
-        redirect_to instrument_path(@instrument), alert: 'No periods found for selected date'
-        return
-      end
-      set_periods
-      trading_session = handle_trading_session
-      redirect_to trading_session_path(trading_session.id)
-    else
-      @period = @instrument.periods.for_date(Chronic.parse(params[:quote_date])).for_time(params[:quote_time])
-      if !@period.respond_to?(:id)
-        redirect_to instrument_path(@instrument), alert: 'No periods found for selected date'
-        return
-      end
-      set_periods
-      trading_session = handle_trading_session
-      redirect_to trading_session_path(trading_session.id)
+    date = Date.strptime(params[:quote_date], "%m/%d/%Y")
+    datetime = Time.utc(date.year, date.month, date.day)
+
+    @period = @instrument.periods.where('quote_datetime >= ?', datetime).order(:quote_datetime).first
+    if !@period.respond_to?(:id)
+      redirect_to instrument_path(@instrument), alert: 'No periods found for selected date'
+      return
     end
+    trading_session = handle_trading_session
+    redirect_to trading_session_path(trading_session.id)
   end
 
   def set_datetime_all
@@ -40,7 +31,6 @@ class PeriodsController < ApplicationController
   # GET /periods/1
   # GET /periods/1.json
   def show
-    set_periods
     set_session
     @period.check_orders(current_user)
     @period.check_positions(current_user)
@@ -109,16 +99,6 @@ class PeriodsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_period
       @period = Period.includes(:instrument).find(params[:id])
-    end
-
-    def set_periods
-      @next_day_period = @period.next_period(1.day)
-      @next_hour_period = @period.next_period(1.hour)
-      @next_minute_period = @period.next_period(1.minute)
-      @previous_minute_period = @period.previous_period(1.minute)
-      @previous_hour_period = @period.previous_period(1.hour)
-      @previous_day_period = @period.previous_period(1.day)
-      @next_day_first_trade_of_the_date = @period.next_day_first_trade_of_the_day
     end
 
     def handle_trading_session
