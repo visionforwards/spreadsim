@@ -42,6 +42,10 @@ class Period < ActiveRecord::Base
     joins(:instrument).where('instruments.name': symbol).where(quote_datetime: datetime).first
   }
 
+  scope :get_by_trading_session_id_datetime, ->(trading_session_id, datetime) {
+    joins(instrument: :trading_sessions).where('trading_sessions.id': trading_session_id).where(quote_datetime: datetime).order(:quote_datetime).first
+  }
+
   def buy
     (close_price + 0.5 * spread).round(5)
   end

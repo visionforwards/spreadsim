@@ -24,9 +24,10 @@ class OrdersController < ApplicationController
   # POST /orders
   # POST /orders.json
   def create
-    period_id = Period.find(params[:order][:period_id]
-      ).instrument.periods.where(
-      quote_datetime: Time.at(params[:order][:datetime].to_i)).first.id
+    period_id = Period.get_by_trading_session_id_datetime(
+      params[:order][:trading_session_id],
+      Time.at(params[:order][:datetime].to_i)
+    ).id
     @order = current_user.orders.new(order_params.merge(period_id: period_id))
 
     respond_to do |format|
