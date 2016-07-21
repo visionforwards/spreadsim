@@ -239,18 +239,18 @@ class @Spreadsim.Simulator
       order_direction_type = order.data('order-direction-type')
       level = order.data('order-level')
       spread = order.data('spread')
-      if order_direction_type == 'buy_stop'
-        if quote.high > level
-          @trigger_order(quote, order.data('order-id'))
-      else if order_direction_type == 'buy_limit'
-        if quote.low < level
-          @trigger_order(quote, order.data('order-id'))
-      else if order_direction_type == 'sell_limit'
-        if quote.low < level
-          @trigger_order(quote, order.data('order-id'))
-      else if order_direction_type == 'sell_stop'
-        if quote.high > level
-          @trigger_order(quote, order.data('order-id'))
+      if order_direction_type == 'buy_stop'   && quote.high > level
+        console.log 1, order_direction_type, quote.high, '>', level
+        @trigger_order(quote, order.data('order-id'))
+      if order_direction_type == 'buy_limit'  && quote.low < level
+        console.log 1, order_direction_type, quote.low, '<', level
+        @trigger_order(quote, order.data('order-id'))
+      if order_direction_type == 'sell_limit' && quote.high > level
+        console.log 3, order_direction_type, quote.high, '>', level
+        @trigger_order(quote, order.data('order-id'))
+      if order_direction_type == 'sell_stop'  && quote.low < level
+        console.log 4, order_direction_type, quote.low, '<', level
+        @trigger_order(quote, order.data('order-id'))
 
   @close_position_by_datetime: (position_id, datetime, type_of_close)->
     $.ajax
