@@ -1,6 +1,7 @@
 class PositionsController < ApplicationController
   before_action :set_position, only: [:show, :edit, :update, :destroy, :close, :close_position_by_datetime]
   before_action :set_trading_session, only: [:create, :close_position_by_datetime]
+  protect_from_forgery except: [:create_by_order, :close_position_by_datetime]
 
   def close
     @period = Period.find(params[:period_id])
