@@ -28,18 +28,11 @@ class OrdersController < ApplicationController
       params[:order][:trading_session_id],
       Time.at(params[:order][:datetime].to_i)
     ).id
-    @order = current_user.orders.new(order_params.merge(period_id: period_id))
-
-    respond_to do |format|
-      if @order.save
-        format.html { redirect_to period_url(@order.period), notice: 'Order was successfully created.' }
-        format.json { render :show, status: :created, location: @order }
-        format.js
-      else
-        format.html { redirect_to period_url(@order.period) }
-        format.json { render json: @order.errors, status: :unprocessable_entity }
-        format.js
-      end
+    @order = current_user.orders.create(order_params.merge(period_id: period_id))
+    if @order.errors.any?
+      render :new
+    else
+      respond_with(@order)
     end
   end
 

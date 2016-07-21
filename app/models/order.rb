@@ -29,6 +29,8 @@ class Order < ActiveRecord::Base
   validates_presence_of :level
   validates_presence_of :period_id
   validates_presence_of :user_id
+  validates_with OrderStopLevelValidator
+  validates_with OrderLimitLevelValidator
 
   enum order_direction: [:buy, :sell]
 

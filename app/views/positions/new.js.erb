@@ -1,2 +1,2 @@
-$('[positions-form]').replaceWith("<%= escape_javascript(render(partial: 'form')) %>")
+$('[positions-form]').html("<%= escape_javascript(render(partial: 'form')) %>")
 $(document).trigger('REINIT_CREATE_POSITION_ORDER')
