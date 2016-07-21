@@ -240,16 +240,16 @@ class @Spreadsim.Simulator
       level = order.data('order-level')
       spread = order.data('spread')
       if order_direction_type == 'buy_stop'
-        if quote.close > @get_buy_close_price(level, spread)
+        if quote.high > level
           @trigger_order(quote, order.data('order-id'))
       else if order_direction_type == 'buy_limit'
-        if quote.close < @get_buy_close_price(level, spread)
+        if quote.low < level
           @trigger_order(quote, order.data('order-id'))
       else if order_direction_type == 'sell_limit'
-        if quote.close < @get_sell_close_price(level, spread)
+        if quote.low < level
           @trigger_order(quote, order.data('order-id'))
       else if order_direction_type == 'sell_stop'
-        if quote.close > @get_sell_close_price(level, spread)
+        if quote.high > level
           @trigger_order(quote, order.data('order-id'))
 
   @close_position_by_datetime: (position_id, datetime, type_of_close)->
@@ -263,12 +263,6 @@ class @Spreadsim.Simulator
         type_of_close: type_of_close
         position:
           trading_session_id: @get_session_id()
-
-  @get_buy_close_price: (level, spread)->
-    level - 0.5 * spread
-
-  @get_sell_close_price: (level, spread)->
-    level + 0.5 * spread
 
   @trigger_order: (quote, order_id)->
     $.ajax
