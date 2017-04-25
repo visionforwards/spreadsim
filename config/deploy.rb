@@ -9,7 +9,7 @@ set :keep_releases, 10
 
 set :rvm_type, :user
 
-set :linked_files, %w{ config/database.yml }
+set :linked_files, %w{ .env config/database.yml }
 set :linked_dirs, %w{
   log
   tmp/pids
@@ -27,6 +27,7 @@ namespace :deploy do
   task :setup do
     on roles(:all) do
       execute("mkdir -p #{deploy_to}/shared/config/")
+      upload!(".env.production", "#{deploy_to}/shared/.env")
       upload!("config/database.yml", "#{deploy_to}/shared/config/database.yml")
     end
   end
