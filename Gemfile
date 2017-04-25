@@ -89,7 +89,7 @@ group :development, :test do
   gem 'did_you_mean'
 
   gem 'spring'
-  gem "bullet"
+  gem 'bullet'
   gem 'rubocop'
 
   gem 'cucumber-rails', :require => false
@@ -99,4 +99,10 @@ group :development, :test do
   gem 'factory_girl_rails'
 
   gem 'rspec'
+
+  gem 'capistrano'
+  gem 'capistrano-rails'
+  gem 'capistrano-bundler'
+  gem 'capistrano-rvm'
+  gem 'capistrano3-puma', github: 'seuros/capistrano-puma'
 end
