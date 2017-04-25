@@ -22,3 +22,6 @@
 /public/uploads
 
 /config/database.yml
+
+.env
+.env.production
