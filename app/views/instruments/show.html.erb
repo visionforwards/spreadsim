@@ -13,9 +13,9 @@
           <input type="hidden" name="instrument_id" id="instrument_id" value="<%= @instrument.id %>">
 
           <div class="controls session-radio-button-group">
-            <div><input type="radio" name="session_option" value="new" checked="checked"><strong class="session-radio-button">New session</strong></div>
+            <div><input type="radio" name="session_option" id="session-option-new" value="new" checked="checked"><strong class="session-radio-button">New session</strong></div>
             <% if @instrument.user_have_sessions?(current_user) %>
-                <div><input type="radio" name="session_option" value="resume"><strong class="session-radio-button">Resume session</strong></div>
+                <div><input type="radio" name="session_option" id="session-option-resume" value="resume"><strong class="session-radio-button">Resume session</strong></div>
             <% end %>
           </div>
 
